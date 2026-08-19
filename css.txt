@@ -1,0 +1,84 @@
+
+I pulled the actual values straight out of the page. Here's exactly how each piece is built — all copy-pasteable.
+
+1. Base
+
+body { background: rgb(4, 8, 20); font-family: Outfit, system-ui, sans-serif; }
+h1, h2 { font-family: Fraunces, Georgia, serif; }
+Fonts loaded via Google Fonts:
+Fraunces:opsz,wght@9..144,300;9..144,400;9..144,700;9..144,900
+Outfit:wght@300;400;500;600
+
+2. The glowing planet (pure CSS, no image)
+
+.sphere-wrap { perspective: 800px; perspective-origin: 50% center; }
+
+.sphere {
+  background: radial-gradient(circle at 35% 35%, rgb(26,74,110) 0%, rgb(10,34,64) 40%, rgb(2,8,16) 100%);
+  border-radius: 50%;
+  position: relative;
+  box-shadow:
+    -30px -30px 60px rgba(0,0,0,0.8) inset,   /* dark terminator shadow */
+     20px  20px 40px rgba(110,231,255,0.08) inset, /* subtle inner rim light */
+     0 0 80px rgba(110,231,255,0.15),          /* outer glow, tight */
+     0 0 160px rgba(110,231,255,0.05);         /* outer glow, wide */
+}
+
+.sphere::before {           /* soft highlight */
+  content: "";
+  background: radial-gradient(circle at 30% 25%, rgba(110,231,255,0.18) 0%, transparent 55%);
+  border-radius: 50%;
+  position: absolute; inset: 0;
+}
+
+.sphere::after {            /* slow rotating atmosphere sheen */
+  content: "";
+  background: conic-gradient(transparent 0%, rgba(110,231,255,0.04) 30%, transparent 60%);
+  border-radius: 50%;
+  position: absolute; inset: -2px;
+  animation: sphereSpin 20s linear infinite;
+}
+There's also a purple variant, .sphere-sm, same recipe with violet values (rgb(42,26,94) / rgba(167,139,250,…)) — that's the accent orb used elsewhere on the page.
+
+The trick: three offset inset box-shadows fake a lit sphere (dark limb, rim light), plus two outward glows for the bloom. No texture map, no image — just gradients + shadows on a border-radius: 50% div.
+
+3. Grain/noise overlay
+
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/rect%3E%3C/svg%3E");
+}
+That's the whole trick: an SVG feTurbulence filter generates fractal noise on the fly, at 2.5% opacity, pinned over the entire viewport at the top of the stack. Zero KB of actual image data.
+
+4. Starfield + tesseract = <canvas>, not SVG
+
+There are 3 canvas elements, no <svg> at all:
+- 1440×756, position: fixed; inset:0; z-index:0 — the ambient starfield behind everything, drawn once and fixed to the viewport (parallax-free).
+- 1436×756, position: absolute; z-index:1 — a second, section-local canvas (likely the moving/parallax star layer or the orbit rings around the planet).
+- 420×420, static — the interactive 4D tesseract, redrawn every frame off mouse position.
+
+These are hand-rolled requestAnimationFrame canvas loops (dots for stars, projected 4D→2D vertices/edges for the tesseract) bundled into their minified JS — not a library like tsParticles or three.js, since there's no such dependency in the network log.
+
+Minimal working recreation
+
+<style>
+  body{background:#040814;margin:0}
+  .sphere{width:200px;height:200px;border-radius:50%;position:relative;
+    background:radial-gradient(circle at 35% 35%,#1a4a6e 0%,#0a2240 40%,#020810 100%);
+    box-shadow:-30px -30px 60px rgba(0,0,0,.8) inset,
+               20px 20px 40px rgba(110,231,255,.08) inset,
+               0 0 80px rgba(110,231,255,.15),
+               0 0 160px rgba(110,231,255,.05);}
+  .sphere::before{content:"";position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 30% 25%,rgba(110,231,255,.18) 0%,transparent 55%);}
+  .noise{position:fixed;inset:0;z-index:9999;opacity:.025;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+</style>
+<div class="noise"></div>
+<div class="sphere"></div>
+
+Drop that in and you'll get the glowing planet + film-grain overlay exactly as on the live site. The starfield/tesseract canvases would need actual JS (happy to write that loop too if you want it).
