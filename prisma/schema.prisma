@@ -1,0 +1,132 @@
+// Prisma schema — see the blueprint artifact for the full architecture this implements.
+// Connection URL is resolved by prisma.config.ts (Prisma 7 convention), not inline here.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ── Flexible, one-off page content ──────────────────────────────
+// One row per section: hero, navbar, about, contact, cookieBanner.
+// `data` shape for each section is documented in the blueprint.
+model SectionContent {
+  id        String   @id @default(uuid())
+  section   String   @unique
+  data      Json
+  updatedAt DateTime @updatedAt
+
+  @@map("section_content")
+}
+
+// ── Structured, repeating collections ───────────────────────────
+
+model Project {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  imageUrl    String
+  tags        String[]
+  liveUrl     String?
+  repoUrl     String?
+  featured    Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("projects")
+}
+
+model Experience {
+  id           String   @id @default(uuid())
+  title        String
+  year         String
+  icon         String
+  skillsGained String[]
+  isLatest     Boolean  @default(false)
+  order        Int      @default(0)
+
+  @@map("experience")
+}
+
+// Categories are admin-managed rows now, not a fixed enum — add,
+// rename, reorder, or delete one from /admin/techstack without a
+// schema migration each time.
+model SkillCategory {
+  id     String  @id @default(uuid())
+  name   String  @unique
+  order  Int     @default(0)
+  skills Skill[]
+
+  @@map("skill_categories")
+}
+
+model Skill {
+  id         String        @id @default(uuid())
+  name       String
+  icon       String? // lucide icon name — quick fallback, no upload needed
+  imageUrl   String? // Cloudinary URL — real brand logo, takes priority over icon
+  categoryId String
+  category   SkillCategory @relation(fields: [categoryId], references: [id])
+  order      Int           @default(0)
+
+  @@map("skills")
+}
+
+model ResumeEntry {
+  id          String    @id @default(uuid())
+  role        String
+  company     String
+  startDate   DateTime
+  endDate     DateTime?
+  description String?
+  order       Int       @default(0)
+
+  @@map("resume_entries")
+}
+
+// ── Inbound + tracking ───────────────────────────────────────────
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
+
+enum DeviceType {
+  mobile
+  tablet
+  desktop
+}
+
+model PageView {
+  id        String     @id @default(uuid())
+  path      String
+  referrer  String?
+  deviceType DeviceType
+  country   String?
+  sessionId String
+  createdAt DateTime   @default(now())
+
+  @@index([createdAt])
+  @@index([path])
+  @@map("page_views")
+}
+
+// ── Auth ──────────────────────────────────────────────────────────
+
+model AdminUser {
+  id           String @id @default(uuid())
+  email        String @unique
+  passwordHash String
+
+  @@map("admin_users")
+}
