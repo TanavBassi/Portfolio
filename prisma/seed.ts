@@ -32,6 +32,7 @@ async function main() {
         { label: "About me", href: "#about", visible: true },
         { label: "Skills", href: "#skills", visible: true },
         { label: "Projects", href: "#projects", visible: true },
+        { label: "Certificates", href: "#certificates", visible: true },
         { label: "Resume", href: "#resume", visible: true },
         { label: "Contact", href: "#contact", visible: true },
       ],
@@ -80,9 +81,9 @@ async function main() {
       phone: "+91 98765 43210",
       location: "New Delhi, India",
       socials: [
-        { platform: "LinkedIn", icon: "Linkedin", url: "https://linkedin.com", visible: true },
-        { platform: "Website", icon: "Globe", url: "https://example.com", visible: true },
-        { platform: "Indeed", icon: "Briefcase", url: "https://indeed.com", visible: true },
+        { platform: "LinkedIn", icon: "Linkedin", url: "https://linkedin.com", visible: true, description: "" },
+        { platform: "Website", icon: "Globe", url: "https://example.com", visible: true, description: "" },
+        { platform: "Indeed", icon: "Briefcase", url: "https://indeed.com", visible: true, description: "" },
       ],
     },
     cookieBanner: {
@@ -106,6 +107,10 @@ async function main() {
     },
     projectsMeta: {
       heading: "Professional Projects",
+      subtitle: "",
+    },
+    certificatesMeta: {
+      heading: "Certificates",
       subtitle: "",
     },
   };
@@ -141,13 +146,13 @@ async function main() {
 
     await prisma.skill.createMany({
       data: [
-        { name: "React", icon: "Atom", categoryId: categoryId("frontend"), order: 0 },
-        { name: "Next.js", icon: "Code2", categoryId: categoryId("frontend"), order: 1 },
-        { name: "TypeScript", icon: "FileCode", categoryId: categoryId("frontend"), order: 2 },
-        { name: "React Native", icon: "Smartphone", categoryId: categoryId("mobile"), order: 0 },
-        { name: "Node.js", icon: "Server", categoryId: categoryId("backend"), order: 0 },
-        { name: "PostgreSQL", icon: "Database", categoryId: categoryId("database"), order: 0 },
-        { name: "Git & GitHub", icon: "GitBranch", categoryId: categoryId("tools"), order: 0 },
+        { name: "React", icon: "Atom", categoryId: categoryId("frontend"), order: 0, proficiency: 90 },
+        { name: "Next.js", icon: "Code2", categoryId: categoryId("frontend"), order: 1, proficiency: 88 },
+        { name: "TypeScript", icon: "FileCode", categoryId: categoryId("frontend"), order: 2, proficiency: 85 },
+        { name: "React Native", icon: "Smartphone", categoryId: categoryId("mobile"), order: 0, proficiency: 82 },
+        { name: "Node.js", icon: "Server", categoryId: categoryId("backend"), order: 0, proficiency: 85 },
+        { name: "PostgreSQL", icon: "Database", categoryId: categoryId("database"), order: 0, proficiency: 78 },
+        { name: "Git & GitHub", icon: "GitBranch", categoryId: categoryId("tools"), order: 0, proficiency: 88 },
       ],
     });
     console.log("✓ Seeded starter tech stack rows");
@@ -164,6 +169,8 @@ async function main() {
           skillsGained: ["React", "Node.js", "MongoDB", "Express", "JWT", "RBAC"],
           isLatest: false,
           order: 0,
+          era: "PERSONAL PROJECT",
+          description: "Built an employee management platform with JWT authentication and role-based access control.",
         },
         {
           title: "School Management System",
@@ -172,6 +179,8 @@ async function main() {
           skillsGained: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
           isLatest: false,
           order: 1,
+          era: "PERSONAL PROJECT",
+          description: "Built a full-stack school management system with Next.js, Prisma, and PostgreSQL.",
         },
         {
           title: "Mini Netflix",
@@ -180,6 +189,8 @@ async function main() {
           skillsGained: ["Next.js", "Tailwind CSS", "PostgreSQL", "Prisma", "Stripe"],
           isLatest: false,
           order: 2,
+          era: "PERSONAL PROJECT",
+          description: "Built a movie streaming platform admin panel with Stripe billing and secure auth.",
         },
         {
           title: "Guardian Flow",
@@ -188,6 +199,8 @@ async function main() {
           skillsGained: ["React Native", "Expo", "NestJS", "Socket.IO", "Push Notifications"],
           isLatest: true,
           order: 3,
+          era: "PERSONAL PROJECT",
+          description: "Built a real-time school pickup management app for teachers and parents.",
         },
       ],
     });
@@ -200,6 +213,7 @@ async function main() {
       data: [
         {
           title: "Guardian Flow",
+          subtitle: "",
           description: "Real-time school pickup management app for teachers and parents.",
           imageUrl: "",
           tags: ["React Native", "NestJS", "Socket.IO"],
@@ -207,9 +221,16 @@ async function main() {
           repoUrl: null,
           featured: true,
           order: 0,
+          year: "2025",
+          status: "Completed",
+          category: "personal",
+          keyTakeaways: [],
+          icon: "🛡️",
+          accentColor: "blue",
         },
         {
           title: "Mini Netflix",
+          subtitle: "",
           description: "Admin panel for a movie streaming platform with secure authentication.",
           imageUrl: "",
           tags: ["Next.js", "TypeScript", "PostgreSQL"],
@@ -217,9 +238,16 @@ async function main() {
           repoUrl: null,
           featured: true,
           order: 1,
+          year: "2025",
+          status: "Completed",
+          category: "personal",
+          keyTakeaways: [],
+          icon: "🎬",
+          accentColor: "purple",
         },
         {
           title: "TaskFlow",
+          subtitle: "",
           description: "Productivity app for teams to manage tasks and projects.",
           imageUrl: "",
           tags: ["Next.js", "Tailwind CSS", "Node.js"],
@@ -227,9 +255,16 @@ async function main() {
           repoUrl: null,
           featured: true,
           order: 2,
+          year: "2025",
+          status: "Completed",
+          category: "personal",
+          keyTakeaways: [],
+          icon: "✅",
+          accentColor: "teal",
         },
         {
           title: "ChatSphere",
+          subtitle: "",
           description: "Real-time chat application with rooms and private messaging.",
           imageUrl: "",
           tags: ["React", "Socket.IO", "MongoDB"],
@@ -237,6 +272,12 @@ async function main() {
           repoUrl: null,
           featured: true,
           order: 3,
+          year: "2025",
+          status: "Completed",
+          category: "personal",
+          keyTakeaways: [],
+          icon: "💬",
+          accentColor: "orange",
         },
       ],
     });

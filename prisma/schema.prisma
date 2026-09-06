@@ -25,17 +25,24 @@ model SectionContent {
 // ── Structured, repeating collections ───────────────────────────
 
 model Project {
-  id          String   @id @default(uuid())
-  title       String
-  description String
-  imageUrl    String
-  tags        String[]
-  liveUrl     String?
-  repoUrl     String?
-  featured    Boolean  @default(false)
-  order       Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           String   @id @default(uuid())
+  title        String
+  subtitle     String?
+  description  String
+  imageUrl     String
+  tags         String[]
+  liveUrl      String?
+  repoUrl      String?
+  featured     Boolean  @default(false)
+  order        Int      @default(0)
+  year         String   @default("")
+  status       String   @default("Production")
+  category     String   @default("professional") // "professional" | "personal"
+  keyTakeaways String[] @default([])
+  icon         String?  // emoji
+  accentColor  String   @default("blue") // blue|purple|pink|orange|teal|amber
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   @@map("projects")
 }
@@ -48,6 +55,8 @@ model Experience {
   skillsGained String[]
   isLatest     Boolean  @default(false)
   order        Int      @default(0)
+  era          String   @default("") // context label, e.g. "PERSONAL PROJECT"
+  description  String   @default("")
 
   @@map("experience")
 }
@@ -65,15 +74,32 @@ model SkillCategory {
 }
 
 model Skill {
-  id         String        @id @default(uuid())
-  name       String
-  icon       String? // lucide icon name — quick fallback, no upload needed
-  imageUrl   String? // Cloudinary URL — real brand logo, takes priority over icon
-  categoryId String
-  category   SkillCategory @relation(fields: [categoryId], references: [id])
-  order      Int           @default(0)
+  id          String        @id @default(uuid())
+  name        String
+  icon        String? // lucide icon name — quick fallback, no upload needed
+  imageUrl    String? // Cloudinary URL — real brand logo, takes priority over icon
+  categoryId  String
+  category    SkillCategory @relation(fields: [categoryId], references: [id])
+  order       Int           @default(0)
+  proficiency Int           @default(80)
 
   @@map("skills")
+}
+
+model Certificate {
+  id           String   @id @default(uuid())
+  title        String
+  issuer       String
+  issueDate    String   // free text, e.g. "Issued 2024"
+  credentialId String?
+  icon         String?  // emoji
+  skills       String[] @default([])
+  verifyUrl    String?
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("certificates")
 }
 
 model ResumeEntry {
