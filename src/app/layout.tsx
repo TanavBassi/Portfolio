@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter, Playfair_Display, Roboto_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Space_Grotesk, Roboto_Mono } from "next/font/google";
 import "./global.css";
 import { cn } from "@/lib/utils";
 import { readSection } from "@/lib/content/read-write";
@@ -15,9 +15,10 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 const robotoMono = Roboto_Mono({
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased",robotoMono.variable, playfair.variable, geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn("h-full", "antialiased",robotoMono.variable, spaceGrotesk.variable, geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
       <body className="min-h-full flex flex-col bg-background">{children}</body>
     </html>

@@ -2,17 +2,17 @@
 @import "tw-animate-css";
 
 :root {
-    /* Dark-navy "space" palette used throughout the site */
-    --background: #05070d;
+    /* Neutral near-black "reference site" palette */
+    --background: #0a0a0a;
     --foreground: #f5f5f5;
 
-    --primary: #3b82f6; /* blue-500, matches the hero gradient */
+    --primary: #3b82f6; /* blue-500 */
     --primary-foreground: #ffffff;
 
-    --secondary: #111726;
+    --secondary: #131313;
     --secondary-foreground: #f5f5f5;
 
-    --muted: #161b26;
+    --muted: #161616;
     --muted-foreground: #9ca3af;
 
     --destructive: #ef4444;
@@ -20,12 +20,21 @@
     --border: rgba(255, 255, 255, 0.1);
     --input: rgba(255, 255, 255, 0.1);
     --ring: #3b82f6;
+
+    /* Accent palette — used for gradients, per-project theming, and
+       the journey timeline's cycling dot colors. */
+    --accent-blue: #3b82f6;
+    --accent-purple: #a855f7;
+    --accent-pink: #ec4899;
+    --accent-orange: #f97316;
+    --accent-teal: #14b8a6;
+    --accent-amber: #f59e0b;
 }
 
 /* Tailwind CSS v4 directive */
 /* stylelint-disable-next-line at-rule-no-unknown */
 @theme inline {
-    --font-heading: var(--font-playfair);
+    --font-heading: var(--font-space-grotesk);
     --font-subheading: var(--font-roboto-mono);
     --font-body: var(--font-sans);
 
@@ -47,11 +56,18 @@
     --color-input: var(--input);
     --color-ring: var(--ring);
 
+    --color-accent-blue: var(--accent-blue);
+    --color-accent-purple: var(--accent-purple);
+    --color-accent-pink: var(--accent-pink);
+    --color-accent-orange: var(--accent-orange);
+    --color-accent-teal: var(--accent-teal);
+    --color-accent-amber: var(--accent-amber);
+
     /* bg-taupe-900 is already used in layout.tsx / navbar.tsx */
-    --color-taupe-950: #05070d;
-    --color-taupe-900: #0a0e1a;
-    --color-taupe-800: #111726;
-    --color-taupe-700: #1a2233;
+    --color-taupe-950: #0a0a0a;
+    --color-taupe-900: #0d0d0d;
+    --color-taupe-800: #131313;
+    --color-taupe-700: #1c1c1c;
 }
 
 /*
@@ -67,4 +83,48 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
     pointer-events: none;
     position: absolute;
     right: 0;
+}
+
+/* ── Shared motion: infinite marquee (Skills slider, hero tech ticker) ── */
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.marquee-row {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+.marquee-track-reverse {
+    animation-direction: reverse;
+}
+
+.marquee-row:hover .marquee-track,
+.marquee-row:focus-within .marquee-track {
+    animation-play-state: paused;
+}
+
+/* ── Shared motion: scroll-reveal (see src/lib/scroll-reveal.ts) ── */
+
+.reveal {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none !important;
+    }
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }
