@@ -3,7 +3,7 @@
 import { useState } from "react";
 import ArrayTableField, { type ArrayFieldDef } from "@/components/admin/ArrayTableField";
 
-type Social = { platform: string; icon: string; url: string; visible: boolean };
+type Social = { platform: string; icon: string; url: string; visible: boolean; description: string };
 
 export type ContactData = {
   heading: string;
@@ -18,6 +18,7 @@ const SOCIAL_FIELDS: ArrayFieldDef[] = [
   { name: "platform", label: "Platform", type: "text" },
   { name: "icon", label: "Icon (lucide name)", type: "text" },
   { name: "url", label: "URL", type: "text" },
+  { name: "description", label: "One-line description", type: "text" },
   { name: "visible", label: "Visible", type: "boolean" },
 ];
 

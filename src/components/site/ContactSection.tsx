@@ -1,5 +1,8 @@
 import { readSection } from "@/lib/content/read-write";
+import { resolveIcon } from "@/lib/icons";
 import ContactForm from "./ContactForm";
+
+type Social = { platform: string; icon: string; url: string; visible: boolean; description: string };
 
 type ContactContent = {
   heading: string;
@@ -7,48 +10,59 @@ type ContactContent = {
   email: string;
   phone: string;
   location: string;
-  socials: { platform: string; icon: string; url: string; visible: boolean }[];
+  socials: Social[];
 };
 
 export default async function ContactSection() {
   const contact = (await readSection("contact")) as ContactContent | null;
   if (!contact) return null;
 
+  const visibleSocials = contact.socials?.filter((s) => s.visible) ?? [];
+
   return (
     <section id="contact" className="px-4 md:px-12 py-14 md:py-20">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <h2 className="font-heading text-3xl font-bold text-white">{contact.heading}</h2>
-            <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
-          </div>
-          {contact.subtitle && (
-            <p className="text-white/60 font-body text-sm">{contact.subtitle}</p>
-          )}
-
-          <div className="flex flex-col gap-2 mt-4 text-sm font-body text-white/70">
-            <span>{contact.email}</span>
-            <span>{contact.phone}</span>
-            <span>{contact.location}</span>
-          </div>
-
-          <div className="flex gap-3 mt-4">
-            {contact.socials
-              ?.filter((s) => s.visible)
-              .map((social) => (
-                <a
-                  key={social.platform}
-                  href={social.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs font-mono text-white/60 border border-white/10 rounded-md px-3 py-1.5 hover:border-teal-400/40 hover:text-teal-400 transition-colors"
-                >
-                  {social.platform}
-                </a>
-              ))}
-          </div>
+      <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <h2 className="font-heading text-3xl font-bold text-white">{contact.heading}</h2>
+          <span className="w-1.5 h-1.5 rounded-full bg-accent-teal" />
         </div>
+        {contact.subtitle && <p className="text-white/60 font-body text-sm">{contact.subtitle}</p>}
+        <div className="flex flex-wrap justify-center gap-4 mt-4 text-sm font-body text-white/70">
+          {contact.email && <span>{contact.email}</span>}
+          {contact.phone && <span>{contact.phone}</span>}
+          {contact.location && <span>{contact.location}</span>}
+        </div>
+      </div>
 
+      {visibleSocials.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+          {visibleSocials.map((social) => {
+            const Icon = resolveIcon(social.icon);
+            return (
+              <a
+                key={social.platform}
+                href={social.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-xl border border-white/10 bg-white/5 p-5 flex flex-col gap-3 hover:border-accent-teal/40 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="font-heading font-bold text-white">{social.platform}</h3>
+                  <Icon size={18} className="text-white/50 group-hover:text-accent-teal transition-colors" />
+                </div>
+                {social.description && (
+                  <p className="text-xs text-white/50 font-body">{social.description}</p>
+                )}
+                <span className="text-xs text-accent-teal mt-auto pt-1">
+                  Connect on {social.platform} ↗
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="max-w-xl mx-auto">
         <ContactForm />
       </div>
     </section>
