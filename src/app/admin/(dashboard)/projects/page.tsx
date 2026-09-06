@@ -4,11 +4,31 @@ import SectionHeadingEditor from "@/components/admin/SectionHeadingEditor";
 
 const FIELDS: FieldDef[] = [
   { name: "title", label: "Title", type: "text" },
+  { name: "subtitle", label: "Subtitle (e.g. role @ company)", type: "text" },
   { name: "description", label: "Description", type: "textarea" },
   { name: "imageUrl", label: "Image URL", type: "text" },
-  { name: "tags", label: "Tags", type: "tags" },
+  { name: "tags", label: "Tech stack tags", type: "tags" },
+  { name: "keyTakeaways", label: "Key takeaways / skills mastered", type: "tags" },
   { name: "liveUrl", label: "Live URL", type: "text" },
   { name: "repoUrl", label: "Repo URL", type: "text" },
+  { name: "year", label: "Year", type: "text" },
+  { name: "status", label: "Status (e.g. Production, Completed)", type: "text" },
+  {
+    name: "category",
+    label: "Category",
+    type: "select",
+    options: [
+      { label: "Professional", value: "professional" },
+      { label: "Personal", value: "personal" },
+    ],
+  },
+  { name: "icon", label: "Icon (emoji)", type: "text" },
+  {
+    name: "accentColor",
+    label: "Accent color",
+    type: "select",
+    options: ["blue", "purple", "pink", "orange", "teal", "amber"],
+  },
   { name: "featured", label: "Featured", type: "boolean" },
   { name: "order", label: "Order", type: "number" },
 ];
@@ -37,7 +57,7 @@ export default async function AdminProjectsPage() {
       <SectionTableEditor
         section="projects"
         fields={FIELDS}
-        columns={["title", "featured"]}
+        columns={["title", "category", "featured"]}
         initialRows={rows as { id: string }[]}
       />
     </div>
