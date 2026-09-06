@@ -5,6 +5,7 @@ import ArrayTableField, { type ArrayFieldDef } from "@/components/admin/ArrayTab
 import StringListField from "@/components/admin/StringListField";
 
 type CtaButton = { label: string; href: string; visible: boolean; style: "default" | "outline" };
+type Stat = { label: string; value: string };
 
 export type HeroData = {
   greeting: string;
@@ -13,7 +14,10 @@ export type HeroData = {
   description: string;
   image: string | null;
   ctaButtons: CtaButton[];
-  stats: { yearsExperience: number };
+  badgeText: string;
+  badgeVisible: boolean;
+  stats: Stat[];
+  codeSnippet: string;
 };
 
 const CTA_FIELDS: ArrayFieldDef[] = [
@@ -21,6 +25,11 @@ const CTA_FIELDS: ArrayFieldDef[] = [
   { name: "href", label: "Link", type: "text" },
   { name: "style", label: "Style", type: "select", options: ["default", "outline"] },
   { name: "visible", label: "Visible", type: "boolean" },
+];
+
+const STAT_FIELDS: ArrayFieldDef[] = [
+  { name: "label", label: "Label", type: "text" },
+  { name: "value", label: "Value", type: "text" },
 ];
 
 const inputClass =
@@ -75,6 +84,30 @@ export default function HeroEditor({ initialData }: { initialData: HeroData }) {
         </label>
       </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label className="flex flex-col gap-1 text-sm text-white/80">
+          Badge text
+          <input
+            type="text"
+            value={data.badgeText}
+            onChange={(e) => setData({ ...data, badgeText: e.target.value })}
+            placeholder="Open to work — freelance & full-time"
+            className={inputClass}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-white/80">
+          Badge visible
+          <select
+            value={String(data.badgeVisible)}
+            onChange={(e) => setData({ ...data, badgeVisible: e.target.value === "true" })}
+            className={inputClass}
+          >
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </label>
+      </div>
+
       <label className="flex flex-col gap-1 text-sm text-white/80">
         Description
         <textarea
@@ -85,33 +118,39 @@ export default function HeroEditor({ initialData }: { initialData: HeroData }) {
         />
       </label>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <label className="flex flex-col gap-1 text-sm text-white/80">
-          Photo / animation image URL
-          <input
-            type="text"
-            value={data.image ?? ""}
-            onChange={(e) => setData({ ...data, image: e.target.value || null })}
-            className={inputClass}
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-white/80">
-          Years experience
-          <input
-            type="number"
-            value={data.stats.yearsExperience}
-            onChange={(e) =>
-              setData({ ...data, stats: { yearsExperience: Number(e.target.value) || 0 } })
-            }
-            className={inputClass}
-          />
-        </label>
-      </div>
+      <label className="flex flex-col gap-1 text-sm text-white/80">
+        Photo / animation image URL
+        <input
+          type="text"
+          value={data.image ?? ""}
+          onChange={(e) => setData({ ...data, image: e.target.value || null })}
+          className={inputClass}
+        />
+      </label>
+
+      <label className="flex flex-col gap-1 text-sm text-white/80">
+        Code snippet (shown in the hero&apos;s code-window panel)
+        <textarea
+          value={data.codeSnippet}
+          onChange={(e) => setData({ ...data, codeSnippet: e.target.value })}
+          rows={6}
+          spellCheck={false}
+          className={`${inputClass} font-mono text-xs`}
+        />
+      </label>
 
       <StringListField
         label="Typewriter roles"
         value={data.roles}
         onChange={(roles) => setData({ ...data, roles })}
+      />
+
+      <ArrayTableField
+        title="Stats row"
+        fields={STAT_FIELDS}
+        columns={["label", "value"]}
+        value={data.stats}
+        onChange={(stats) => setData({ ...data, stats: stats as Stat[] })}
       />
 
       <ArrayTableField
