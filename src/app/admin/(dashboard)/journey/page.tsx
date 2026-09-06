@@ -4,6 +4,8 @@ import SectionHeadingEditor from "@/components/admin/SectionHeadingEditor";
 
 const FIELDS: FieldDef[] = [
   { name: "title", label: "Title", type: "text" },
+  { name: "era", label: "Era / context label", type: "text" },
+  { name: "description", label: "Description", type: "textarea" },
   { name: "year", label: "Year", type: "text" },
   { name: "icon", label: "Icon (lucide name)", type: "text" },
   { name: "skillsGained", label: "Skills Gained", type: "tags" },
