@@ -19,7 +19,12 @@ async function loginAction(formData: FormData) {
   } catch (err) {
     if (err instanceof AuthError) {
       const query = callbackUrl ? `&callbackUrl=${encodeURIComponent(String(callbackUrl))}` : "";
-      redirect(`/admin/login?error=1${query}`);
+      // Only a genuine wrong email/password gets the friendly message.
+      // Anything else (missing AUTH_SECRET, misconfigured host, etc.) is a
+      // server config problem — surface it distinctly so it never gets
+      // mistaken for "the password is wrong" again.
+      const reason = err.type === "CredentialsSignin" ? "1" : "config";
+      redirect(`/admin/login?error=${reason}${query}`);
     }
     throw err;
   }
@@ -43,7 +48,12 @@ export default async function AdminLoginPage({
           <p className="text-sm text-muted-foreground mt-1">Manage your portfolio&apos;s content.</p>
         </div>
 
-        {error && (
+        {error === "config" && (
+          <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-md px-3 py-2">
+            Server configuration error — check the server logs (this is not a wrong-password issue).
+          </p>
+        )}
+        {error === "1" && (
           <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-md px-3 py-2">
             Wrong email or password.
           </p>
