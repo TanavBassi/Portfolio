@@ -27,6 +27,7 @@ export default async function AdminTechStackPage() {
     { name: "categoryId", label: "Category", type: "select", options: categoryOptions },
     { name: "icon", label: "Icon (lucide name, fallback)", type: "text" },
     { name: "imageUrl", label: "Logo image (overrides icon)", type: "image" },
+    { name: "proficiency", label: "Proficiency % (0-100)", type: "number" },
     { name: "order", label: "Order", type: "number" },
   ];
 
@@ -65,7 +66,7 @@ export default async function AdminTechStackPage() {
           <SectionTableEditor
             section="techstack"
             fields={SKILL_FIELDS}
-            columns={["name", "categoryId"]}
+            columns={["name", "categoryId", "proficiency"]}
             initialRows={skills as { id: string }[]}
           />
         )}
