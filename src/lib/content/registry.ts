@@ -14,6 +14,7 @@ export const JSON_SECTIONS = [
   "journeyMeta",
   "techstackMeta",
   "projectsMeta",
+  "certificatesMeta",
 ] as const;
 
 export const TABLE_SECTIONS = [
@@ -22,6 +23,7 @@ export const TABLE_SECTIONS = [
   "techstack",
   "techstackCategories",
   "resume",
+  "certificates",
 ] as const;
 
 export type JsonSectionKey = (typeof JSON_SECTIONS)[number];
@@ -92,6 +94,14 @@ const tableHandlers: Record<TableSectionKey, TableHandler> = {
         ? prisma.resumeEntry.update({ where: { id: id as string }, data: data as never })
         : prisma.resumeEntry.create({ data: data as never }),
     remove: (id) => prisma.resumeEntry.delete({ where: { id } }),
+  },
+  certificates: {
+    list: () => prisma.certificate.findMany({ orderBy: { order: "asc" } }),
+    upsert: ({ id, ...data }) =>
+      id
+        ? prisma.certificate.update({ where: { id: id as string }, data: data as never })
+        : prisma.certificate.create({ data: data as never }),
+    remove: (id) => prisma.certificate.delete({ where: { id } }),
   },
 };
 

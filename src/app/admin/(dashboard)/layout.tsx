@@ -20,6 +20,7 @@ const NAV_GROUPS = [
       { href: "/admin/journey", label: "Journey" },
       { href: "/admin/techstack", label: "Tech Stack" },
       { href: "/admin/projects", label: "Projects" },
+      { href: "/admin/certificates", label: "Certificates" },
       { href: "/admin/resume", label: "Resume" },
       { href: "/admin/contact", label: "Contact" },
       { href: "/admin/cookie-banner", label: "Cookie Banner" },
