@@ -36,12 +36,12 @@ function ProjectCard({ project, stackIndex }: { project: Project; stackIndex: nu
       style={{ top: `${96 + stackIndex * 16}px`, zIndex: stackIndex + 1 }}
     >
       <div className={`rounded-2xl border ${accent.border} bg-secondary shadow-2xl shadow-black/40 overflow-hidden`}>
-        <div className={`flex items-center justify-between px-6 py-4 border-b ${accent.border} ${accent.bg}`}>
-          <div className="flex items-center gap-3">
-            <span className="text-xl">{project.icon || "💼"}</span>
-            <h3 className="font-heading text-xl font-bold text-white">{project.title}</h3>
-            <span className="text-xs text-white/40 font-mono">{project.year}</span>
-            <span className={`text-[10px] uppercase tracking-wide rounded-full border ${accent.border} ${accent.text} px-2 py-0.5`}>
+        <div className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 sm:px-6 py-4 border-b ${accent.border} ${accent.bg}`}>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+            <span className="text-xl shrink-0">{project.icon || "💼"}</span>
+            <h3 className="font-heading text-lg sm:text-xl font-bold text-white truncate">{project.title}</h3>
+            <span className="text-xs text-white/40 font-mono shrink-0">{project.year}</span>
+            <span className={`text-[10px] uppercase tracking-wide rounded-full border ${accent.border} ${accent.text} px-2 py-0.5 shrink-0`}>
               {project.status}
             </span>
           </div>
@@ -49,7 +49,7 @@ function ProjectCard({ project, stackIndex }: { project: Project; stackIndex: nu
             <Link
               href={project.liveUrl ?? project.repoUrl ?? "#"}
               target="_blank"
-              className={`text-xs font-medium rounded-full px-3 py-1.5 ${accent.bg} ${accent.text}`}
+              className={`shrink-0 text-xs font-medium rounded-full px-3 py-1.5 ${accent.bg} ${accent.text}`}
             >
               View Project ↗
             </Link>
