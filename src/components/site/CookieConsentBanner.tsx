@@ -87,7 +87,7 @@ export default function CookieConsentBanner({ content }: { content: CookieBanner
 
   return (
     <div className="fixed bottom-0 inset-x-0 z-50 p-4">
-      <div className="mx-auto max-w-3xl rounded-xl border border-white/10 bg-[#0d1220]/95 backdrop-blur px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-xl">
+      <div className="mx-auto max-w-3xl rounded-xl border border-white/10 bg-taupe-800/95 backdrop-blur px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-xl">
         <p className="text-xs text-white/70 font-body flex-1">
           {content.message}{" "}
           <a href={content.policyUrl} className="underline text-teal-400 hover:text-teal-300">

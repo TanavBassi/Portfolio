@@ -14,20 +14,18 @@ export default async function Navbar() {
   if (!navbar) return null;
 
   return (
-    <nav className="relative bg-taupe-900 w-full h-16 flex items-center justify-between px-4 md:px-8">
-      <Link
-        href="/"
-        className="text-2xl font-bold font-heading bg-linear-to-r from-blue-500 to-teal-500 bg-clip-text text-transparent"
-      >
+    <nav className="relative bg-background/80 backdrop-blur-sm border-b border-white/10 w-full h-16 flex items-center justify-between px-4 md:px-8 sticky top-0 z-50">
+      <Link href="/" className="text-xl font-heading font-bold text-white">
         {navbar.logoText}
+        <span className="text-accent-teal">.</span>
       </Link>
 
-      <ul className="hidden md:flex items-center gap-6 text-white font-body text-lg">
+      <ul className="hidden md:flex items-center gap-8 text-white/70 font-body text-sm">
         {navbar.items
           ?.filter((item) => item.visible)
           .map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="hover:text-teal-400 transition-colors">
+              <Link href={item.href} className="hover:text-white transition-colors">
                 {item.label}
               </Link>
             </li>
@@ -36,6 +34,7 @@ export default async function Navbar() {
           <li>
             <Button
               size="sm"
+              className="rounded-full"
               nativeButton={false}
               render={<Link href={navbar.hireMeButton.href}>{navbar.hireMeButton.label}</Link>}
             />
