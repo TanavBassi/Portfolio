@@ -8,6 +8,11 @@ export const defaults: SiteContent = {
     logoText: "Tanav Bassi",
     items: [
       {
+        label: "About",
+        href: "#about",
+        visible: true
+      },
+      {
         label: "Work",
         href: "#work",
         visible: true
@@ -40,23 +45,30 @@ export const defaults: SiteContent = {
       "Full stack developer"
     ],
     description: "I build web and mobile apps end to end, from React and React Native screens to the Node.js and NestJS APIs, caching and databases behind them.",
+    pathText: "AI powered full stack developer",
     image: null,
     ctaButtons: [
       {
-        label: "See my work",
+        label: "Explore my work",
         href: "#work",
         visible: true,
         style: "default"
       },
       {
-        label: "Download CV",
-        href: "/Tanav-Bassi-Resume.pdf",
+        label: "Let's talk",
+        href: "#contact",
         visible: true,
         style: "outline"
       }
     ]
   },
   about: {
+    statement: "I build the screen you tap, the API that answers it and the database that remembers.",
+    focus: [
+      { title: "Full stack", text: "React and Next.js in front, Node.js and NestJS behind, PostgreSQL and MongoDB underneath." },
+      { title: "Mobile", text: "Android and iOS apps from one codebase with React Native and Expo, usable offline." },
+      { title: "Product", text: "From requirements and screens to a working, tested feature that people can use." }
+    ],
     bio: "I'm a full stack developer with an eye for UI/UX design. I enjoy turning ideas into real products that solve problems.",
     image: "/images/tanav-mountains.webp",
     stats: [
@@ -75,7 +87,7 @@ export const defaults: SiteContent = {
     ]
   },
   contact: {
-    heading: "Have a role or a project in mind? Write to me.",
+    heading: "Have an idea? Let's build it.",
     subtitle: "",
     email: "tanavbassi23@gmail.com",
     phone: "",
@@ -122,26 +134,13 @@ export const defaults: SiteContent = {
   ai: {
     heading: "AI-assisted product development and engineering",
     points: [
-      {
-        area: "Development",
-        text: "I use AI tools to speed up full stack development, improve code quality, troubleshoot complex issues and streamline my workflow."
-      },
-      {
-        area: "Design",
-        text: "AI-assisted workflows help me explore UI/UX ideas, design screens, build prototypes and turn product requirements into working features."
-      },
-      {
-        area: "Research and debugging",
-        text: "I apply AI to technical research, debugging, API development, architecture planning and finding performance bottlenecks."
-      },
-      {
-        area: "Product",
-        text: "I explore AI-driven ways to improve the user experience, automate repetitive development tasks and make products more useful."
-      },
-      {
-        area: "Staying in control",
-        text: "I work closely with AI tools, and I keep control of the technical decisions, code quality, testing and implementation."
-      }
+      { area: "Development", text: "I use AI tools to work faster on full stack features, improve code quality and automate repetitive tasks." },
+      { area: "UI/UX exploration", text: "AI helps me explore ideas, design screens and build prototypes before I commit to one direction." },
+      { area: "Technical research", text: "I use it for technical research: comparing approaches and understanding unfamiliar tools." },
+      { area: "Debugging", text: "It helps me trace complex issues and find performance bottlenecks sooner." },
+      { area: "Architecture planning", text: "I use it while planning how an app and its APIs should be structured." },
+      { area: "Product development", text: "It helps me turn product requirements into working features and look for ways to improve the experience." },
+      { area: "Staying in control", text: "AI assists, I decide. The technical choices, code quality, testing and final implementation stay with me." }
     ]
   },
   projects: [
@@ -350,44 +349,46 @@ export const defaults: SiteContent = {
   ],
   skillGroups: [
     {
-      name: "Frontend and mobile",
+      name: "Frontend",
       skills: [
         { name: "React", imageUrl: null },
         { name: "Next.js", imageUrl: null },
-        { name: "Vue.js", imageUrl: null },
-        { name: "Tailwind CSS", imageUrl: null },
-        { name: "React Native", imageUrl: null },
-        { name: "Expo", imageUrl: null },
         { name: "TypeScript", imageUrl: null },
         { name: "JavaScript", imageUrl: null },
+        { name: "Tailwind CSS", imageUrl: null },
+        { name: "Vue.js", imageUrl: null },
         { name: "HTML", imageUrl: null },
         { name: "CSS", imageUrl: null },
-        { name: "Bootstrap", imageUrl: null }
-      ]
-    },
-    {
-      name: "State and offline storage",
-      skills: [
+        { name: "Bootstrap", imageUrl: null },
         { name: "TanStack Query", imageUrl: null },
         { name: "Zustand", imageUrl: null },
         { name: "Redux Toolkit", imageUrl: null },
-        { name: "MMKV", imageUrl: null },
-        { name: "AsyncStorage", imageUrl: null },
         { name: "Axios", imageUrl: null }
       ]
     },
     {
-      name: "Backend and real-time",
+      name: "Mobile development",
+      skills: [
+        { name: "React Native", imageUrl: null },
+        { name: "Expo", imageUrl: null },
+        { name: "MMKV", imageUrl: null },
+        { name: "AsyncStorage", imageUrl: null },
+        { name: "SecureStore", imageUrl: null }
+      ]
+    },
+    {
+      name: "Backend",
       skills: [
         { name: "Node.js", imageUrl: null },
         { name: "NestJS", imageUrl: null },
         { name: "Express", imageUrl: null },
         { name: "Java", imageUrl: null },
         { name: "REST APIs", imageUrl: null },
-        { name: "Socket.IO", imageUrl: null },
-        { name: "WebSockets", imageUrl: null },
-        { name: "RabbitMQ", imageUrl: null },
-        { name: "BullMQ", imageUrl: null }
+        { name: "JWT", imageUrl: null },
+        { name: "Sign in with Apple", imageUrl: null },
+        { name: "WhatsApp OTP", imageUrl: null },
+        { name: "bcrypt", imageUrl: null },
+        { name: "Argon2", imageUrl: null }
       ]
     },
     {
@@ -395,28 +396,26 @@ export const defaults: SiteContent = {
       skills: [
         { name: "PostgreSQL", imageUrl: null },
         { name: "MongoDB", imageUrl: null },
+        { name: "Redis", imageUrl: null },
         { name: "Prisma", imageUrl: null },
-        { name: "Redis", imageUrl: null }
+        { name: "Database indexing", imageUrl: null },
+        { name: "Connection pooling", imageUrl: null }
       ]
     },
     {
-      name: "Security and sign-in",
+      name: "Real-time technologies",
       skills: [
-        { name: "JWT", imageUrl: null },
-        { name: "Sign in with Apple", imageUrl: null },
-        { name: "WhatsApp OTP", imageUrl: null },
-        { name: "SecureStore", imageUrl: null },
-        { name: "bcrypt", imageUrl: null },
-        { name: "Argon2", imageUrl: null },
+        { name: "Socket.IO", imageUrl: null },
+        { name: "WebSockets", imageUrl: null },
+        { name: "RabbitMQ", imageUrl: null },
+        { name: "BullMQ", imageUrl: null },
         { name: "APNs and FCM push notifications", imageUrl: null }
       ]
     },
     {
-      name: "System design and tools",
+      name: "Tools and architecture",
       skills: [
         { name: "Multi-tenant SaaS", imageUrl: null },
-        { name: "Database indexing", imageUrl: null },
-        { name: "Connection pooling", imageUrl: null },
         { name: "Docker", imageUrl: null },
         { name: "Git", imageUrl: null },
         { name: "Bitbucket", imageUrl: null },

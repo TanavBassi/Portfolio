@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { animate, stagger } from "animejs";
 
 const WORDS = ["CODE", "BUILD", "TEST", "SHIP"];
-// Where each letter of TANAV flies in from, as a share of the screen: x, y, rotation
+// Where the letters of the name fly in from, in turn, as a share of the screen: x, y, rotation
 const FROM = [[-1, 0, -50], [-0.35, -1, 35], [0, 1.1, -25], [0.35, -1, -35], [1, 0, 50]];
 const AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -46,13 +46,10 @@ export default function Loader({ name }: { name: string }) {
           x: (i) => FROM[i % 5][0] * innerWidth,
           y: (i) => FROM[i % 5][1] * innerHeight,
           rotation: (i) => FROM[i % 5][2],
-          stagger: 0.09, duration: 1.15,
+          stagger: 0.05, duration: 1.15,
         }, 0)
-        .from(".ridge", { yPercent: 40 }, 0)
-        // 2. then the portrait slides up from the bottom
-        .from(".portrait-in", { yPercent: 105, duration: 1.3 }, 1.05)
-        // 3. then the text
-        .from(".nav, .hero-copy > *, .facts", { autoAlpha: 0, y: 24, stagger: 0.07, duration: 0.8 }, 1.6);
+        // 2. then the rest
+        .from(".bar-in, .hero .role, .hero-copy > *, .hero-side > *", { autoAlpha: 0, y: 24, stagger: 0.06, duration: 0.8 }, 0.9);
 
       const progress = { p: 0 };
       const show = () => {
@@ -66,13 +63,12 @@ export default function Loader({ name }: { name: string }) {
       };
       show();
 
-      const fill = gsap.to(progress, { p: 0.9, duration: 1.1, ease: "power2.inOut", onUpdate: show });
+      const fill = gsap.to(progress, { p: 0.9, duration: 0.8, ease: "power2.inOut", onUpdate: show });
       const assets = Promise.all([
         document.fonts.ready,
-        document.querySelector<HTMLImageElement>(".portrait img")?.decode().catch(() => {}),
         fill.then(),
       ]);
-      const limit = new Promise((r) => setTimeout(r, 3500));
+      const limit = new Promise((r) => setTimeout(r, 2500));
 
       Promise.race([assets, limit]).then(() => {
         if (stopped) return;

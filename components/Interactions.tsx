@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 
-const MAGNETS = ".btn, .theme, .nav a, .mail, .extra h3 a, .certs a";
+const MAGNETS = ".btn, .theme, .bar .link, .brand, .burger, .to-top, .mail, .social, .extra h3 a, .certs a";
 
 /**
  * Mouse effects for the whole page, from one set of listeners:

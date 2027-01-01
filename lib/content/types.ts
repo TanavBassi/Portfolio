@@ -35,11 +35,21 @@ export type JsonContent = {
     name: string;
     roles: string[];
     description: string;
+    /** Flows along a curved line behind the AI section. Empty hides it. */
+    pathText: string;
     /** Empty shows the built-in drawing, whose head follows the cursor. */
     image: string | null;
     ctaButtons: { label: string; href: string; visible: boolean; style: "default" | "outline" }[];
   };
-  about: { bio: string; image: string | null; stats: { label: string; value: string }[] };
+  about: {
+    /** The large sentence that lights up as you scroll */
+    statement: string;
+    bio: string;
+    focus: { title: string; text: string }[];
+    /** The photo beside Education */
+    image: string | null;
+    stats: { label: string; value: string }[];
+  };
   contact: {
     heading: string;
     subtitle: string;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { HeroPull } from "./MagneticHero";
+import type { PullEvent } from "./Pull";
 import Photo from "./Photo";
 
 const SRC = "/images/tanav-hero.webp";
@@ -29,7 +29,7 @@ export default function Portrait({ image, name }: { image: string | null; name: 
 
   useEffect(() => {
     const canvas = ref.current;
-    const hero = canvas?.closest<HTMLElement>(".hero");
+    const hero = canvas?.closest<HTMLElement>("[data-pull]");
     const gl = canvas?.getContext("webgl", { premultipliedAlpha: true });
     if (!canvas || !hero || !gl) return; // the plain image stays visible
 
@@ -57,7 +57,7 @@ export default function Portrait({ image, name }: { image: string | null; name: 
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
-    const onPull = (e: Event) => draw((e as HeroPull).detail.x, (e as HeroPull).detail.y);
+    const onPull = (e: Event) => draw((e as PullEvent).detail.x, (e as PullEvent).detail.y);
     const onLost = () => canvas.classList.remove("on");
 
     const img = new window.Image();
@@ -75,11 +75,11 @@ export default function Portrait({ image, name }: { image: string | null; name: 
     };
     img.src = SRC;
 
-    hero.addEventListener("heropull", onPull);
+    hero.addEventListener("pull", onPull);
     canvas.addEventListener("webglcontextlost", onLost);
     return () => {
       img.onload = null;
-      hero.removeEventListener("heropull", onPull);
+      hero.removeEventListener("pull", onPull);
       canvas.removeEventListener("webglcontextlost", onLost);
     };
   }, []);
@@ -87,7 +87,7 @@ export default function Portrait({ image, name }: { image: string | null; name: 
   return (
     <div className="portrait">
       <div className="portrait-in">
-        <Photo src={image || SRC} alt={`Portrait of ${name}`} className={image ? "own" : undefined} width={W} height={H} priority sizes="(max-width: 860px) 112vw, 62vw" />
+        <Photo src={image || SRC} alt={`Portrait of ${name}`} className={image ? "own" : undefined} width={W} height={H} sizes="(max-width: 860px) 100vw, 45vw" />
         {!image && <canvas ref={ref} width={W} height={H} aria-hidden="true" />}
       </div>
     </div>

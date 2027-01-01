@@ -29,7 +29,7 @@ export default function ProjectArt({ art }: { art: Art }) {
           <div className="week">
             {[["Mon", 88], ["Tue", 100], ["Wed", 76], ["Thu", 0], ["Fri", 94]].map(([d, h]) => (
               <div key={d}>
-                <div className="bar">
+                <div className="bar-day">
                   {h ? <i style={{ height: `${h}%` }} /> : <em>Leave</em>}
                 </div>
                 <span>{d}</span>

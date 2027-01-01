@@ -7,6 +7,8 @@ import ArrayTableField, { type ArrayFieldDef } from "@/components/admin/ArrayTab
 type Stat = { label: string; value: string };
 
 export type AboutData = {
+  statement: string;
+  focus: { title: string; text: string }[];
   bio: string;
   image: string | null;
   stats: Stat[];
@@ -15,6 +17,11 @@ export type AboutData = {
 const STAT_FIELDS: ArrayFieldDef[] = [
   { name: "label", label: "Label", type: "text" },
   { name: "value", label: "Value", type: "text" },
+];
+
+const FOCUS_FIELDS: ArrayFieldDef[] = [
+  { name: "title", label: "Title", type: "text" },
+  { name: "text", label: "Text", type: "textarea" },
 ];
 
 const inputClass =
@@ -49,7 +56,12 @@ export default function AboutEditor({ initialData }: { initialData: AboutData })
   return (
     <div className="flex flex-col gap-8 max-w-2xl">
       <label className="flex flex-col gap-1 text-sm text-white/80">
-        Short bio (optional, shown above Education)
+        Large sentence that lights up as people scroll
+        <textarea value={data.statement} onChange={(e) => setData({ ...data, statement: e.target.value })} rows={3} className={inputClass} />
+      </label>
+
+      <label className="flex flex-col gap-1 text-sm text-white/80">
+        Short introduction, under the large sentence
         <textarea
           value={data.bio}
           onChange={(e) => setData({ ...data, bio: e.target.value })}
@@ -64,7 +76,15 @@ export default function AboutEditor({ initialData }: { initialData: AboutData })
       </div>
 
       <ArrayTableField
-        title="Facts on the opening screen"
+        title="What you focus on"
+        fields={FOCUS_FIELDS}
+        columns={["title"]}
+        value={data.focus}
+        onChange={(focus) => setData({ ...data, focus: focus as AboutData["focus"] })}
+      />
+
+      <ArrayTableField
+        title="Facts"
         fields={STAT_FIELDS}
         columns={["label", "value"]}
         value={data.stats}

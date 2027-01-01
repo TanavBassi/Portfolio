@@ -36,7 +36,7 @@ export default function Cursor() {
       el.classList.toggle("tag", beside);
       el.classList.toggle("label", !!named && !beside);
       el.classList.toggle("link", !named && !!t.closest("a, button"));
-      el.classList.toggle("card", !named && !t.closest("a, button") && !!t.closest(".shift"));
+      el.classList.toggle("over", !named && !t.closest("a, button") && !!t.closest(".shift"));
     };
     const leave = () => el.classList.remove("on");
 

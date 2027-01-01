@@ -2,14 +2,13 @@
 
 import { useEffect, useRef } from "react";
 
-export type HeroPull = CustomEvent<{ x: number; y: number }>;
+export type PullEvent = CustomEvent<{ x: number; y: number }>;
 
 /**
- * Tracks the cursor over the opening screen and eases toward it. The result, -1 to 1
- * on each axis, is written to --mx and --my for the CSS layers and sent as a
- * "heropull" event for the portrait.
+ * Tracks the cursor over a section and eases toward it. The result, -1 to 1 on each axis,
+ * is written to --mx and --my for the CSS, and sent as a "pull" event for the portrait.
  */
-export default function MagneticHero({ children }: { children: React.ReactNode }) {
+export default function Pull({ as: Tag = "section", children, ...props }: { as?: "header" | "section"; id: string; className: string; style?: React.CSSProperties; children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -25,7 +24,7 @@ export default function MagneticHero({ children }: { children: React.ReactNode }
       if (settled) { x = toX; y = toY; }
       el.style.setProperty("--mx", x.toFixed(4));
       el.style.setProperty("--my", y.toFixed(4));
-      el.dispatchEvent(new CustomEvent("heropull", { detail: { x, y } }));
+      el.dispatchEvent(new CustomEvent("pull", { detail: { x, y } }));
       frame = settled ? 0 : requestAnimationFrame(tick);
     };
     const pull = (nx: number, ny: number) => {
@@ -50,5 +49,5 @@ export default function MagneticHero({ children }: { children: React.ReactNode }
     };
   }, []);
 
-  return <header ref={ref} className="hero" id="top">{children}</header>;
+  return <Tag ref={ref as React.RefObject<never>} data-pull="" {...props}>{children}</Tag>;
 }

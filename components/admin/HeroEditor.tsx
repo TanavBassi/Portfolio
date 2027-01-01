@@ -10,6 +10,7 @@ export type HeroData = {
   name: string;
   roles: string[];
   description: string;
+  pathText: string;
   image: string | null;
   ctaButtons: CtaButton[];
 };
@@ -83,8 +84,18 @@ export default function HeroEditor({ initialData }: { initialData: HeroData }) {
         />
       </label>
 
+      <label className="flex flex-col gap-1 text-sm text-white/80">
+        Moving words behind the AI section (leave empty to hide them)
+        <input
+          type="text"
+          value={data.pathText}
+          onChange={(e) => setData({ ...data, pathText: e.target.value })}
+          className={inputClass}
+        />
+      </label>
+
       <div className="flex flex-col gap-1 text-sm text-white/80">
-        Portrait (leave empty for your drawing, whose head follows the cursor)
+        Portrait in the About section (leave empty for your drawing, whose head follows the cursor)
         <FileField value={data.image ?? ""} onChange={(url) => setData({ ...data, image: url || null })} folder="hero" />
         <span className="text-xs text-white/60">A PNG or WebP with a transparent background looks best.</span>
       </div>

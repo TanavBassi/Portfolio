@@ -16,17 +16,8 @@ function Picture({ item }: { item: SectionItem }) {
 
 function Items({ layout, items }: Pick<CustomSection, "layout" | "items">) {
   switch (layout) {
-    case "timeline":
-      return (
-        <ol className="timeline">
-          {items.map((x, i) => (
-            <li key={i}>
-              <p className="when">{x.label}</p>
-              <div><Title item={x} />{x.text && <p>{x.text}</p>}<Picture item={x} /></div>
-            </li>
-          ))}
-        </ol>
-      );
+    case "timeline": // drawn by Journey below
+      return null;
     case "steps":
       return (
         <ol className="steps" style={{ "--n": Math.min(items.length, 5) } as React.CSSProperties}>
@@ -56,6 +47,33 @@ function Items({ layout, items }: Pick<CustomSection, "layout" | "items">) {
   }
 }
 
+/** Milestones along a graduated line, like the scale on a measuring instrument. Moves sideways on large screens. */
+function Journey({ section }: { section: CustomSection }) {
+  return (
+    <div className="side journey">
+      <div className="side-view">
+        <div className="wrap side-head">
+          <h2>{section.title}</h2>
+          {section.intro && <p className="lead">{section.intro}</p>}
+        </div>
+        <ol className="track">
+          {section.items.map((x, i) => (
+            <li key={i}>
+              <div className="stop shift" data-tilt="6">
+                <p className="when">{x.label}</p>
+                <Title item={x} />
+                {x.text && <p>{x.text}</p>}
+                <Picture item={x} />
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="side-bar" aria-hidden="true"><i /></div>
+      </div>
+    </div>
+  );
+}
+
 /** Small, optimised copies of the pictures that trail the cursor: the section's own first, then `others`. */
 function trailImages(section: CustomSection, others: string[]) {
   const own = section.items.map((x) => x.image).filter(Boolean);
@@ -71,11 +89,13 @@ export default function CustomSections({ sections, place, pictures = [] }: { sec
   return sections.filter((s) => s.place === place).map((s) => (
     <section key={s.title} id={slug(s.title)} className={s.band ? "extra band" : "extra"}>
       {s.layout === "timeline" && <ImageTrail images={trailImages(s, pictures)} />}
-      <div className="wrap">
-        <h2>{s.title}</h2>
-        {s.intro && <p className="lead">{s.intro}</p>}
-        {s.items.length > 0 && <Items layout={s.layout} items={s.items} />}
-      </div>
+      {s.layout === "timeline" ? <Journey section={s} /> : (
+        <div className="wrap">
+          <h2>{s.title}</h2>
+          {s.intro && <p className="lead">{s.intro}</p>}
+          {s.items.length > 0 && <Items layout={s.layout} items={s.items} />}
+        </div>
+      )}
     </section>
   ));
 }
