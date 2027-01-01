@@ -101,6 +101,42 @@ export default function ScrollMotion() {
         stack.classList.remove("on");
       };
     });
+
+    // Larger screens: the projects you can try move sideways while the page scrolls down
+    mm.add(ONE_AT_A_TIME, () => {
+      const side = document.querySelector<HTMLElement>(".side");
+      const track = side?.querySelector<HTMLElement>(".grid");
+      if (!side || !track) return;
+      side.classList.add("on");
+      const distance = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
+      const measure = () => { side.style.height = `${distance() + innerHeight * 1.25}px`; };
+      measure();
+      ScrollTrigger.addEventListener("refreshInit", measure);
+
+      const tl = gsap.timeline({ defaults: { ease: "none" } })
+        .to(track, { x: () => -distance(), duration: 1 }, 0)
+        .to(".side-bar i", { scaleX: 1, duration: 1 }, 0)
+        .to({}, { duration: 0.12 }); // a short rest on the last one
+      const st = ScrollTrigger.create({ trigger: side, start: "top top", end: "bottom bottom", animation: tl, scrub: 0.6, invalidateOnRefresh: true });
+
+      // Tabbing to a project brings it into view
+      const onFocus = (e: FocusEvent) => {
+        const li = (e.target as Element).closest("li");
+        if (!li || !(e.target as Element).matches(":focus-visible")) return;
+        side.scrollLeft = 0;
+        side.querySelector(".side-view")!.scrollLeft = 0;
+        const share = Math.min(1, Math.max(0, (li.offsetLeft - innerWidth * 0.2) / (distance() || 1)));
+        scrollTo({ top: st.start + (share / 1.12) * (st.end - st.start), behavior: "instant" });
+      };
+      side.addEventListener("focusin", onFocus);
+
+      return () => {
+        ScrollTrigger.removeEventListener("refreshInit", measure);
+        side.removeEventListener("focusin", onFocus);
+        side.style.height = "";
+        side.classList.remove("on");
+      };
+    });
   });
   return null;
 }

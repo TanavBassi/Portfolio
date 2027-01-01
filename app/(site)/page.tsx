@@ -1,6 +1,7 @@
 import ContactForm from "@/components/ContactForm";
 import CustomSections from "@/components/CustomSections";
 import Cursor from "@/components/Cursor";
+import Interactions from "@/components/Interactions";
 import Loader from "@/components/Loader";
 import MagneticHero from "@/components/MagneticHero";
 import Photo from "@/components/Photo";
@@ -33,22 +34,24 @@ export default async function Home() {
   const firstName = hero.name.trim().split(/\s+/)[0].toUpperCase();
   const cards = c.projects.filter((p) => p.featured);
   const more = c.projects.filter((p) => !p.featured);
+  const pictures = [about.image, ...c.projects.map((p) => p.imageUrl)].filter((x): x is string => !!x);
   return (
     <>
       <Loader name={hero.name} />
       <Cursor />
       <SmoothScroll />
       <ScrollMotion />
+      <Interactions />
       <a className="skip" href="#work">Skip to projects</a>
 
       <MagneticHero>
         <nav className="nav" aria-label="Main">
           <a href="#top" className="brand">{navbar.logoText}</a>
-          <div>
+          <div className="links">
             {navbar.items.filter((i) => i.visible).map((i) => <a key={i.label} {...to(i.href)}>{i.label}</a>)}
             {navbar.hireMeButton.visible && <a className="btn sun hire" {...to(navbar.hireMeButton.href)}>{navbar.hireMeButton.label}</a>}
-            <ThemeToggle />
           </div>
+          <ThemeToggle />
         </nav>
 
         <svg className="ridge" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
@@ -56,7 +59,7 @@ export default async function Home() {
           <path d="M0 340 180 260 320 320 500 220 660 310 840 240 1000 320 1180 210 1440 330V420H0Z" fill="var(--ridge-2)" />
         </svg>
 
-        <h1 className="name" style={{ "--letters": firstName.length } as React.CSSProperties}><span className="name-in" aria-hidden="true">{[...firstName].map((c, i) => <span className="name-l" key={i}>{c}</span>)}</span><span className="sr">{hero.name}, {hero.roles[0]}</span></h1>
+        <h1 className="name" style={{ "--letters": firstName.length } as React.CSSProperties}><span className="name-in" aria-hidden="true">{[...firstName].map((c, i) => <span className="name-l" key={i} style={{ "--l": i } as React.CSSProperties}>{c}</span>)}</span><span className="sr">{hero.name}, {hero.roles[0]}</span></h1>
         <Portrait image={hero.image} name={hero.name} />
 
         <div className="hero-copy">
@@ -64,7 +67,7 @@ export default async function Home() {
           <p className="intro">{hero.description}</p>
           <div className="actions">
             {hero.ctaButtons.filter((b) => b.visible).map((b) => (
-              <a key={b.label} className={`btn ${b.style === "outline" ? "line" : "sun"}`} {...to(b.href)}>{b.label}</a>
+              <a key={b.label} className={`btn ${b.style === "outline" ? "line" : "sun"}`} {...to(b.href)} data-cursor={b.href.endsWith(".pdf") ? "PDF" : undefined}>{b.label}</a>
             ))}
           </div>
         </div>
@@ -79,7 +82,7 @@ export default async function Home() {
         <section id="work">
           <div className="scene" aria-hidden="true">
             <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
-              <circle cx="1040" cy="330" r="190" fill="#f4b942" />
+              <circle cx="1040" cy="330" r="190" fill="var(--accent)" />
               <path d="M0 560 170 400 290 480 520 250 700 440 830 360 1010 540 1190 380 1440 580V900H0Z" fill="var(--peak-1)" />
               <path d="M0 700 220 540 400 640 640 480 860 650 1080 530 1260 640 1440 540V900H0Z" fill="var(--peak-2)" />
               <path d="M0 820 260 690 520 790 780 670 1040 800 1250 700 1440 790V900H0Z" fill="var(--peak-3)" />
@@ -93,7 +96,7 @@ export default async function Home() {
               const art = ARTS.find((a) => a === p.art);
               return (
               <article key={p.title} className="card" style={{ "--i": Math.min(i, 4) } as React.CSSProperties}>
-                <div className={`card-in glass ${p.tone} ${art || p.imageUrl ? "" : "solo"}`}>
+                <div className={`card-in glass shift ${p.tone} ${art || p.imageUrl ? "" : "solo"}`}>
                 <div className="card-text">
                   <h3>{p.title}</h3>
                   <p className="kind">{p.kind}</p>
@@ -102,12 +105,12 @@ export default async function Home() {
                   {p.tags.length > 0 && <p className="tags">Built with {p.tags.join(", ")}</p>}
                   {(p.liveUrl || p.repoUrl) && (
                     <div className="actions">
-                      {p.liveUrl && <a className="btn ink" href={p.liveUrl} {...ext}>Open live site<span className="sr"> for {p.title}</span></a>}
-                      {p.repoUrl && <a className="btn line" href={p.repoUrl} {...ext}>View code<span className="sr"> for {p.title}</span></a>}
+                      {p.liveUrl && <a className="btn ink" href={p.liveUrl} {...ext} data-cursor="Visit">Open live site<span className="sr"> for {p.title}</span></a>}
+                      {p.repoUrl && <a className="btn line" href={p.repoUrl} {...ext} data-cursor="Code">View code<span className="sr"> for {p.title}</span></a>}
                     </div>
                   )}
                 </div>
-                {(art || p.imageUrl) && <div className="card-media">
+                {(art || p.imageUrl) && <div className="card-media" data-tilt="4">
                   {art ? <ProjectArt art={art} /> : <Photo src={p.imageUrl} alt={`Screenshot of ${p.title}`} width={1280} height={860} sizes="(max-width: 860px) 92vw, 55vw" />}
                 </div>}
                 </div>
@@ -118,7 +121,7 @@ export default async function Home() {
           </div>}
 
           {more.length > 0 && (
-            <>
+            <div className="side"><div className="side-view">
               {c.projectsMeta.subtitle && <h3 className="more">{c.projectsMeta.subtitle}</h3>}
               <ul className="grid">
                 {more.map((p) => {
@@ -126,7 +129,7 @@ export default async function Home() {
                   const inside = (
                     <>
                       {!p.imageUrl && <span className={`no-image ${p.tone}`} aria-hidden="true">{p.title}</span>}
-                      <Photo src={p.imageUrl} alt="" width={1280} height={860} sizes="(max-width: 620px) 92vw, (max-width: 960px) 46vw, 30vw" />
+                      <Photo src={p.imageUrl} alt="" width={1280} height={860} sizes="(max-width: 620px) 80vw, 36vw" />
                       <b>{p.title}</b>
                       <span>{p.description}</span>
                       {p.tags.length > 0 && <span>Built with {p.tags.join(", ")}</span>}
@@ -134,17 +137,18 @@ export default async function Home() {
                   );
                   return (
                     <li key={p.title}>
-                      {url ? <a className="tile glass" href={url} {...ext} data-cursor="Open">{inside}</a> : <div className="tile glass">{inside}</div>}
+                      {url ? <a className="tile glass shift" data-tilt="8" href={url} {...ext} data-cursor="Open">{inside}</a> : <div className="tile glass shift" data-tilt="8">{inside}</div>}
                     </li>
                   );
                 })}
               </ul>
-            </>
+              <div className="side-bar" aria-hidden="true"><i /></div>
+            </div></div>
           )}
           </div>
         </section>
 
-        <CustomSections sections={c.sections} place="work" />
+        <CustomSections sections={c.sections} place="work" pictures={pictures} />
 
         {c.resume.length > 0 && <section id="experience">
           <div className="wrap">
@@ -162,7 +166,7 @@ export default async function Home() {
           </div>
         </section>}
 
-        <CustomSections sections={c.sections} place="experience" />
+        <CustomSections sections={c.sections} place="experience" pictures={pictures} />
 
         {ai.points.length > 0 && <section id="ai" className="ai band">
           <div className="wrap">
@@ -173,7 +177,7 @@ export default async function Home() {
           </div>
         </section>}
 
-        <CustomSections sections={c.sections} place="ai" />
+        <CustomSections sections={c.sections} place="ai" pictures={pictures} />
 
         {c.skillGroups.length > 0 && <section id="skills" className="wrap">
           <h2>{c.techstackMeta.heading}</h2>
@@ -188,7 +192,7 @@ export default async function Home() {
           </dl>
         </section>}
 
-        <CustomSections sections={c.sections} place="skills" />
+        <CustomSections sections={c.sections} place="skills" pictures={pictures} />
 
         {c.journey.length > 0 && <section id="education" className="wrap edu">
           <Photo src={about.image} alt="Tanav with a backpack above a river valley in the mountains" width={1100} height={1467} sizes="(max-width: 860px) 92vw, 40vw" />
@@ -204,7 +208,7 @@ export default async function Home() {
           </div>
         </section>}
 
-        <CustomSections sections={c.sections} place="education" />
+        <CustomSections sections={c.sections} place="education" pictures={pictures} />
 
         {c.certificates.length > 0 && (
           <section id="certificates" className="wrap certs">
@@ -220,14 +224,14 @@ export default async function Home() {
                 <div>
                   {x.skills.length > 0 && <p>Covers {x.skills.join(", ")}</p>}
                   {x.credentialId && <p className="dates">Credential ID: {x.credentialId}</p>}
-                  {x.verifyUrl && <p><a href={x.verifyUrl} {...ext}>View certificate<span className="sr"> for {x.title}</span></a></p>}
+                  {x.verifyUrl && <p><a href={x.verifyUrl} {...ext} data-cursor="View">View certificate<span className="sr"> for {x.title}</span></a></p>}
                 </div>
               </article>
             ))}
           </section>
         )}
 
-        <CustomSections sections={c.sections} place="certificates" />
+        <CustomSections sections={c.sections} place="certificates" pictures={pictures} />
       </main>
 
       <footer id="contact">
@@ -235,11 +239,11 @@ export default async function Home() {
           <div>
             <h2>{contact.heading}</h2>
             {contact.subtitle && <p className="sub">{contact.subtitle}</p>}
-            <a className="mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a className="mail" data-cursor="Write" href={`mailto:${contact.email}`}>{contact.email}</a>
             {(contact.phone || contact.location) && <p className="sub">{[contact.phone, contact.location].filter(Boolean).join(", ")}</p>}
             <div className="actions">
               {contact.socials.filter((s) => s.visible).map((s) => <a key={s.platform} className="btn line" {...to(s.url)}>{s.platform}</a>)}
-              {c.resumeFile.url && <a className="btn line" href={c.resumeFile.url} download>Download CV</a>}
+              {c.resumeFile.url && <a className="btn line" href={c.resumeFile.url} download data-cursor="PDF">Download CV</a>}
             </div>
           </div>
           <ContactForm />

@@ -1,3 +1,5 @@
+import { getImageProps } from "next/image";
+import ImageTrail from "@/components/ImageTrail";
 import Photo from "@/components/Photo";
 import { slug, type CustomSection, type SectionItem } from "@/lib/content/types";
 
@@ -47,17 +49,28 @@ function Items({ layout, items }: Pick<CustomSection, "layout" | "items">) {
       return (
         <ul className="tiles">
           {items.map((x, i) => (
-            <li key={i}><Picture item={x} /><Title item={x} />{x.label && <p className="label">{x.label}</p>}{x.text && <p>{x.text}</p>}</li>
+            <li key={i} data-tilt="7" className="shift"><Picture item={x} /><Title item={x} />{x.label && <p className="label">{x.label}</p>}{x.text && <p>{x.text}</p>}</li>
           ))}
         </ul>
       );
   }
 }
 
+/** Small, optimised copies of the pictures that trail the cursor: the section's own first, then `others`. */
+function trailImages(section: CustomSection, others: string[]) {
+  const own = section.items.map((x) => x.image).filter(Boolean);
+  return [...new Set([...own, ...others])].slice(0, 9).map((src) =>
+    src.startsWith("/") || src.startsWith("https://res.cloudinary.com/")
+      ? getImageProps({ src, alt: "", width: 240, height: 180 }).props.src
+      : src,
+  );
+}
+
 /** The dashboard's own sections that belong after the built-in section `place`. */
-export default function CustomSections({ sections, place }: { sections: CustomSection[]; place: CustomSection["place"] }) {
+export default function CustomSections({ sections, place, pictures = [] }: { sections: CustomSection[]; place: CustomSection["place"]; pictures?: string[] }) {
   return sections.filter((s) => s.place === place).map((s) => (
     <section key={s.title} id={slug(s.title)} className={s.band ? "extra band" : "extra"}>
+      {s.layout === "timeline" && <ImageTrail images={trailImages(s, pictures)} />}
       <div className="wrap">
         <h2>{s.title}</h2>
         {s.intro && <p className="lead">{s.intro}</p>}

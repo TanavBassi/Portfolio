@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 /* The dashboard uses the site's font and its dark theme colours. Its classes say
-   blue and teal; those names are mapped to the site's yellow and green here. */
+   blue and teal; those names are mapped to the site's lime and stone here. */
 @theme inline {
   --font-sans: var(--font), system-ui, sans-serif;
   --font-heading: var(--font), system-ui, sans-serif;
   --font-body: var(--font), system-ui, sans-serif;
   --font-mono: var(--font), system-ui, sans-serif;
 
-  --color-background: #0b1d17;
-  --color-foreground: #eef5f1;
-  --color-primary: #f4b942;
-  --color-primary-foreground: #10231c;
-  --color-secondary: #0f5a41;
-  --color-muted-foreground: #a9c4b8;
-  --color-panel: #0d2a20;
+  --color-background: #141414;
+  --color-foreground: #f3f2ee;
+  --color-primary: #b8ff1f;
+  --color-primary-foreground: #141414;
+  --color-secondary: #3d3c38;
+  --color-muted-foreground: #b7b4aa;
+  --color-panel: #262523;
 
-  --color-blue-400: #f7cb70;
-  --color-blue-500: #f4b942;
-  --color-teal-300: #a9dcc4;
-  --color-teal-400: #7fcba8;
+  --color-blue-400: #ccff66;
+  --color-blue-500: #b8ff1f;
+  --color-teal-300: #dedcd5;
+  --color-teal-400: #c4c1b6;
 
   --text-xs: 0.875rem;
   --text-sm: 1.0625rem;
@@ -29,6 +29,6 @@
   html { color-scheme: dark; }
   body { font-variant-numeric: lining-nums; }
   button:not(:disabled), select { cursor: pointer; }
-  option { background: #0d2a20; }
+  option { background: #262523; }
   :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 }

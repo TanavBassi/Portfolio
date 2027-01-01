@@ -3,6 +3,8 @@ import SectionTableEditor, { type FieldDef } from "@/components/admin/SectionTab
 import { ARTS, TONES } from "@/lib/content/types";
 import SectionHeadingEditor from "@/components/admin/SectionHeadingEditor";
 
+const TONE_LABELS = { pine: "Stone grey or ocean green", rose: "Matte black", sky: "Lighter", marigold: "A touch of lime or red" };
+
 const FIELDS: FieldDef[] = [
   { name: "title", label: "Title", type: "text" },
   { name: "featured", label: "Big stacked card (No = small grid)", type: "boolean" },
@@ -12,7 +14,7 @@ const FIELDS: FieldDef[] = [
   { name: "points", label: "What you did", type: "lines" },
   { name: "imageUrl", label: "Screenshot", type: "image" },
   { name: "art", label: "Drawing (replaces the screenshot)", type: "select", options: [{ label: "None", value: "" }, ...ARTS] },
-  { name: "tone", label: "Card colour", type: "select", options: [...TONES] },
+  { name: "tone", label: "Card colour", type: "select", options: TONES.map((value) => ({ value, label: TONE_LABELS[value] })) },
   { name: "tags", label: "Tags", type: "tags" },
   { name: "liveUrl", label: "Live URL", type: "text" },
   { name: "repoUrl", label: "Repo URL", type: "text" },

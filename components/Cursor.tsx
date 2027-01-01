@@ -3,7 +3,10 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-/** A dot that trails the mouse. It grows over links, and shows a label over data-cursor items. */
+/**
+ * A dot that trails the mouse. It takes the accent colour over cards, grows over links,
+ * and shows the label of data-cursor items: inside it on cards, beside it on buttons.
+ */
 export default function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -29,8 +32,11 @@ export default function Cursor() {
       const t = e.target as Element;
       const named = t.closest<HTMLElement>("[data-cursor]");
       if (named) label.textContent = named.dataset.cursor!;
-      el.classList.toggle("label", !!named);
+      const beside = !!named && !named.matches(".tile");
+      el.classList.toggle("tag", beside);
+      el.classList.toggle("label", !!named && !beside);
       el.classList.toggle("link", !named && !!t.closest("a, button"));
+      el.classList.toggle("card", !named && !t.closest("a, button") && !!t.closest(".shift"));
     };
     const leave = () => el.classList.remove("on");
 
