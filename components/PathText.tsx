@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { whenNear } from "@/lib/when-near";
 
 // The line, drawn for a 1440 x 800 screen and scaled to cover any other
 const LINE = "M-60 560C130 540 170 190 400 150S640 560 860 500 1060 90 1260 150 1400 470 1520 520";
@@ -22,6 +23,8 @@ export default function PathText({ text }: { text: string }) {
   const words = text.trim();
 
   useEffect(() => {
+    if (!ref.current) return;
+    return whenNear(ref.current, () => {
     const canvas = ref.current;
     const box = canvas?.parentElement;
     const ctx = canvas?.getContext("2d");
@@ -140,6 +143,7 @@ export default function PathText({ text }: { text: string }) {
       theme.disconnect();
       cancelAnimationFrame(frame);
     };
+    });
   }, [words]);
 
   return words ? <canvas className="path-text" ref={ref} aria-hidden="true" /> : null;

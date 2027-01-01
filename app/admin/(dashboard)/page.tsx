@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import RecentActivity, { type ActivityItem } from "@/components/admin/RecentActivity";
+import ActivityList from "@/components/admin/ActivityList";
 
 // Kept outside the component: it's a plain time computation, not
 // something the "components must be pure" rule should apply to.
@@ -18,12 +18,11 @@ export default async function AdminDashboardPage() {
       prisma.contactMessage.findMany({
         orderBy: { createdAt: "desc" },
         take: 5,
-        select: { id: true, name: true, createdAt: true },
       }),
       prisma.pageView.findMany({
         orderBy: { createdAt: "desc" },
         take: 5,
-        select: { id: true, path: true, deviceType: true, createdAt: true },
+        include: { clicks: { orderBy: { createdAt: "asc" } } },
       }),
     ]);
 
@@ -32,23 +31,6 @@ export default async function AdminDashboardPage() {
     { label: "Unread messages", value: unreadMessages, href: "/admin/messages" },
     { label: "Projects listed", value: projectCount, href: "/admin/projects" },
   ];
-
-  const activity: ActivityItem[] = [
-    ...recentMessages.map((m) => ({
-      id: `msg-${m.id}`,
-      kind: "message" as const,
-      label: `New message from ${m.name}`,
-      createdAt: m.createdAt,
-    })),
-    ...recentVisits.map((v) => ({
-      id: `visit-${v.id}`,
-      kind: "visit" as const,
-      label: `Visit on ${v.path} (${v.deviceType})`,
-      createdAt: v.createdAt,
-    })),
-  ]
-    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-    .slice(0, 8);
 
   return (
     <div className="flex flex-col gap-8">
@@ -67,7 +49,13 @@ export default async function AdminDashboardPage() {
         ))}
       </div>
 
-      <RecentActivity items={activity} viewAllHref="/admin/activity" />
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between max-w-3xl">
+          <h2 className="text-base font-medium text-white">Latest activity</h2>
+          <Link href="/admin/activity" className="text-sm text-blue-400 hover:underline">See all activity</Link>
+        </div>
+        <ActivityList visits={recentVisits} messages={recentMessages} limit={{ from: 0, to: 5 }} withDay />
+      </div>
 
       <p className="text-sm text-white/60">
         Every section on the public site is edited from the links on the left — changes show up

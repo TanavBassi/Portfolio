@@ -47,7 +47,7 @@ function glowTexture() {
  * so the CSS decides the layout on every screen. It floats in the opening screen, comes
  * apart around the portrait, and assembles again at the end of the page.
  */
-export function createScene(canvas: HTMLCanvasElement, anchors: Anchors, quality: Quality, onFail: () => void) {
+export async function createScene(canvas: HTMLCanvasElement, anchors: Anchors, quality: Quality, onFail: () => void) {
   const high = quality === "high";
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -291,8 +291,10 @@ export function createScene(canvas: HTMLCanvasElement, anchors: Anchors, quality
 
   const lost = (e: Event) => { e.preventDefault(); stop(); onFail(); };
   canvas.addEventListener("webglcontextlost", lost);
+  // Shaders are prepared off to the side where the browser can, instead of freezing the page
+  await renderer.compileAsync(scene, camera);
   last = performance.now();
-  frame = requestAnimationFrame(tick);
+  if (!stopped) frame = requestAnimationFrame(tick);
 
   function stop() {
     if (stopped) return;

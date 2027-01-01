@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { PullEvent } from "./Pull";
+import { whenNear } from "@/lib/when-near";
 import Photo from "./Photo";
 
 const SRC = "/images/tanav-hero.webp";
@@ -28,6 +29,8 @@ export default function Portrait({ image, name }: { image: string | null; name: 
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (!ref.current) return;
+    return whenNear(ref.current, () => {
     const canvas = ref.current;
     const hero = canvas?.closest<HTMLElement>("[data-pull]");
     const gl = canvas?.getContext("webgl", { premultipliedAlpha: true });
@@ -82,6 +85,7 @@ export default function Portrait({ image, name }: { image: string | null; name: 
       hero.removeEventListener("pull", onPull);
       canvas.removeEventListener("webglcontextlost", onLost);
     };
+    });
   }, []);
 
   return (

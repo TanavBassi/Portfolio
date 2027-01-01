@@ -42,9 +42,13 @@ export default function NameRipple() {
     const letters = [...name.querySelectorAll<HTMLElement>(".name-l")];
 
     // ---- graphics card
-    const gl = canvas.getContext("webgl", { premultipliedAlpha: true });
+    let gl: WebGLRenderingContext | null = null;
     let uniforms: { size: WebGLUniformLocation | null; rings: WebGLUniformLocation | null } | null = null;
-    if (gl) {
+    let prepared = false;
+    const prepare = () => { // on the first ripple, so a visit without one costs nothing
+      prepared = true;
+      gl = canvas.getContext("webgl", { premultipliedAlpha: true });
+      if (!gl) return;
       const program = gl.createProgram();
       for (const [type, code] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) {
         const shader = gl.createShader(type)!;
@@ -68,7 +72,7 @@ export default function NameRipple() {
         ]) gl.texParameteri(gl.TEXTURE_2D, k, val);
         uniforms = { size: gl.getUniformLocation(program, "size"), rings: gl.getUniformLocation(program, "rings") };
       }
-    }
+    };
 
     // ---- a copy of the letters, drawn the way globals.css draws them (.name-l)
     const copy = document.createElement("canvas").getContext("2d")!;
@@ -156,6 +160,7 @@ export default function NameRipple() {
       show(false);
     };
     const spread = (x: number, y: number) => {
+      if (!prepared) prepare();
       const ring = rings.find((r) => !r.on);
       if (!ring || !uniforms || !photo.complete || !photo.naturalWidth) return;
       if (!rings.some((r) => r.on)) {
