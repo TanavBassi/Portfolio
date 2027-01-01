@@ -39,7 +39,7 @@ export const defaults: SiteContent = {
     roles: [
       "Full stack developer"
     ],
-    description: "I build web and mobile apps end to end, from React Native screens to the NestJS APIs and databases behind them.",
+    description: "I build web and mobile apps end to end, from React and React Native screens to the Node.js and NestJS APIs, caching and databases behind them.",
     ctaButtons: [
       {
         label: "See my work",
@@ -145,12 +145,21 @@ export const defaults: SiteContent = {
       kind: "School management and student safety app, web and mobile",
       description: "Keeps parents and schools in step on who is picking up a child, and when.",
       points: [
-        "Built the backend and REST API integrations",
-        "Worked on the pickup, drop-off and parent communication flows",
-        "Made separate interfaces for parents and school administrators"
+        "Built pickup and drop-off verification, parent alerts and administrator workflows for web and mobile",
+        "Added live status updates with Socket.IO and Redis",
+        "Set up role-based access for parents and school staff"
       ],
       imageUrl: "",
-      tags: [],
+      tags: [
+        "React Native",
+        "Expo",
+        "Next.js",
+        "Tailwind CSS",
+        "Node.js",
+        "PostgreSQL",
+        "Socket.IO",
+        "Redis"
+      ],
       liveUrl: null,
       repoUrl: null,
       featured: true,
@@ -162,12 +171,21 @@ export const defaults: SiteContent = {
       kind: "Dating app, web and mobile",
       description: "A dating app designed around meaningful connections.",
       points: [
-        "Built sign-in and profile management",
-        "Implemented the matchmaking workflows",
-        "Handled API integration and the database"
+        "Built sign-in, profiles and the matchmaking workflows",
+        "Added real-time one-on-one chat with Socket.IO and MongoDB",
+        "Designed paginated discovery feeds with caching and indexed queries"
       ],
       imageUrl: "",
-      tags: [],
+      tags: [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "React Native",
+        "Tailwind CSS",
+        "Socket.IO",
+        "Redis"
+      ],
       liveUrl: null,
       repoUrl: null,
       featured: true,
@@ -179,11 +197,17 @@ export const defaults: SiteContent = {
       kind: "College management system, full stack",
       description: "One place for students and faculty to handle records, academics, attendance and messages.",
       points: [
-        "Built frontend and backend modules for students and faculty",
-        "Managed the APIs and database operations between modules"
+        "Built the student and faculty portal for attendance, academic records and campus messages",
+        "Designed the relational schemas, search filters and REST API integrations"
       ],
       imageUrl: "/images/projects/erp.webp",
-      tags: [],
+      tags: [
+        "React",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "PostgreSQL"
+      ],
       liveUrl: "https://sortiq-managemnet-sysytem.vercel.app/",
       repoUrl: null,
       featured: true,
@@ -192,15 +216,20 @@ export const defaults: SiteContent = {
     },
     {
       title: "Employee Attendance",
-      kind: "HR system, MERN stack",
+      kind: "HR and payroll system",
       description: "Tracks attendance, leave and working hours, then works out salaries from them.",
       points: [
-        "Built dashboards for each role, from employee to administrator",
-        "Worked on attendance, leave and salary calculation",
-        "Connected the frontend to its REST APIs"
+        "Built screens for employees, managers, accountants and administrators",
+        "Covered attendance logs, leave approvals, working hours and salary generation"
       ],
       imageUrl: "",
-      tags: [],
+      tags: [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "Tailwind CSS"
+      ],
       liveUrl: null,
       repoUrl: null,
       featured: true,
@@ -279,14 +308,14 @@ export const defaults: SiteContent = {
       company: "Duple IT Solutions, Mohali",
       startDate: new Date("2026-05-01"),
       endDate: null,
-      description: "Develop and maintain cross-platform apps with React Native, Expo and TypeScript.\nBuild backend services with NestJS, and design the REST APIs behind them.\nAdd sign-in with OTP verification, real-time features with Socket.IO and push notifications with Firebase.\nManage app state with Zustand and keep data available offline with AsyncStorage."
+      description: "Build and maintain web interfaces and cross-platform mobile apps with React, Next.js, Tailwind CSS, React Native, Expo and TypeScript.\nUse TanStack Query and Axios interceptors for API caching, silent JWT refresh and offline-first updates.\nDesign secure sign-in flows with OTP verification, session management and encrypted token storage.\nBuild real-time features with Socket.IO, Redis presence tracking and push notifications.\nSpeed up REST APIs with Redis caching, database indexing and pagination."
     },
     {
       role: "Full stack developer intern",
       company: "Sortiq Solutions, Mohali",
       startDate: new Date("2026-01-01"),
       endDate: new Date("2026-04-30"),
-      description: "Worked on the frontend of a multi-tenant school management system.\nBuilt responsive, reusable React components and connected them to REST APIs.\nDeveloped role-based dashboards for an employee attendance system."
+      description: "Worked on the frontend of a multi-tenant school management system with React and Tailwind CSS.\nBuilt modular, responsive dashboards and role-based interfaces.\nWorked with backend engineers to integrate REST APIs and improve data fetching, form validation and state handling."
     }
   ],
   journey: [
@@ -308,18 +337,13 @@ export const defaults: SiteContent = {
   ],
   skillGroups: [
     {
-      name: "Mobile",
-      skills: [
-        { name: "React Native", imageUrl: null },
-        { name: "Expo", imageUrl: null },
-        { name: "AsyncStorage", imageUrl: null }
-      ]
-    },
-    {
-      name: "Frontend",
+      name: "Frontend and mobile",
       skills: [
         { name: "React", imageUrl: null },
         { name: "Next.js", imageUrl: null },
+        { name: "Tailwind CSS", imageUrl: null },
+        { name: "React Native", imageUrl: null },
+        { name: "Expo", imageUrl: null },
         { name: "TypeScript", imageUrl: null },
         { name: "JavaScript", imageUrl: null },
         { name: "HTML", imageUrl: null },
@@ -328,14 +352,27 @@ export const defaults: SiteContent = {
       ]
     },
     {
-      name: "Backend",
+      name: "State and offline storage",
+      skills: [
+        { name: "TanStack Query", imageUrl: null },
+        { name: "Zustand", imageUrl: null },
+        { name: "Redux Toolkit", imageUrl: null },
+        { name: "MMKV", imageUrl: null },
+        { name: "AsyncStorage", imageUrl: null },
+        { name: "Axios", imageUrl: null }
+      ]
+    },
+    {
+      name: "Backend and real-time",
       skills: [
         { name: "Node.js", imageUrl: null },
         { name: "NestJS", imageUrl: null },
         { name: "Express", imageUrl: null },
         { name: "REST APIs", imageUrl: null },
         { name: "Socket.IO", imageUrl: null },
-        { name: "Firebase", imageUrl: null }
+        { name: "WebSockets", imageUrl: null },
+        { name: "RabbitMQ", imageUrl: null },
+        { name: "BullMQ", imageUrl: null }
       ]
     },
     {
@@ -347,22 +384,26 @@ export const defaults: SiteContent = {
       ]
     },
     {
-      name: "Security",
+      name: "Security and sign-in",
       skills: [
         { name: "JWT", imageUrl: null },
-        { name: "OTP verification", imageUrl: null },
-        { name: "session management", imageUrl: null },
+        { name: "Sign in with Apple", imageUrl: null },
+        { name: "WhatsApp OTP", imageUrl: null },
+        { name: "SecureStore", imageUrl: null },
         { name: "bcrypt", imageUrl: null },
-        { name: "Argon2", imageUrl: null }
+        { name: "Argon2", imageUrl: null },
+        { name: "APNs and FCM push notifications", imageUrl: null }
       ]
     },
     {
-      name: "Tools",
+      name: "System design and tools",
       skills: [
-        { name: "Zustand", imageUrl: null },
-        { name: "Redux", imageUrl: null },
+        { name: "Multi-tenant SaaS", imageUrl: null },
+        { name: "Database indexing", imageUrl: null },
+        { name: "Connection pooling", imageUrl: null },
         { name: "Docker", imageUrl: null },
         { name: "Git", imageUrl: null },
+        { name: "Bitbucket", imageUrl: null },
         { name: "Figma", imageUrl: null }
       ]
     }
