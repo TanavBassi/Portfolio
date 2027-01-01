@@ -9,6 +9,12 @@ type Context = { params: Promise<{ section: string }> };
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 
+/** Rebuilds the public pages on their next visit. */
+function refreshSite() {
+  revalidatePath("/");
+  revalidatePath("/privacy");
+}
+
 function explain(err: unknown) {
   if (!hasDatabase) return fail("No database is connected yet. See README.md.", 503);
   if (err instanceof UnknownSectionError) return fail(err.message, 404);
@@ -21,21 +27,26 @@ function explain(err: unknown) {
   return fail("The database couldn't do that. Try again.", 500);
 }
 
-/** Anyone can read a section. */
+/** Anyone can read a section, but only the admin sees the hidden custom ones. */
 export async function GET(_req: NextRequest, { params }: Context) {
   try {
-    return NextResponse.json(await readSection((await params).section));
+    const { section } = await params;
+    const data = await readSection(section);
+    if (section === "sections" && !(await auth())) {
+      return NextResponse.json((data as { visible: boolean }[]).filter((s) => s.visible));
+    }
+    return NextResponse.json(data);
   } catch (err) {
     return explain(err);
   }
 }
 
-/** Only the admin can change one. The public page is rebuilt on its next visit. */
+/** Only the admin can change one. The public pages then refresh. */
 export async function PUT(req: NextRequest, { params }: Context) {
   if (!(await auth())) return fail("Sign in again to save.", 401);
   try {
     const saved = await writeSection((await params).section, await req.json().catch(() => null));
-    revalidatePath("/");
+    refreshSite();
     return NextResponse.json(saved);
   } catch (err) {
     return explain(err);
@@ -48,7 +59,7 @@ export async function DELETE(req: NextRequest, { params }: Context) {
   if (typeof body?.id !== "string") return fail("Missing id", 400);
   try {
     await deleteFromSection((await params).section, body.id);
-    revalidatePath("/");
+    refreshSite();
     return NextResponse.json({ ok: true });
   } catch (err) {
     return explain(err);

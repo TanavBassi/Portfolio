@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { HeroPull } from "./MagneticHero";
+import Photo from "./Photo";
 
 const SRC = "/images/tanav-hero.webp";
 const W = 1086;
@@ -23,7 +23,8 @@ void main(){
   gl_FragColor = texture2D(img, v - shift);
 }`;
 
-export default function Portrait() {
+/** The built-in drawing turns its head; an uploaded portrait just moves with the cursor. */
+export default function Portrait({ image, name }: { image: string | null; name: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -86,8 +87,8 @@ export default function Portrait() {
   return (
     <div className="portrait">
       <div className="portrait-in">
-        <Image src={SRC} alt="Illustrated portrait of Tanav Bassi" width={W} height={H} priority sizes="(max-width: 860px) 112vw, 62vw" style={{ width: "100%", height: "auto" }} />
-        <canvas ref={ref} width={W} height={H} aria-hidden="true" />
+        <Photo src={image || SRC} alt={`Portrait of ${name}`} className={image ? "own" : undefined} width={W} height={H} priority sizes="(max-width: 860px) 112vw, 62vw" />
+        {!image && <canvas ref={ref} width={W} height={H} aria-hidden="true" />}
       </div>
     </div>
   );

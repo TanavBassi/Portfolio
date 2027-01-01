@@ -40,6 +40,13 @@ export default function ScrollMotion() {
       );
     });
 
+    // The journey's line draws itself as you scroll past it
+    mm.add(MOTION, () => {
+      gsap.utils.toArray<HTMLElement>(".timeline").forEach((t) =>
+        gsap.fromTo(t, { "--drawn": 0 }, { "--drawn": 1, ease: "none", scrollTrigger: { trigger: t, start: "top 70%", end: "bottom 60%", scrub: 0.5 } }),
+      );
+    });
+
     // Phones and upright tablets: cards scroll past normally
     mm.add(`${MOTION} and (max-width: 860px), ${MOTION} and (max-height: 599px), ${MOTION} and (orientation: portrait)`, () => {
       gsap.utils.toArray<HTMLElement>(".card").forEach((card) =>

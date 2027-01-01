@@ -40,6 +40,7 @@ export const defaults: SiteContent = {
       "Full stack developer"
     ],
     description: "I build web and mobile apps end to end, from React and React Native screens to the Node.js and NestJS APIs, caching and databases behind them.",
+    image: null,
     ctaButtons: [
       {
         label: "See my work",
@@ -56,7 +57,7 @@ export const defaults: SiteContent = {
     ]
   },
   about: {
-    bio: "",
+    bio: "I'm a full stack developer with an eye for UI/UX design. I enjoy turning ideas into real products that solve problems.",
     image: "/images/tanav-mountains.webp",
     stats: [
       {
@@ -304,6 +305,19 @@ export const defaults: SiteContent = {
       tone: "pine",
       art: null,
       featured: false
+    },
+    {
+      title: "Mini Netflix",
+      kind: "",
+      description: "Movie streaming site with an admin panel and secure sign-in.",
+      imageUrl: "",
+      tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
+      points: [],
+      liveUrl: null,
+      repoUrl: "https://github.com/TanavBassi/netflix-website",
+      tone: "rose",
+      art: null,
+      featured: false
     }
   ],
   resume: [
@@ -340,6 +354,7 @@ export const defaults: SiteContent = {
       skills: [
         { name: "React", imageUrl: null },
         { name: "Next.js", imageUrl: null },
+        { name: "Vue.js", imageUrl: null },
         { name: "Tailwind CSS", imageUrl: null },
         { name: "React Native", imageUrl: null },
         { name: "Expo", imageUrl: null },
@@ -367,6 +382,7 @@ export const defaults: SiteContent = {
         { name: "Node.js", imageUrl: null },
         { name: "NestJS", imageUrl: null },
         { name: "Express", imageUrl: null },
+        { name: "Java", imageUrl: null },
         { name: "REST APIs", imageUrl: null },
         { name: "Socket.IO", imageUrl: null },
         { name: "WebSockets", imageUrl: null },
@@ -379,6 +395,7 @@ export const defaults: SiteContent = {
       skills: [
         { name: "PostgreSQL", imageUrl: null },
         { name: "MongoDB", imageUrl: null },
+        { name: "Prisma", imageUrl: null },
         { name: "Redis", imageUrl: null }
       ]
     },
@@ -415,6 +432,154 @@ export const defaults: SiteContent = {
       credentialId: null,
       skills: ["React", "Redux", "Node.js"],
       verifyUrl: null
+    }
+  ],
+  sections: [
+    {
+      title: "What I can build",
+      intro: "From a first idea to an app people can open on their phone.",
+      layout: "cards",
+      place: "work",
+      band: false,
+      items: [
+        {
+          title: "Mobile apps",
+          label: "React Native and Expo",
+          text: "Android and iOS apps from one codebase, with push notifications and data that stays available offline.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Web apps",
+          label: "React and Next.js",
+          text: "Fast, responsive sites and dashboards, with a separate view for each kind of user.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "APIs and backends",
+          label: "Node.js and NestJS",
+          text: "REST APIs with secure sign-in, OTP checks and caching.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Real-time features",
+          label: "Socket.IO and Redis",
+          text: "Live chat, live status updates and who's-online tracking.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Databases",
+          label: "PostgreSQL and MongoDB",
+          text: "Clear schemas, indexes and pagination, so lists stay quick as the data grows.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Admin panels",
+          label: "Like the one behind this site",
+          text: "Everything you're reading here is edited from a dashboard I built.",
+          image: "",
+          link: ""
+        }
+      ]
+    },
+    {
+      title: "My journey",
+      intro: "I started in mechanical engineering and moved to software.",
+      layout: "timeline",
+      place: "experience",
+      band: false,
+      items: [
+        {
+          title: "Mechanical engineering diploma",
+          label: "2019 to 2022",
+          text: "Government Polytechnic, Kangra.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Started computer science",
+          label: "2023",
+          text: "B.Tech at Himachal Institute of Engineering & Technology, Shahpur.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Java training",
+          label: "2024",
+          text: "Java, object-oriented programming and data structures.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "MERN Stack training",
+          label: "2025",
+          text: "MongoDB, Express, React and Node.js, from first API to finished app.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "First internship",
+          label: "January 2026",
+          text: "Joined Sortiq Solutions in Mohali and worked on a school management system and an attendance system.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Full stack developer",
+          label: "May 2026",
+          text: "Joined Duple IT Solutions, building web and mobile apps with React Native, Next.js and NestJS.",
+          image: "",
+          link: ""
+        }
+      ]
+    },
+    {
+      title: "How I build things",
+      intro: "",
+      layout: "steps",
+      place: "experience",
+      band: true,
+      items: [
+        {
+          title: "Understand",
+          label: "",
+          text: "I find out who will use it and what has to work first.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Plan",
+          label: "",
+          text: "I sketch the screens in Figma, then design the database and the API.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Build",
+          label: "",
+          text: "I build one working feature at a time, from the database to the screen.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Test",
+          label: "",
+          text: "I check it on real screens, fix what breaks and speed up what's slow.",
+          image: "",
+          link: ""
+        },
+        {
+          title: "Ship",
+          label: "",
+          text: "I put it live, watch how it's used and keep improving it.",
+          image: "",
+          link: ""
+        }
+      ]
     }
   ]
 };

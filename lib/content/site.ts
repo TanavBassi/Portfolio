@@ -1,25 +1,31 @@
+import { cache } from "react";
 import { defaults } from "@/data/content";
 import { hasDatabase, prisma } from "@/lib/prisma";
-import type { SiteContent } from "./types";
+import type { CustomSection, SiteContent } from "./types";
 
 const byOrder = { orderBy: { order: "asc" } } as const;
 
-/** Everything the public pages show: from the database, or data/content.ts without one. */
-export async function getSiteContent(): Promise<SiteContent> {
+/**
+ * Everything the public pages show: from the database, or data/content.ts without one.
+ * cache() lets the layout, the page and its title share one read.
+ */
+export const getSiteContent = cache(async (): Promise<SiteContent> => {
   if (!hasDatabase) return defaults;
   try {
-    const [sections, projects, resume, journey, groups, certificates] = await Promise.all([
+    const [sections, projects, resume, journey, groups, certificates, extra] = await Promise.all([
       prisma.sectionContent.findMany(),
       prisma.project.findMany(byOrder),
       prisma.resumeEntry.findMany(byOrder),
       prisma.experience.findMany(byOrder),
       prisma.skillCategory.findMany({ ...byOrder, include: { skills: byOrder } }),
       prisma.certificate.findMany(byOrder),
+      prisma.customSection.findMany({ where: { visible: true }, ...byOrder }),
     ]);
     if (!sections.length) return defaults; // connected, but not seeded yet
 
     const content = {
       ...defaults, projects, resume, journey, certificates,
+      sections: extra as unknown as CustomSection[],
       skillGroups: groups.filter((g) => g.skills.length),
     };
     for (const { section, data } of sections) {
@@ -35,4 +41,4 @@ export async function getSiteContent(): Promise<SiteContent> {
     console.error("Could not read content from the database, showing data/content.ts instead.", err);
     return defaults;
   }
-}
+});

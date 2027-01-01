@@ -6,6 +6,23 @@ export const ARTS = ["guardian", "everbond", "attendance"] as const;
 export type Tone = (typeof TONES)[number];
 export type Art = (typeof ARTS)[number];
 
+/** How a custom section can look, and which built-in section it can follow. */
+export const LAYOUTS = ["timeline", "steps", "cards", "list"] as const;
+export const PLACES = ["work", "experience", "ai", "skills", "education", "certificates"] as const;
+
+export type SectionItem = { title: string; label: string; text: string; image: string; link: string };
+export type CustomSection = {
+  title: string;
+  intro: string;
+  layout: (typeof LAYOUTS)[number];
+  place: (typeof PLACES)[number];
+  band: boolean;
+  items: SectionItem[];
+};
+
+/** "My journey" becomes "my-journey", for links such as #my-journey. */
+export const slug = (title: string) => title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
+
 export type Heading = { heading: string; subtitle: string };
 
 export type JsonContent = {
@@ -18,6 +35,8 @@ export type JsonContent = {
     name: string;
     roles: string[];
     description: string;
+    /** Empty shows the built-in drawing, whose head follows the cursor. */
+    image: string | null;
     ctaButtons: { label: string; href: string; visible: boolean; style: "default" | "outline" }[];
   };
   about: { bio: string; image: string | null; stats: { label: string; value: string }[] };
@@ -70,4 +89,5 @@ export type SiteContent = JsonContent & {
   journey: Step[];
   skillGroups: SkillGroup[];
   certificates: Certificate[];
+  sections: CustomSection[];
 };

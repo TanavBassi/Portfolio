@@ -17,9 +17,10 @@ export function isAnalyticsRange(value: string): value is AnalyticsRange {
 export async function getAnalytics(range: AnalyticsRange) {
   const days = RANGE_DAYS[range];
   const since = days ? new Date(Date.now() - days * 24 * 60 * 60 * 1000) : undefined;
+  const from = since ?? new Date(0);
   const where = since ? { createdAt: { gte: since } } : {};
 
-  const [total, byDevice, byPath, byReferrer, byCountry, rows] = await Promise.all([
+  const [total, byDevice, byPath, byReferrer, byCountry, sessions, visitsByDay] = await Promise.all([
     prisma.pageView.count({ where }),
     prisma.pageView.groupBy({ by: ["deviceType"], where, _count: true }),
     prisma.pageView.groupBy({
@@ -43,19 +44,13 @@ export async function getAnalytics(range: AnalyticsRange) {
       orderBy: { _count: { country: "desc" } },
       take: 5,
     }),
-    prisma.pageView.findMany({ where, select: { createdAt: true, sessionId: true } }),
+    prisma.$queryRaw<{ n: number }[]>`select count(distinct "sessionId")::int as n from page_views where "createdAt" >= ${from}`,
+    prisma.$queryRaw<{ date: string; count: number }[]>`
+      select to_char("createdAt", 'YYYY-MM-DD') as date, count(*)::int as count
+      from page_views where "createdAt" >= ${from} group by 1 order by 1`,
   ]);
 
-  const uniqueSessions = new Set(rows.map((r) => r.sessionId)).size;
-
-  const byDay = new Map<string, number>();
-  for (const row of rows) {
-    const key = row.createdAt.toISOString().slice(0, 10);
-    byDay.set(key, (byDay.get(key) ?? 0) + 1);
-  }
-  const visitsByDay = [...byDay.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([date, count]) => ({ date, count }));
+  const uniqueSessions = sessions[0]?.n ?? 0;
 
   return {
     range,

@@ -24,6 +24,7 @@ const NAV_GROUPS = [
       { href: "/admin/projects", label: "Projects" },
       { href: "/admin/resume", label: "Experience and CV" },
       { href: "/admin/ai", label: "AI Work" },
+      { href: "/admin/sections", label: "Your sections" },
       { href: "/admin/contact", label: "Contact" },
       { href: "/admin/cookie-banner", label: "Cookie Banner" },
     ],

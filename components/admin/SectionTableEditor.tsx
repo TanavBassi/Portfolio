@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Pencil, Trash2, Plus } from "lucide-react";
 import type { TableSectionKey } from "@/lib/content/registry";
 import Drawer from "@/components/ui/Drawer";
-import ImageField from "@/components/admin/ImageField";
+import FileField from "@/components/admin/FileField";
 
 export type SelectOption = string | { label: string; value: string };
 
@@ -262,7 +262,7 @@ export default function SectionTableEditor({
               <label key={field.name} className="flex flex-col gap-1 text-sm text-white/80">
                 {field.label}
                 {field.type === "image" ? (
-                  <ImageField
+                  <FileField
                     value={toInputValue(field, editing[field.name])}
                     onChange={(url) => setEditing({ ...editing, [field.name]: url })}
                     folder={section}

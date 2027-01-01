@@ -31,12 +31,16 @@ async function main() {
       await tx.experience.deleteMany();
       await tx.resumeEntry.deleteMany();
       await tx.certificate.deleteMany();
+      await tx.customSection.deleteMany();
     }
     if (!(await tx.project.count())) {
       await tx.project.createMany({ data: defaults.projects.map((p, order) => ({ ...p, order })) });
     }
     if (!(await tx.resumeEntry.count())) {
       await tx.resumeEntry.createMany({ data: defaults.resume.map((r, order) => ({ ...r, order })) });
+    }
+    if (!(await tx.customSection.count())) {
+      await tx.customSection.createMany({ data: defaults.sections.map((s, order) => ({ ...s, order })) });
     }
     if (!(await tx.certificate.count())) {
       await tx.certificate.createMany({ data: defaults.certificates.map((c, order) => ({ ...c, order })) });

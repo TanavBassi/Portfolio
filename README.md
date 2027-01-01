@@ -28,6 +28,15 @@ To change the admin password, change `ADMIN_PASSWORD` in `.env` and run `npm run
 
 `npm run db:replace` overwrites all site content in the database with `data/content.ts`. Messages and visits are kept.
 
+## Edit the site
+
+Everything on the public page comes from the database and is edited at `/admin`. Saving refreshes the page straight away, with no redeploy.
+
+- **Your sections** adds new sections: a timeline, steps, cards or a list, placed after any built-in section.
+- **Uploads** (portrait, screenshots, CV) can be up to 4 MB. They are kept in the database, or images on Cloudinary if it is set up.
+
+After pulling a version with new migrations, run `npm run db:deploy` before you push or deploy.
+
 ## Where things are
 
 | Path | What it is |
@@ -35,6 +44,7 @@ To change the admin password, change `ADMIN_PASSWORD` in `.env` and run `npm run
 | `app/(site)` | Public pages and their styles |
 | `app/admin` | Dashboard |
 | `app/api` | Contact form, visit counting, content editing, uploads, login |
+| `app/files` | Serves uploaded files |
 | `components`, `components/admin` | Parts of the site, parts of the dashboard |
 | `data/content.ts` | Starting content |
 | `lib/content` | Reads and saves content |

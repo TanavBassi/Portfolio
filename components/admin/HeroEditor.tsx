@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FileField from "@/components/admin/FileField";
 import ArrayTableField, { type ArrayFieldDef } from "@/components/admin/ArrayTableField";
 
 type CtaButton = { label: string; href: string; visible: boolean; style: "default" | "outline" };
@@ -9,6 +10,7 @@ export type HeroData = {
   name: string;
   roles: string[];
   description: string;
+  image: string | null;
   ctaButtons: CtaButton[];
 };
 
@@ -80,6 +82,12 @@ export default function HeroEditor({ initialData }: { initialData: HeroData }) {
           className={inputClass}
         />
       </label>
+
+      <div className="flex flex-col gap-1 text-sm text-white/80">
+        Portrait (leave empty for your drawing, whose head follows the cursor)
+        <FileField value={data.image ?? ""} onChange={(url) => setData({ ...data, image: url || null })} folder="hero" />
+        <span className="text-xs text-white/60">A PNG or WebP with a transparent background looks best.</span>
+      </div>
 
       <ArrayTableField
         title="Buttons"

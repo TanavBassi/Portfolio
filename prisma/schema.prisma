@@ -121,6 +121,32 @@ model ContactMessage {
   @@map("contact_messages")
 }
 
+// Extra sections made in the dashboard. Options are in lib/content/types.ts.
+model CustomSection {
+  id      String  @id @default(uuid())
+  title   String
+  intro   String  @default("")
+  layout  String  @default("cards")
+  place   String  @default("work")
+  band    Boolean @default(false)
+  visible Boolean @default(true)
+  order   Int     @default(0)
+  items   Json    @default("[]")
+
+  @@map("custom_sections")
+}
+
+// A file uploaded in the dashboard, served at /files/<id>/<name>
+model Upload {
+  id        String   @id @default(uuid())
+  name      String
+  type      String
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@map("uploads")
+}
+
 enum DeviceType {
   mobile
   tablet

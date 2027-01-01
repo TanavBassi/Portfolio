@@ -11,7 +11,7 @@ const FROM = [[-1, 0, -50], [-0.35, -1, 35], [0, 1.1, -25], [0.35, -1, -35], [1,
 const AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 /** Loading screen, then the opening screen's entrance. app/layout.tsx turns it on with html.ld. */
-export default function Loader() {
+export default function Loader({ name }: { name: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -100,7 +100,7 @@ export default function Loader() {
 
   return (
     <div className="loader" ref={ref} aria-hidden="true">
-      <div className="ld-top"><span>Tanav Bassi</span><span className="ld-word">CODE</span></div>
+      <div className="ld-top"><span>{name}</span><span className="ld-word">CODE</span></div>
       <div>
         <div className="ld-name"><span>0</span><span>0</span><span>0</span></div>
         <div className="ld-bar"><i /></div>

@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Pencil, Trash2, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, Pencil, Trash2, Plus } from "lucide-react";
+import FileField from "@/components/admin/FileField";
 import Drawer from "@/components/ui/Drawer";
 
 export type ArrayFieldDef = {
   name: string;
   label: string;
-  type: "text" | "textarea" | "boolean" | "select";
+  type: "text" | "textarea" | "image" | "boolean" | "select";
   options?: string[];
 };
 
@@ -71,6 +72,12 @@ export default function ArrayTableField({
     close();
   }
 
+  function moveUp(i: number) {
+    const next = [...value];
+    [next[i - 1], next[i]] = [next[i], next[i - 1]];
+    onChange(next);
+  }
+
   function remove(i: number) {
     onChange(value.filter((_, idx) => idx !== i));
   }
@@ -128,6 +135,24 @@ export default function ArrayTableField({
                   <div className="flex items-center gap-3 justify-end">
                     <button
                       type="button"
+                      onClick={() => moveUp(i)}
+                      disabled={i === 0}
+                      aria-label="Move up"
+                      className="text-white/60 hover:text-white transition-colors disabled:opacity-20"
+                    >
+                      <ArrowUp size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveUp(i + 1)}
+                      disabled={i === value.length - 1}
+                      aria-label="Move down"
+                      className="text-white/60 hover:text-white transition-colors disabled:opacity-20"
+                    >
+                      <ArrowDown size={14} />
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => openEdit(i)}
                       aria-label="Edit"
                       className="text-white/50 hover:text-blue-400 transition-colors"
@@ -153,7 +178,7 @@ export default function ArrayTableField({
       <Drawer
         open={editingIndex !== null}
         onClose={close}
-        title={editingIndex === -1 ? `Add ${title.replace(/s$/, "")}` : `Edit ${title.replace(/s$/, "")}`}
+        title={editingIndex === -1 ? "Add entry" : "Edit entry"}
       >
         {draft && (
           <div className="flex flex-col gap-4">
@@ -181,6 +206,12 @@ export default function ArrayTableField({
                       </option>
                     ))}
                   </select>
+                ) : field.type === "image" ? (
+                  <FileField
+                    value={String(draft[field.name] ?? "")}
+                    onChange={(url) => setDraft({ ...draft, [field.name]: url })}
+                    folder="sections"
+                  />
                 ) : field.type === "textarea" ? (
                   <textarea
                     rows={5}

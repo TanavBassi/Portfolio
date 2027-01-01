@@ -1,4 +1,5 @@
 import ContactForm from "@/components/ContactForm";
+import CustomSections from "@/components/CustomSections";
 import Cursor from "@/components/Cursor";
 import Loader from "@/components/Loader";
 import MagneticHero from "@/components/MagneticHero";
@@ -34,7 +35,7 @@ export default async function Home() {
   const more = c.projects.filter((p) => !p.featured);
   return (
     <>
-      <Loader />
+      <Loader name={hero.name} />
       <Cursor />
       <SmoothScroll />
       <ScrollMotion />
@@ -56,7 +57,7 @@ export default async function Home() {
         </svg>
 
         <h1 className="name" style={{ "--letters": firstName.length } as React.CSSProperties}><span className="name-in" aria-hidden="true">{[...firstName].map((c, i) => <span className="name-l" key={i}>{c}</span>)}</span><span className="sr">{hero.name}, {hero.roles[0]}</span></h1>
-        <Portrait />
+        <Portrait image={hero.image} name={hero.name} />
 
         <div className="hero-copy">
           <p className="role">{hero.roles[0]}</p>
@@ -92,7 +93,7 @@ export default async function Home() {
               const art = ARTS.find((a) => a === p.art);
               return (
               <article key={p.title} className="card" style={{ "--i": Math.min(i, 4) } as React.CSSProperties}>
-                <div className={`card-in glass ${p.tone}`}>
+                <div className={`card-in glass ${p.tone} ${art || p.imageUrl ? "" : "solo"}`}>
                 <div className="card-text">
                   <h3>{p.title}</h3>
                   <p className="kind">{p.kind}</p>
@@ -106,9 +107,9 @@ export default async function Home() {
                     </div>
                   )}
                 </div>
-                <div className="card-media">
+                {(art || p.imageUrl) && <div className="card-media">
                   {art ? <ProjectArt art={art} /> : <Photo src={p.imageUrl} alt={`Screenshot of ${p.title}`} width={1280} height={860} sizes="(max-width: 860px) 92vw, 55vw" />}
-                </div>
+                </div>}
                 </div>
               </article>
               );
@@ -124,9 +125,11 @@ export default async function Home() {
                   const url = p.liveUrl ?? p.repoUrl;
                   const inside = (
                     <>
+                      {!p.imageUrl && <span className={`no-image ${p.tone}`} aria-hidden="true">{p.title}</span>}
                       <Photo src={p.imageUrl} alt="" width={1280} height={860} sizes="(max-width: 620px) 92vw, (max-width: 960px) 46vw, 30vw" />
                       <b>{p.title}</b>
                       <span>{p.description}</span>
+                      {p.tags.length > 0 && <span>Built with {p.tags.join(", ")}</span>}
                     </>
                   );
                   return (
@@ -141,7 +144,9 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="experience">
+        <CustomSections sections={c.sections} place="work" />
+
+        {c.resume.length > 0 && <section id="experience">
           <div className="wrap">
             <h2>{c.resumeFile.heading}</h2>
             {c.resume.map((e) => (
@@ -155,18 +160,22 @@ export default async function Home() {
               </article>
             ))}
           </div>
-        </section>
+        </section>}
 
-        <section id="ai" className="ai">
+        <CustomSections sections={c.sections} place="experience" />
+
+        {ai.points.length > 0 && <section id="ai" className="ai band">
           <div className="wrap">
             <h2>{ai.heading}</h2>
             <dl className="skills">
               {ai.points.map((p) => <div key={p.area}><dt>{p.area}</dt><dd>{p.text}</dd></div>)}
             </dl>
           </div>
-        </section>
+        </section>}
 
-        <section id="skills" className="wrap">
+        <CustomSections sections={c.sections} place="ai" />
+
+        {c.skillGroups.length > 0 && <section id="skills" className="wrap">
           <h2>{c.techstackMeta.heading}</h2>
           {c.techstackMeta.subtitle && <p className="sub">{c.techstackMeta.subtitle}</p>}
           <dl className="skills">
@@ -177,9 +186,11 @@ export default async function Home() {
               </div>
             ))}
           </dl>
-        </section>
+        </section>}
 
-        <section id="education" className="wrap edu">
+        <CustomSections sections={c.sections} place="skills" />
+
+        {c.journey.length > 0 && <section id="education" className="wrap edu">
           <Photo src={about.image} alt="Tanav with a backpack above a river valley in the mountains" width={1100} height={1467} sizes="(max-width: 860px) 92vw, 40vw" />
           <div>
             {about.bio && <p className="summary">{about.bio}</p>}
@@ -191,7 +202,9 @@ export default async function Home() {
               ))}
             </ul>
           </div>
-        </section>
+        </section>}
+
+        <CustomSections sections={c.sections} place="education" />
 
         {c.certificates.length > 0 && (
           <section id="certificates" className="wrap certs">
@@ -213,6 +226,8 @@ export default async function Home() {
             ))}
           </section>
         )}
+
+        <CustomSections sections={c.sections} place="certificates" />
       </main>
 
       <footer id="contact">

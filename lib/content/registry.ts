@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { ARTS, TONES, type JsonContent } from "./types";
+import { ARTS, LAYOUTS, PLACES, TONES, type JsonContent } from "./types";
 
 // The list of sections the content API serves. To add one, add it here.
 
@@ -8,7 +8,7 @@ export const JSON_SECTIONS = [
   "journeyMeta", "techstackMeta", "projectsMeta", "certificatesMeta", "ai",
 ] as const satisfies readonly (keyof JsonContent)[];
 
-export const TABLE_SECTIONS = ["projects", "journey", "techstack", "techstackCategories", "resume", "certificates"] as const;
+export const TABLE_SECTIONS = ["projects", "journey", "techstack", "techstackCategories", "resume", "certificates", "sections"] as const;
 
 export type JsonSectionKey = (typeof JSON_SECTIONS)[number];
 export type TableSectionKey = (typeof TABLE_SECTIONS)[number];
@@ -36,6 +36,7 @@ const link = (v: unknown, label: string) => {
   if (t && !/^(https?:\/\/|\/)/.test(t)) throw new InputError(`${label} must start with https:// or /`);
   return t;
 };
+const pageLink = (v: unknown) => (text(v).startsWith("#") ? text(v) : link(v, "Link"));
 const date = (v: unknown, label: string) => {
   const t = text(v);
   if (!t) return null;
@@ -73,6 +74,22 @@ const clean = {
     order: order(i.order),
   }),
   techstackCategories: (i: Input) => ({ name: required(i.name, "Category name"), order: order(i.order) }),
+  sections: (i: Input) => ({
+    title: required(i.title, "Section title"),
+    intro: text(i.intro),
+    layout: oneOf(i.layout, LAYOUTS) ?? "cards",
+    place: oneOf(i.place, PLACES) ?? "work",
+    band: i.band === true,
+    visible: i.visible !== false,
+    order: order(i.order),
+    items: (Array.isArray(i.items) ? (i.items as Input[]) : []).slice(0, 60).map((x) => ({
+      title: text(x?.title),
+      label: text(x?.label),
+      text: text(x?.text),
+      image: link(x?.image, "Picture"),
+      link: pageLink(x?.link),
+    })),
+  }),
   certificates: (i: Input) => ({
     title: required(i.title, "Title"),
     issuer: text(i.issuer),
@@ -140,6 +157,14 @@ export const tables: Record<TableSectionKey, TableHandler> = {
       return id ? prisma.skillCategory.update({ where: { id }, data }) : prisma.skillCategory.create({ data });
     },
     remove: (id) => prisma.skillCategory.delete({ where: { id } }),
+  },
+  sections: {
+    list: () => prisma.customSection.findMany(byOrder),
+    save: (id, i) => {
+      const data = clean.sections(i);
+      return id ? prisma.customSection.update({ where: { id }, data }) : prisma.customSection.create({ data });
+    },
+    remove: (id) => prisma.customSection.delete({ where: { id } }),
   },
   certificates: {
     list: () => prisma.certificate.findMany(byOrder),

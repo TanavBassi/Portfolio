@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import ImageField from "@/components/admin/ImageField";
+import FileField from "@/components/admin/FileField";
 import ArrayTableField, { type ArrayFieldDef } from "@/components/admin/ArrayTableField";
 
 type Stat = { label: string; value: string };
@@ -60,7 +60,7 @@ export default function AboutEditor({ initialData }: { initialData: AboutData })
 
       <div className="flex flex-col gap-1 text-sm text-white/80">
         Photo next to Education
-        <ImageField value={data.image ?? ""} onChange={(url) => setData({ ...data, image: url || null })} folder="about" />
+        <FileField value={data.image ?? ""} onChange={(url) => setData({ ...data, image: url || null })} folder="about" />
       </div>
 
       <ArrayTableField

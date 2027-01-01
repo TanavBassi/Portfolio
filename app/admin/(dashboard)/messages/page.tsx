@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import DeleteButton from "@/components/admin/DeleteButton";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -11,8 +12,17 @@ async function markRead(formData: FormData) {
   revalidatePath("/admin/messages");
 }
 
+async function remove(formData: FormData) {
+  "use server";
+  if (!(await auth())) return;
+  const id = formData.get("id");
+  if (typeof id !== "string") return;
+  await prisma.contactMessage.deleteMany({ where: { id } });
+  revalidatePath("/admin/messages");
+}
+
 export default async function AdminMessagesPage() {
-  const messages = await prisma.contactMessage.findMany({ orderBy: { createdAt: "desc" } });
+  const messages = await prisma.contactMessage.findMany({ orderBy: { createdAt: "desc" }, take: 200 });
 
   return (
     <div className="flex flex-col gap-6">
@@ -40,6 +50,7 @@ export default async function AdminMessagesPage() {
               </span>
             </div>
             <p className="text-sm text-white/80 whitespace-pre-wrap break-words">{msg.message}</p>
+            <div className="flex gap-5">
             {!msg.read && (
               <form action={markRead} className="self-start">
                 <input type="hidden" name="id" value={msg.id} />
@@ -48,6 +59,11 @@ export default async function AdminMessagesPage() {
                 </button>
               </form>
             )}
+            <form action={remove}>
+              <input type="hidden" name="id" value={msg.id} />
+              <DeleteButton />
+            </form>
+            </div>
           </div>
         ))}
       </div>

@@ -31,9 +31,18 @@ export default async function AdminActivityPage({
   end.setDate(end.getDate() + 1);
   const where = { createdAt: { gte: start, lt: end } };
 
+  // Only as many rows as this page could need, not the whole day
+  const [messageCount, visitCount] = await Promise.all([
+    prisma.contactMessage.count({ where }),
+    prisma.pageView.count({ where }),
+  ]);
+  const total = messageCount + visitCount;
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const newest = { where, orderBy: { createdAt: "desc" }, take: currentPage * PAGE_SIZE } as const;
   const [messages, visits] = await Promise.all([
-    prisma.contactMessage.findMany({ where, orderBy: { createdAt: "desc" } }),
-    prisma.pageView.findMany({ where, orderBy: { createdAt: "desc" } }),
+    prisma.contactMessage.findMany(newest),
+    prisma.pageView.findMany(newest),
   ]);
 
   const allRows: Row[] = [
@@ -53,8 +62,6 @@ export default async function AdminActivityPage({
     })),
   ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
 
-  const pageCount = Math.max(1, Math.ceil(allRows.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount);
   const rows = allRows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   return (
@@ -65,7 +72,7 @@ export default async function AdminActivityPage({
       </div>
 
       <p className="text-sm text-white/60">
-        {allRows.length} event{allRows.length === 1 ? "" : "s"} on{" "}
+        {total} event{total === 1 ? "" : "s"} on{" "}
         {start.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}
       </p>
 
