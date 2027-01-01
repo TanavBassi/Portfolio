@@ -87,12 +87,12 @@ export default function ScrollMotion() {
     const each = (selector: string, run: (el: HTMLElement) => void) => gsap.utils.toArray<HTMLElement>(selector).forEach(run);
 
     mm.add(MOTION, () => {
-      // Headings rise line by line from behind an edge
-      each("main h2:not(.sr), footer h2", (h) => {
+      // Headings drop in line by line and bounce as they land
+      each("main h2:not(.sr), .more, footer h2", (h) => {
         SplitText.create(h, {
           type: "lines", mask: "lines", linesClass: "line", autoSplit: true,
           onSplit: (self) => gsap.from(self.lines, {
-            yPercent: 115, duration: 1.1, stagger: 0.09, ease: "expo.out",
+            yPercent: -115, duration: 1.25, stagger: 0.12, ease: "bounce.out",
             scrollTrigger: { trigger: h, start: "top 88%", once: true },
           }),
         });

@@ -223,6 +223,7 @@ export async function createScene(canvas: HTMLCanvasElement, anchors: Anchors, q
   let slow = 0;
   let counted = 0;
   let stopped = false;
+  let poor = 0; // slow readings in a row, at the lowest sharpness
 
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
@@ -280,12 +281,14 @@ export async function createScene(canvas: HTMLCanvasElement, anchors: Anchors, q
     renderer.render(scene, camera);
 
     // Judge the speed every 50 frames; long gaps are a hidden tab, not a slow device
-    if (gap < 200) { slow += gap; counted++; }
+    // The first seconds don't count either: the page is still busy starting up
+    if (gap < 200 && clock > 3) { slow += gap; counted++; }
     if (counted === 50) {
       const average = slow / counted;
       slow = counted = 0;
-      if (average > 24 && sharp > 0.8) { sharp = Math.max(0.75, sharp * 0.75); fit(); }
-      else if (average > 45) { stop(); onFail(); }
+      if (average > 24 && sharp > 0.55) { sharp = Math.max(0.5, sharp * 0.75); fit(); }
+      else if (average > 70) { if (++poor === 4) { stop(); onFail(); } }
+      else poor = 0;
     }
   };
 

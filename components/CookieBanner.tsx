@@ -21,8 +21,8 @@ export default function CookieBanner({ content }: { content: JsonContent["cookie
     return () => removeEventListener("scroll", onScroll);
   }, []);
 
-  const choose = (granted: boolean, town = false) => {
-    setConsent(granted, town);
+  const choose = (granted: boolean) => {
+    setConsent(granted);
     setState("leaving");
     setTimeout(() => setState("closed"), 450);
   };
@@ -30,10 +30,9 @@ export default function CookieBanner({ content }: { content: JsonContent["cookie
   if (state === "closed") return null;
   return (
     <aside className={`consent ${state}`} aria-label="Visit counting">
-      <p>{content.message} {content.policyUrl && <a href={content.policyUrl}>Privacy</a>}</p>
+      <p>{content.message} If you say yes, your browser also asks for your location, and I keep your state. {content.policyUrl && <a href={content.policyUrl}>Privacy</a>}</p>
       <div className="actions">
         <button className="btn sun" onClick={() => choose(true)}>{content.acceptLabel}</button>
-        <button className="btn line" onClick={() => choose(true, true)}>Yes, and share my town</button>
         <button className="btn line" onClick={() => choose(false)}>{content.declineLabel}</button>
       </div>
     </aside>

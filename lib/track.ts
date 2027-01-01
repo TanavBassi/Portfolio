@@ -1,15 +1,23 @@
 // Visit counting, in the browser. Everything except countVisit() waits for the visitor to agree.
 
 const YEAR = 365 * 24 * 60 * 60;
-// Named for this version of the notice: if it ever records more, rename it so people are asked again
-const CONSENT = "consent-v2";
+// Kept for this tab only, so every new visit is asked again
+const CONSENT = "consent";
 
 const read = (name: string) => document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))?.[1];
 const write = (name: string, value: string, age = YEAR) => {
   document.cookie = `${name}=${value}; max-age=${age}; path=/; SameSite=Lax`;
 };
 
-export const consent = () => read(CONSENT) as "granted" | "denied" | undefined;
+type Answer = "granted" | "denied";
+let answer: Answer | undefined; // for browsers that block storage
+export const consent = (): Answer | undefined => {
+  try {
+    return (sessionStorage.getItem(CONSENT) as Answer | null) ?? answer;
+  } catch {
+    return answer;
+  }
+};
 
 const post = (url: string, body?: unknown) =>
   fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body ?? {}), keepalive: true });
@@ -60,9 +68,6 @@ function start() {
   }).then((r) => r.json()).then((r) => { id = r.id; }).catch(() => {});
 
   visit = begun.then(() => id);
-  // On later visits only if the browser already has their permission, so nothing pops up
-  if (read("town") === "yes") navigator.permissions?.query({ name: "geolocation" }).then((p) => { if (p.state === "granted") shareTown(); }).catch(() => {});
-
   // Only time with the tab in front counts. It is sent each time the tab is hidden or closed.
   const onVisibility = () => {
     if (!document.hidden) { since = performance.now(); return; }
@@ -84,17 +89,24 @@ function start() {
 }
 
 export function startIfAllowed() {
-  if (consent() === "granted") start();
+  if (consent() !== "granted") return;
+  start();
+  // On later visits only if the browser already has their permission, so nothing pops up
+  navigator.permissions?.query({ name: "geolocation" }).then((p) => { if (p.state === "granted") shareTown(); }).catch(() => {});
 }
 
-export function setConsent(granted: boolean, town = false) {
-  write(CONSENT, granted ? "granted" : "denied");
+export function setConsent(granted: boolean) {
+  answer = granted ? "granted" : "denied";
+  try {
+    sessionStorage.setItem(CONSENT, answer);
+  } catch {
+    // Remembered until the page is closed
+  }
   if (granted) {
     start();
-    if (town) { write("town", "yes"); shareTown(); }
+    shareTown();
     return;
   }
   stop?.();
-  write("town", "", 0);
   write("sessionId", "", 0);
 }

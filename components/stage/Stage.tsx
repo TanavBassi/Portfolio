@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react";
 
 type Hints = Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
 
-/** Devices that should get the still picture instead: no graphics chip, little power, or a wish for less. */
+/** Devices that should get the still picture instead: no WebGL, little power, or a wish for less. */
 function shouldStayStill() {
   const nav = navigator as Hints;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || nav.connection?.saveData) return true;
   if ((nav.deviceMemory ?? 8) <= 2 || (navigator.hardwareConcurrency || 8) <= 2) return true;
-  const test = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  const test = document.createElement("canvas").getContext("webgl2");
   test?.getExtension("WEBGL_lose_context")?.loseContext();
   return !test;
 }
@@ -43,16 +43,19 @@ export default function Stage() {
         console.warn("The 3D scene couldn't start, so the still picture stays.", err);
       }
     };
-    // The picture already looks the part, so the real thing waits for the first sign of life, or a moment's calm
-    const signs = ["pointermove", "pointerdown", "scroll", "keydown"];
-    const go = () => { off(); void start(); };
-    const off = () => { clearTimeout(timer); signs.forEach((s) => removeEventListener(s, go)); };
-    const timer = setTimeout(go, 6000);
-    signs.forEach((s) => addEventListener(s, go, { passive: true }));
+    // Starts by itself as soon as the loading screen is gone
+    const watch = new MutationObserver(() => go());
+    const go = () => {
+      if (root.classList.contains("ld")) return;
+      watch.disconnect();
+      void start();
+    };
+    watch.observe(root, { attributeFilter: ["class"] });
+    go();
 
     return () => {
       gone = true;
-      off();
+      watch.disconnect();
       stop?.();
       live(false);
     };
