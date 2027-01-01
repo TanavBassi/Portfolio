@@ -51,6 +51,7 @@ export default function ScrollMotion() {
     mm.add(ONE_AT_A_TIME, () => {
       const stack = document.querySelector<HTMLElement>(".stack");
       if (!stack) return;
+      stack.classList.add("on");
       const cards = gsap.utils.toArray<HTMLElement>(".card");
       const played = new Set<Element>();
       const play = (card: Element) => {
@@ -90,6 +91,7 @@ export default function ScrollMotion() {
       return () => {
         stack.removeEventListener("focusin", onFocus);
         stack.style.height = "";
+        stack.classList.remove("on");
       };
     });
   });

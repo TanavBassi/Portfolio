@@ -138,17 +138,18 @@ footer .btn.line:hover, [data-theme="dark"] .btn.line:hover { background: #fff; 
 .card-media { display: grid; align-items: center; padding: clamp(24px, 6vh, 64px) 5vw clamp(24px, 6vh, 64px) 0; }
 .card-media > img { border-radius: 18px; width: 100%; max-height: 80svh; object-fit: cover; object-position: top; }
 /* Cards stack like a deck. --peek is how much of each earlier card stays visible.
-   ScrollMotion.tsx sets the height of .stack and moves the cards. */
+   ScrollMotion.tsx adds .on, sets the height of .stack and moves the cards. Until
+   it has loaded, the cards are a plain list, so none of them is ever hidden. */
 @media (min-width: 861px) and (min-height: 600px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
-  .stack-view { position: sticky; top: 0; display: block; height: 100svh; overflow: clip; padding: 0; }
+  .stack.on .stack-view { position: sticky; top: 0; display: block; height: 100svh; overflow: clip; padding: 0; }
   .stack { --peek: clamp(14px, 2.6svh, 26px); }
-  .card { position: absolute; inset-inline: var(--gap); top: calc(var(--gap) + var(--i) * var(--peek)); height: calc(100svh - 2 * var(--gap) - var(--behind) * var(--peek)); transform-origin: 50% 0; will-change: transform; }
-  .card:not(:first-child) { transform: translateY(125%); }
+  .stack.on .card { position: absolute; inset-inline: var(--gap); top: calc(var(--gap) + var(--i) * var(--peek)); height: calc(100svh - 2 * var(--gap) - var(--behind) * var(--peek)); transform-origin: 50% 0; will-change: transform; }
+  .stack.on .card:not(:first-child) { transform: translateY(125%); }
   /* More solid, so the text of the card behind doesn't show through */
-  .card:not(:first-child) .card-in { background: linear-gradient(var(--tint), var(--tint)), color-mix(in srgb, var(--scene) 94%, transparent); }
-  .card-in { height: 100%; grid-template-rows: minmax(0, 1fr); }
-  .card-media { min-height: 0; grid-template-rows: minmax(0, 1fr); }
-  .card-media > img { max-height: 100%; height: auto; }
+  .stack.on .card:not(:first-child) .card-in { background: linear-gradient(var(--tint), var(--tint)), color-mix(in srgb, var(--scene) 94%, transparent); }
+  .stack.on .card-in { height: 100%; grid-template-rows: minmax(0, 1fr); }
+  .stack.on .card-media { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .stack.on .card-media > img { max-height: 100%; height: auto; }
 }
 
 .art { height: 100%; display: flex; flex-direction: column; gap: 10px; }
