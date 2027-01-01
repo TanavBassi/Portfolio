@@ -24,7 +24,7 @@ export default async function JourneySection() {
     <section id="experience" className="px-4 md:px-12 py-14 md:py-20">
       <div className="mb-10">
         <div className="flex items-center gap-2 mb-2">
-          <h2 className="font-heading text-3xl font-bold text-white">{meta.heading}</h2>
+          <h2 className="font-heading text-[clamp(2.4rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.04em] text-white">{meta.heading}</h2>
           <span className="w-1.5 h-1.5 rounded-full bg-accent-teal" />
         </div>
         {meta.subtitle && <p className="text-sm text-white/50 font-body">{meta.subtitle}</p>}

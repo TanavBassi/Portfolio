@@ -18,7 +18,7 @@ function CertificateCard({ cert }: { cert: Certificate }) {
   return (
     <div
       ref={ref}
-      className="reveal rounded-xl border border-white/10 bg-white/5 p-5 flex flex-col gap-3"
+      className="reveal rounded-2xl border border-white/8 bg-secondary p-5 flex flex-col gap-3 transition-[border-color,transform,box-shadow] duration-300 hover:border-white/20 hover:-translate-y-0.5 hover:shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
     >
       <span className="text-2xl">{cert.icon || "🎓"}</span>
       <div>
@@ -67,7 +67,7 @@ export default function CertificatesSection({
     <section id="certificates" className="px-4 md:px-12 py-14 md:py-20">
       <div className="mb-10">
         <div className="flex items-center gap-2 mb-2">
-          <h2 className="font-heading text-3xl font-bold text-white">{meta.heading}</h2>
+          <h2 className="font-heading text-[clamp(2.4rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.04em] text-white">{meta.heading}</h2>
           <span className="w-1.5 h-1.5 rounded-full bg-accent-teal" />
         </div>
         {meta.subtitle && <p className="text-sm text-white/50 font-body">{meta.subtitle}</p>}

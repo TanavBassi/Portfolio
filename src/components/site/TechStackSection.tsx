@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import { readSection } from "@/lib/content/read-write";
 import { resolveIcon } from "@/lib/icons";
+import SkillBar from "./SkillBar";
 
 type Skill = {
   id: string;
@@ -17,7 +19,7 @@ type TechStackMeta = { heading: string; subtitle: string };
 function SkillCard({ skill, categoryName }: { skill: Skill; categoryName: string }) {
   const Icon = resolveIcon(skill.icon);
   return (
-    <div className="shrink-0 w-56 rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-3">
+    <div className="shrink-0 w-56 rounded-xl border border-white/8 bg-secondary p-4 flex flex-col gap-3 transition-colors hover:border-white/20">
       <div className="flex items-center gap-2.5">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 overflow-hidden">
           {skill.imageUrl ? (
@@ -35,12 +37,7 @@ function SkillCard({ skill, categoryName }: { skill: Skill; categoryName: string
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <div className="h-1.5 flex-1 rounded-full bg-white/10 overflow-hidden">
-          <div
-            className="h-full rounded-full bg-accent-teal"
-            style={{ width: `${Math.min(100, Math.max(0, skill.proficiency))}%` }}
-          />
-        </div>
+        <SkillBar proficiency={skill.proficiency} />
         <span className="text-[11px] text-white/50 font-mono w-8 text-right">
           {skill.proficiency}%
         </span>
@@ -49,21 +46,27 @@ function SkillCard({ skill, categoryName }: { skill: Skill; categoryName: string
   );
 }
 
-function MarqueeRow({
-  skills,
-  categories,
-  reverse,
-}: {
-  skills: Skill[];
-  categories: Category[];
-  reverse?: boolean;
-}) {
+function MarqueeRow({ skills, categories }: { skills: Skill[]; categories: Category[] }) {
   const categoryName = (id: string) => categories.find((c) => c.id === id)?.name ?? "";
-  // Rendered twice back-to-back so the 0%->-50% keyframe loops seamlessly.
+  // Repeat the set enough times to fill a wide viewport before it loops, so the
+  // seam isn't just "the same handful of cards twice" — then loop by exactly
+  // 1/repeat of the track width so the animation is seamless at any length.
+  const repeat = Math.max(2, Math.ceil(12 / (skills.length || 1)));
+  const items = Array.from({ length: repeat }, () => skills).flat();
+  const shiftPercent = 100 / repeat;
+
   return (
     <div className="marquee-row">
-      <div className={`marquee-track gap-4 py-1 ${reverse ? "marquee-track-reverse" : ""}`}>
-        {[...skills, ...skills].map((skill, i) => (
+      <div
+        className="marquee-track gap-4 py-1"
+        style={
+          {
+            "--marquee-shift": `-${shiftPercent}%`,
+            "--marquee-duration": `${repeat * 18}s`,
+          } as CSSProperties
+        }
+      >
+        {items.map((skill, i) => (
           <SkillCard key={`${skill.id}-${i}`} skill={skill} categoryName={categoryName(skill.categoryId)} />
         ))}
       </div>
@@ -82,24 +85,18 @@ export default async function TechStackSection() {
   const ordered = [...categories]
     .sort((a, b) => a.order - b.order)
     .flatMap((category) => skills.filter((s) => s.categoryId === category.id));
-  const mid = Math.ceil(ordered.length / 2);
-  const rowA = ordered.slice(0, mid);
-  const rowB = ordered.slice(mid);
 
   return (
     <section id="skills" className="px-4 md:px-12 py-14 md:py-20">
       <div className="mb-10">
         <div className="flex items-center gap-2 mb-2">
-          <h2 className="font-heading text-3xl font-bold text-white">{meta.heading}</h2>
+          <h2 className="font-heading text-[clamp(2.4rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.04em] text-white">{meta.heading}</h2>
           <span className="w-1.5 h-1.5 rounded-full bg-accent-teal" />
         </div>
         {meta.subtitle && <p className="text-sm text-white/50 font-body">{meta.subtitle}</p>}
       </div>
 
-      <div className="flex flex-col gap-4">
-        <MarqueeRow skills={rowA} categories={categories} />
-        {rowB.length > 0 && <MarqueeRow skills={rowB} categories={categories} reverse />}
-      </div>
+      <MarqueeRow skills={ordered} categories={categories} />
     </section>
   );
 }

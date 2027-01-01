@@ -41,6 +41,8 @@ export type ExperienceMinAggregateOutputType = {
   icon: string | null
   isLatest: boolean | null
   order: number | null
+  era: string | null
+  description: string | null
 }
 
 export type ExperienceMaxAggregateOutputType = {
@@ -50,6 +52,8 @@ export type ExperienceMaxAggregateOutputType = {
   icon: string | null
   isLatest: boolean | null
   order: number | null
+  era: string | null
+  description: string | null
 }
 
 export type ExperienceCountAggregateOutputType = {
@@ -60,6 +64,8 @@ export type ExperienceCountAggregateOutputType = {
   skillsGained: number
   isLatest: number
   order: number
+  era: number
+  description: number
   _all: number
 }
 
@@ -79,6 +85,8 @@ export type ExperienceMinAggregateInputType = {
   icon?: true
   isLatest?: true
   order?: true
+  era?: true
+  description?: true
 }
 
 export type ExperienceMaxAggregateInputType = {
@@ -88,6 +96,8 @@ export type ExperienceMaxAggregateInputType = {
   icon?: true
   isLatest?: true
   order?: true
+  era?: true
+  description?: true
 }
 
 export type ExperienceCountAggregateInputType = {
@@ -98,6 +108,8 @@ export type ExperienceCountAggregateInputType = {
   skillsGained?: true
   isLatest?: true
   order?: true
+  era?: true
+  description?: true
   _all?: true
 }
 
@@ -195,6 +207,8 @@ export type ExperienceGroupByOutputType = {
   skillsGained: string[]
   isLatest: boolean
   order: number
+  era: string
+  description: string
   _count: ExperienceCountAggregateOutputType | null
   _avg: ExperienceAvgAggregateOutputType | null
   _sum: ExperienceSumAggregateOutputType | null
@@ -228,6 +242,8 @@ export type ExperienceWhereInput = {
   skillsGained?: Prisma.StringNullableListFilter<"Experience">
   isLatest?: Prisma.BoolFilter<"Experience"> | boolean
   order?: Prisma.IntFilter<"Experience"> | number
+  era?: Prisma.StringFilter<"Experience"> | string
+  description?: Prisma.StringFilter<"Experience"> | string
 }
 
 export type ExperienceOrderByWithRelationInput = {
@@ -238,6 +254,8 @@ export type ExperienceOrderByWithRelationInput = {
   skillsGained?: Prisma.SortOrder
   isLatest?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  era?: Prisma.SortOrder
+  description?: Prisma.SortOrder
 }
 
 export type ExperienceWhereUniqueInput = Prisma.AtLeast<{
@@ -251,6 +269,8 @@ export type ExperienceWhereUniqueInput = Prisma.AtLeast<{
   skillsGained?: Prisma.StringNullableListFilter<"Experience">
   isLatest?: Prisma.BoolFilter<"Experience"> | boolean
   order?: Prisma.IntFilter<"Experience"> | number
+  era?: Prisma.StringFilter<"Experience"> | string
+  description?: Prisma.StringFilter<"Experience"> | string
 }, "id">
 
 export type ExperienceOrderByWithAggregationInput = {
@@ -261,6 +281,8 @@ export type ExperienceOrderByWithAggregationInput = {
   skillsGained?: Prisma.SortOrder
   isLatest?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  era?: Prisma.SortOrder
+  description?: Prisma.SortOrder
   _count?: Prisma.ExperienceCountOrderByAggregateInput
   _avg?: Prisma.ExperienceAvgOrderByAggregateInput
   _max?: Prisma.ExperienceMaxOrderByAggregateInput
@@ -279,6 +301,8 @@ export type ExperienceScalarWhereWithAggregatesInput = {
   skillsGained?: Prisma.StringNullableListFilter<"Experience">
   isLatest?: Prisma.BoolWithAggregatesFilter<"Experience"> | boolean
   order?: Prisma.IntWithAggregatesFilter<"Experience"> | number
+  era?: Prisma.StringWithAggregatesFilter<"Experience"> | string
+  description?: Prisma.StringWithAggregatesFilter<"Experience"> | string
 }
 
 export type ExperienceCreateInput = {
@@ -289,6 +313,8 @@ export type ExperienceCreateInput = {
   skillsGained?: Prisma.ExperienceCreateskillsGainedInput | string[]
   isLatest?: boolean
   order?: number
+  era?: string
+  description?: string
 }
 
 export type ExperienceUncheckedCreateInput = {
@@ -299,6 +325,8 @@ export type ExperienceUncheckedCreateInput = {
   skillsGained?: Prisma.ExperienceCreateskillsGainedInput | string[]
   isLatest?: boolean
   order?: number
+  era?: string
+  description?: string
 }
 
 export type ExperienceUpdateInput = {
@@ -309,6 +337,8 @@ export type ExperienceUpdateInput = {
   skillsGained?: Prisma.ExperienceUpdateskillsGainedInput | string[]
   isLatest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  era?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type ExperienceUncheckedUpdateInput = {
@@ -319,6 +349,8 @@ export type ExperienceUncheckedUpdateInput = {
   skillsGained?: Prisma.ExperienceUpdateskillsGainedInput | string[]
   isLatest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  era?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type ExperienceCreateManyInput = {
@@ -329,6 +361,8 @@ export type ExperienceCreateManyInput = {
   skillsGained?: Prisma.ExperienceCreateskillsGainedInput | string[]
   isLatest?: boolean
   order?: number
+  era?: string
+  description?: string
 }
 
 export type ExperienceUpdateManyMutationInput = {
@@ -339,6 +373,8 @@ export type ExperienceUpdateManyMutationInput = {
   skillsGained?: Prisma.ExperienceUpdateskillsGainedInput | string[]
   isLatest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  era?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type ExperienceUncheckedUpdateManyInput = {
@@ -349,6 +385,8 @@ export type ExperienceUncheckedUpdateManyInput = {
   skillsGained?: Prisma.ExperienceUpdateskillsGainedInput | string[]
   isLatest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  era?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type ExperienceCountOrderByAggregateInput = {
@@ -359,6 +397,8 @@ export type ExperienceCountOrderByAggregateInput = {
   skillsGained?: Prisma.SortOrder
   isLatest?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  era?: Prisma.SortOrder
+  description?: Prisma.SortOrder
 }
 
 export type ExperienceAvgOrderByAggregateInput = {
@@ -372,6 +412,8 @@ export type ExperienceMaxOrderByAggregateInput = {
   icon?: Prisma.SortOrder
   isLatest?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  era?: Prisma.SortOrder
+  description?: Prisma.SortOrder
 }
 
 export type ExperienceMinOrderByAggregateInput = {
@@ -381,6 +423,8 @@ export type ExperienceMinOrderByAggregateInput = {
   icon?: Prisma.SortOrder
   isLatest?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  era?: Prisma.SortOrder
+  description?: Prisma.SortOrder
 }
 
 export type ExperienceSumOrderByAggregateInput = {
@@ -406,6 +450,8 @@ export type ExperienceSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   skillsGained?: boolean
   isLatest?: boolean
   order?: boolean
+  era?: boolean
+  description?: boolean
 }, ExtArgs["result"]["experience"]>
 
 export type ExperienceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -416,6 +462,8 @@ export type ExperienceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   skillsGained?: boolean
   isLatest?: boolean
   order?: boolean
+  era?: boolean
+  description?: boolean
 }, ExtArgs["result"]["experience"]>
 
 export type ExperienceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -426,6 +474,8 @@ export type ExperienceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   skillsGained?: boolean
   isLatest?: boolean
   order?: boolean
+  era?: boolean
+  description?: boolean
 }, ExtArgs["result"]["experience"]>
 
 export type ExperienceSelectScalar = {
@@ -436,9 +486,11 @@ export type ExperienceSelectScalar = {
   skillsGained?: boolean
   isLatest?: boolean
   order?: boolean
+  era?: boolean
+  description?: boolean
 }
 
-export type ExperienceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "year" | "icon" | "skillsGained" | "isLatest" | "order", ExtArgs["result"]["experience"]>
+export type ExperienceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "year" | "icon" | "skillsGained" | "isLatest" | "order" | "era" | "description", ExtArgs["result"]["experience"]>
 
 export type $ExperiencePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Experience"
@@ -451,6 +503,8 @@ export type $ExperiencePayload<ExtArgs extends runtime.Types.Extensions.Internal
     skillsGained: string[]
     isLatest: boolean
     order: number
+    era: string
+    description: string
   }, ExtArgs["result"]["experience"]>
   composites: {}
 }
@@ -881,6 +935,8 @@ export interface ExperienceFieldRefs {
   readonly skillsGained: Prisma.FieldRef<"Experience", 'String[]'>
   readonly isLatest: Prisma.FieldRef<"Experience", 'Boolean'>
   readonly order: Prisma.FieldRef<"Experience", 'Int'>
+  readonly era: Prisma.FieldRef<"Experience", 'String'>
+  readonly description: Prisma.FieldRef<"Experience", 'String'>
 }
     
 

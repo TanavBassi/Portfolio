@@ -23,7 +23,7 @@ export default async function ContactSection() {
     <section id="contact" className="px-4 md:px-12 py-14 md:py-20">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="flex items-center justify-center gap-2 mb-2">
-          <h2 className="font-heading text-3xl font-bold text-white">{contact.heading}</h2>
+          <h2 className="font-heading text-[clamp(2.4rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.04em] text-white">{contact.heading}</h2>
           <span className="w-1.5 h-1.5 rounded-full bg-accent-teal" />
         </div>
         {contact.subtitle && <p className="text-white/60 font-body text-sm">{contact.subtitle}</p>}
@@ -44,7 +44,7 @@ export default async function ContactSection() {
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group rounded-xl border border-white/10 bg-white/5 p-5 flex flex-col gap-3 hover:border-accent-teal/40 transition-colors"
+                className="group rounded-2xl border border-white/8 bg-secondary p-5 flex flex-col gap-3 transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:border-accent-teal/40"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-heading font-bold text-white">{social.platform}</h3>

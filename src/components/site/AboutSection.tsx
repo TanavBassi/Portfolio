@@ -24,13 +24,17 @@ export default async function AboutSection() {
   return (
     <section id="about" className="px-4 md:px-12 py-14 md:py-20">
       <div className="flex items-center gap-2 mb-10">
-        <h2 className="font-heading text-3xl font-bold text-white">{about.heading}</h2>
+        <h2 className="font-heading text-[clamp(2.4rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.04em] text-white">{about.heading}</h2>
         <span className="w-1.5 h-1.5 rounded-full bg-accent-teal" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-1 relative flex items-center justify-center">
-          <div className="relative aspect-square w-full max-w-sm rounded-full border border-white/10 bg-linear-to-br from-accent-blue/10 via-transparent to-accent-purple/10 overflow-hidden">
+        <div className="group lg:col-span-1 relative flex items-center justify-center">
+          <div
+            className="absolute inset-[-8px] z-0 rounded-full opacity-30 blur-sm transition-[opacity,filter] duration-400 group-hover:opacity-100 group-hover:blur-[8px] group-hover:animate-[spin-slow_4s_linear_infinite]"
+            style={{ background: "conic-gradient(#f472b6,#a78bfa,#60a5fa,#34d399,#fbbf24,#f472b6)" }}
+          />
+          <div className="relative z-10 aspect-square w-full max-w-sm rounded-full border border-white/10 bg-linear-to-br from-accent-blue/10 via-transparent to-accent-purple/10 overflow-hidden transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.08] group-hover:rotate-1">
             {about.image && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={about.image} alt={about.heading} className="w-full h-full object-cover" />
@@ -39,7 +43,7 @@ export default async function AboutSection() {
           {floating.map((stat, i) => (
             <span
               key={stat.label}
-              className={`absolute rounded-full bg-white text-black text-xs font-medium px-3 py-1.5 shadow-lg ${
+              className={`absolute z-20 rounded-full bg-white text-black text-xs font-medium px-3 py-1.5 shadow-lg ${
                 i === 0 ? "top-4 right-4" : "bottom-4 left-4"
               }`}
             >
@@ -61,7 +65,7 @@ export default async function AboutSection() {
             <Link
               href={resumeFile.url}
               target="_blank"
-              className="w-fit mt-2 text-sm font-medium rounded-md border border-white/10 px-4 py-2 text-white/80 hover:border-accent-teal/40 hover:text-accent-teal transition-colors"
+              className="w-fit mt-2 text-sm font-medium rounded-full border border-white/20 px-6 py-3 text-white/80 hover:border-white/50 hover:text-white transition-colors"
             >
               Download CV
             </Link>
@@ -72,7 +76,7 @@ export default async function AboutSection() {
           {rest.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-1"
+              className="rounded-2xl border border-white/8 bg-secondary p-4 flex flex-col gap-1 transition-colors hover:border-white/20"
             >
               <span className="font-heading text-2xl font-bold text-accent-teal">{stat.value}</span>
               <span className="text-xs text-white/60 font-body">{stat.label}</span>

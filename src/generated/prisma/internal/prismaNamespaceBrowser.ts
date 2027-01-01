@@ -56,6 +56,7 @@ export const ModelName = {
   Experience: 'Experience',
   SkillCategory: 'SkillCategory',
   Skill: 'Skill',
+  Certificate: 'Certificate',
   ResumeEntry: 'ResumeEntry',
   ContactMessage: 'ContactMessage',
   PageView: 'PageView',
@@ -91,6 +92,7 @@ export type SectionContentScalarFieldEnum = (typeof SectionContentScalarFieldEnu
 export const ProjectScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  subtitle: 'subtitle',
   description: 'description',
   imageUrl: 'imageUrl',
   tags: 'tags',
@@ -98,6 +100,12 @@ export const ProjectScalarFieldEnum = {
   repoUrl: 'repoUrl',
   featured: 'featured',
   order: 'order',
+  year: 'year',
+  status: 'status',
+  category: 'category',
+  keyTakeaways: 'keyTakeaways',
+  icon: 'icon',
+  accentColor: 'accentColor',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -112,7 +120,9 @@ export const ExperienceScalarFieldEnum = {
   icon: 'icon',
   skillsGained: 'skillsGained',
   isLatest: 'isLatest',
-  order: 'order'
+  order: 'order',
+  era: 'era',
+  description: 'description'
 } as const
 
 export type ExperienceScalarFieldEnum = (typeof ExperienceScalarFieldEnum)[keyof typeof ExperienceScalarFieldEnum]
@@ -133,10 +143,28 @@ export const SkillScalarFieldEnum = {
   icon: 'icon',
   imageUrl: 'imageUrl',
   categoryId: 'categoryId',
-  order: 'order'
+  order: 'order',
+  proficiency: 'proficiency'
 } as const
 
 export type SkillScalarFieldEnum = (typeof SkillScalarFieldEnum)[keyof typeof SkillScalarFieldEnum]
+
+
+export const CertificateScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  issuer: 'issuer',
+  issueDate: 'issueDate',
+  credentialId: 'credentialId',
+  icon: 'icon',
+  skills: 'skills',
+  verifyUrl: 'verifyUrl',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CertificateScalarFieldEnum = (typeof CertificateScalarFieldEnum)[keyof typeof CertificateScalarFieldEnum]
 
 
 export const ResumeEntryScalarFieldEnum = {

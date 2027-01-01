@@ -26,11 +26,12 @@ const DOT_CLASSES = [
 ];
 
 function TimelineEntry({ entry, index }: { entry: Experience; index: number }) {
-  const ref = useScrollReveal<HTMLDivElement>({ y: 32 });
+  const alignRight = index % 2 === 1;
+  // Each card slides in from the same side of the timeline it sits on.
+  const ref = useScrollReveal<HTMLDivElement>({ x: alignRight ? 56 : -56, y: 16 });
   const Icon = resolveIcon(entry.icon);
   const dotClass = DOT_CLASSES[index % DOT_CLASSES.length];
   const dotBgOnly = dotClass.split(" ")[0];
-  const alignRight = index % 2 === 1;
 
   return (
     <div className="relative grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 pb-12 last:pb-0">
@@ -40,11 +41,11 @@ function TimelineEntry({ entry, index }: { entry: Experience; index: number }) {
       </div>
       <span className={`md:hidden absolute left-4 top-2 size-3 rounded-full ${dotBgOnly}`} />
 
-      <div className={alignRight ? "md:order-2" : "md:order-1 md:text-right"}>
+      <div className={!alignRight ? "md:text-right" : undefined}>
         {!alignRight && (
           <div
             ref={ref}
-            className="reveal pl-10 md:pl-0 rounded-xl border border-white/10 bg-white/5 p-5 inline-block w-full md:w-auto md:max-w-md"
+            className="reveal pl-10 md:pl-0 rounded-2xl border border-white/8 bg-secondary p-6 inline-block w-full md:w-auto md:max-w-md transition-[border-color,transform,box-shadow] duration-300 hover:border-white/20 hover:-translate-y-0.5 hover:shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
           >
             <p className="text-[10px] uppercase tracking-wider text-white/40 font-mono mb-1">{entry.era}</p>
             <div className="flex items-center gap-2 mb-2 md:justify-end">
@@ -56,11 +57,11 @@ function TimelineEntry({ entry, index }: { entry: Experience; index: number }) {
         )}
       </div>
 
-      <div className={alignRight ? "md:order-1" : "md:order-2"}>
+      <div>
         {alignRight && (
           <div
             ref={ref}
-            className="reveal pl-10 md:pl-0 rounded-xl border border-white/10 bg-white/5 p-5 inline-block w-full md:w-auto md:max-w-md"
+            className="reveal pl-10 md:pl-0 rounded-2xl border border-white/8 bg-secondary p-6 inline-block w-full md:w-auto md:max-w-md transition-[border-color,transform,box-shadow] duration-300 hover:border-white/20 hover:-translate-y-0.5 hover:shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
           >
             <p className="text-[10px] uppercase tracking-wider text-white/40 font-mono mb-1">{entry.era}</p>
             <div className="flex items-center gap-2 mb-2">

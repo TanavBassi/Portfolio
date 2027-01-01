@@ -54,14 +54,14 @@ export default function ContactForm() {
           type="text"
           placeholder="Your Name"
           required
-          className="rounded-md border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500 font-body"
+          className="rounded-[10px] border border-white/10 bg-[#111] px-4 py-3 text-sm text-white outline-none transition-colors focus:border-white/35 font-body placeholder:text-white/25"
         />
         <input
           name="email"
           type="email"
           placeholder="Your Email"
           required
-          className="rounded-md border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500 font-body"
+          className="rounded-[10px] border border-white/10 bg-[#111] px-4 py-3 text-sm text-white outline-none transition-colors focus:border-white/35 font-body placeholder:text-white/25"
         />
       </div>
       <textarea
@@ -69,7 +69,7 @@ export default function ContactForm() {
         placeholder="Your Message"
         required
         rows={5}
-        className="rounded-md border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white outline-none focus:border-blue-500 font-body resize-none"
+        className="rounded-[10px] border border-white/10 bg-[#111] px-4 py-3 text-sm text-white outline-none transition-colors focus:border-white/35 font-body placeholder:text-white/25 resize-none"
       />
 
       {error && <p className="text-sm text-red-400">{error}</p>}
@@ -77,7 +77,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="self-start rounded-md bg-primary text-primary-foreground text-sm font-medium px-6 py-2.5 hover:bg-primary/80 transition-colors disabled:opacity-50"
+        className="self-start rounded-full bg-white text-black text-sm font-semibold px-7 py-3 transition-[transform,box-shadow] hover:scale-[1.03] hover:shadow-[0_8px_32px_rgba(255,255,255,0.18)] disabled:opacity-50 disabled:hover:scale-100"
       >
         {status === "sending" ? "Sending…" : "Send Message"}
       </button>

@@ -37,12 +37,18 @@ export type ProjectSumAggregateOutputType = {
 export type ProjectMinAggregateOutputType = {
   id: string | null
   title: string | null
+  subtitle: string | null
   description: string | null
   imageUrl: string | null
   liveUrl: string | null
   repoUrl: string | null
   featured: boolean | null
   order: number | null
+  year: string | null
+  status: string | null
+  category: string | null
+  icon: string | null
+  accentColor: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,12 +56,18 @@ export type ProjectMinAggregateOutputType = {
 export type ProjectMaxAggregateOutputType = {
   id: string | null
   title: string | null
+  subtitle: string | null
   description: string | null
   imageUrl: string | null
   liveUrl: string | null
   repoUrl: string | null
   featured: boolean | null
   order: number | null
+  year: string | null
+  status: string | null
+  category: string | null
+  icon: string | null
+  accentColor: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -63,6 +75,7 @@ export type ProjectMaxAggregateOutputType = {
 export type ProjectCountAggregateOutputType = {
   id: number
   title: number
+  subtitle: number
   description: number
   imageUrl: number
   tags: number
@@ -70,6 +83,12 @@ export type ProjectCountAggregateOutputType = {
   repoUrl: number
   featured: number
   order: number
+  year: number
+  status: number
+  category: number
+  keyTakeaways: number
+  icon: number
+  accentColor: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -87,12 +106,18 @@ export type ProjectSumAggregateInputType = {
 export type ProjectMinAggregateInputType = {
   id?: true
   title?: true
+  subtitle?: true
   description?: true
   imageUrl?: true
   liveUrl?: true
   repoUrl?: true
   featured?: true
   order?: true
+  year?: true
+  status?: true
+  category?: true
+  icon?: true
+  accentColor?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,12 +125,18 @@ export type ProjectMinAggregateInputType = {
 export type ProjectMaxAggregateInputType = {
   id?: true
   title?: true
+  subtitle?: true
   description?: true
   imageUrl?: true
   liveUrl?: true
   repoUrl?: true
   featured?: true
   order?: true
+  year?: true
+  status?: true
+  category?: true
+  icon?: true
+  accentColor?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -113,6 +144,7 @@ export type ProjectMaxAggregateInputType = {
 export type ProjectCountAggregateInputType = {
   id?: true
   title?: true
+  subtitle?: true
   description?: true
   imageUrl?: true
   tags?: true
@@ -120,6 +152,12 @@ export type ProjectCountAggregateInputType = {
   repoUrl?: true
   featured?: true
   order?: true
+  year?: true
+  status?: true
+  category?: true
+  keyTakeaways?: true
+  icon?: true
+  accentColor?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -214,6 +252,7 @@ export type ProjectGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProjectGroupByOutputType = {
   id: string
   title: string
+  subtitle: string | null
   description: string
   imageUrl: string
   tags: string[]
@@ -221,6 +260,12 @@ export type ProjectGroupByOutputType = {
   repoUrl: string | null
   featured: boolean
   order: number
+  year: string
+  status: string
+  category: string
+  keyTakeaways: string[]
+  icon: string | null
+  accentColor: string
   createdAt: Date
   updatedAt: Date
   _count: ProjectCountAggregateOutputType | null
@@ -251,6 +296,7 @@ export type ProjectWhereInput = {
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   id?: Prisma.StringFilter<"Project"> | string
   title?: Prisma.StringFilter<"Project"> | string
+  subtitle?: Prisma.StringNullableFilter<"Project"> | string | null
   description?: Prisma.StringFilter<"Project"> | string
   imageUrl?: Prisma.StringFilter<"Project"> | string
   tags?: Prisma.StringNullableListFilter<"Project">
@@ -258,6 +304,12 @@ export type ProjectWhereInput = {
   repoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   featured?: Prisma.BoolFilter<"Project"> | boolean
   order?: Prisma.IntFilter<"Project"> | number
+  year?: Prisma.StringFilter<"Project"> | string
+  status?: Prisma.StringFilter<"Project"> | string
+  category?: Prisma.StringFilter<"Project"> | string
+  keyTakeaways?: Prisma.StringNullableListFilter<"Project">
+  icon?: Prisma.StringNullableFilter<"Project"> | string | null
+  accentColor?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
 }
@@ -265,6 +317,7 @@ export type ProjectWhereInput = {
 export type ProjectOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   tags?: Prisma.SortOrder
@@ -272,6 +325,12 @@ export type ProjectOrderByWithRelationInput = {
   repoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  year?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  keyTakeaways?: Prisma.SortOrder
+  icon?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -282,6 +341,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProjectWhereInput[]
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   title?: Prisma.StringFilter<"Project"> | string
+  subtitle?: Prisma.StringNullableFilter<"Project"> | string | null
   description?: Prisma.StringFilter<"Project"> | string
   imageUrl?: Prisma.StringFilter<"Project"> | string
   tags?: Prisma.StringNullableListFilter<"Project">
@@ -289,6 +349,12 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   repoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   featured?: Prisma.BoolFilter<"Project"> | boolean
   order?: Prisma.IntFilter<"Project"> | number
+  year?: Prisma.StringFilter<"Project"> | string
+  status?: Prisma.StringFilter<"Project"> | string
+  category?: Prisma.StringFilter<"Project"> | string
+  keyTakeaways?: Prisma.StringNullableListFilter<"Project">
+  icon?: Prisma.StringNullableFilter<"Project"> | string | null
+  accentColor?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
 }, "id">
@@ -296,6 +362,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
 export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   tags?: Prisma.SortOrder
@@ -303,6 +370,12 @@ export type ProjectOrderByWithAggregationInput = {
   repoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  year?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  keyTakeaways?: Prisma.SortOrder
+  icon?: Prisma.SortOrderInput | Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
@@ -318,6 +391,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProjectScalarWhereWithAggregatesInput | Prisma.ProjectScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Project"> | string
   title?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  subtitle?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   description?: Prisma.StringWithAggregatesFilter<"Project"> | string
   imageUrl?: Prisma.StringWithAggregatesFilter<"Project"> | string
   tags?: Prisma.StringNullableListFilter<"Project">
@@ -325,6 +399,12 @@ export type ProjectScalarWhereWithAggregatesInput = {
   repoUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   featured?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   order?: Prisma.IntWithAggregatesFilter<"Project"> | number
+  year?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  status?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  category?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  keyTakeaways?: Prisma.StringNullableListFilter<"Project">
+  icon?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  accentColor?: Prisma.StringWithAggregatesFilter<"Project"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
 }
@@ -332,6 +412,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
 export type ProjectCreateInput = {
   id?: string
   title: string
+  subtitle?: string | null
   description: string
   imageUrl: string
   tags?: Prisma.ProjectCreatetagsInput | string[]
@@ -339,6 +420,12 @@ export type ProjectCreateInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  year?: string
+  status?: string
+  category?: string
+  keyTakeaways?: Prisma.ProjectCreatekeyTakeawaysInput | string[]
+  icon?: string | null
+  accentColor?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -346,6 +433,7 @@ export type ProjectCreateInput = {
 export type ProjectUncheckedCreateInput = {
   id?: string
   title: string
+  subtitle?: string | null
   description: string
   imageUrl: string
   tags?: Prisma.ProjectCreatetagsInput | string[]
@@ -353,6 +441,12 @@ export type ProjectUncheckedCreateInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  year?: string
+  status?: string
+  category?: string
+  keyTakeaways?: Prisma.ProjectCreatekeyTakeawaysInput | string[]
+  icon?: string | null
+  accentColor?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -360,6 +454,7 @@ export type ProjectUncheckedCreateInput = {
 export type ProjectUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   tags?: Prisma.ProjectUpdatetagsInput | string[]
@@ -367,6 +462,12 @@ export type ProjectUpdateInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  keyTakeaways?: Prisma.ProjectUpdatekeyTakeawaysInput | string[]
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -374,6 +475,7 @@ export type ProjectUpdateInput = {
 export type ProjectUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   tags?: Prisma.ProjectUpdatetagsInput | string[]
@@ -381,6 +483,12 @@ export type ProjectUncheckedUpdateInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  keyTakeaways?: Prisma.ProjectUpdatekeyTakeawaysInput | string[]
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -388,6 +496,7 @@ export type ProjectUncheckedUpdateInput = {
 export type ProjectCreateManyInput = {
   id?: string
   title: string
+  subtitle?: string | null
   description: string
   imageUrl: string
   tags?: Prisma.ProjectCreatetagsInput | string[]
@@ -395,6 +504,12 @@ export type ProjectCreateManyInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  year?: string
+  status?: string
+  category?: string
+  keyTakeaways?: Prisma.ProjectCreatekeyTakeawaysInput | string[]
+  icon?: string | null
+  accentColor?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -402,6 +517,7 @@ export type ProjectCreateManyInput = {
 export type ProjectUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   tags?: Prisma.ProjectUpdatetagsInput | string[]
@@ -409,6 +525,12 @@ export type ProjectUpdateManyMutationInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  keyTakeaways?: Prisma.ProjectUpdatekeyTakeawaysInput | string[]
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -416,6 +538,7 @@ export type ProjectUpdateManyMutationInput = {
 export type ProjectUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   tags?: Prisma.ProjectUpdatetagsInput | string[]
@@ -423,6 +546,12 @@ export type ProjectUncheckedUpdateManyInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  year?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  keyTakeaways?: Prisma.ProjectUpdatekeyTakeawaysInput | string[]
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accentColor?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -438,6 +567,7 @@ export type StringNullableListFilter<$PrismaModel = never> = {
 export type ProjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   tags?: Prisma.SortOrder
@@ -445,6 +575,12 @@ export type ProjectCountOrderByAggregateInput = {
   repoUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  year?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  keyTakeaways?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -456,12 +592,18 @@ export type ProjectAvgOrderByAggregateInput = {
 export type ProjectMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   repoUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  year?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -469,12 +611,18 @@ export type ProjectMaxOrderByAggregateInput = {
 export type ProjectMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
   description?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   repoUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  year?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -487,13 +635,17 @@ export type ProjectCreatetagsInput = {
   set: string[]
 }
 
-export type ProjectUpdatetagsInput = {
-  set?: string[]
-  push?: string | string[]
+export type ProjectCreatekeyTakeawaysInput = {
+  set: string[]
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type ProjectUpdatetagsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -508,11 +660,17 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type ProjectUpdatekeyTakeawaysInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
 
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  subtitle?: boolean
   description?: boolean
   imageUrl?: boolean
   tags?: boolean
@@ -520,6 +678,12 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   repoUrl?: boolean
   featured?: boolean
   order?: boolean
+  year?: boolean
+  status?: boolean
+  category?: boolean
+  keyTakeaways?: boolean
+  icon?: boolean
+  accentColor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["project"]>
@@ -527,6 +691,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  subtitle?: boolean
   description?: boolean
   imageUrl?: boolean
   tags?: boolean
@@ -534,6 +699,12 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   repoUrl?: boolean
   featured?: boolean
   order?: boolean
+  year?: boolean
+  status?: boolean
+  category?: boolean
+  keyTakeaways?: boolean
+  icon?: boolean
+  accentColor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["project"]>
@@ -541,6 +712,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  subtitle?: boolean
   description?: boolean
   imageUrl?: boolean
   tags?: boolean
@@ -548,6 +720,12 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   repoUrl?: boolean
   featured?: boolean
   order?: boolean
+  year?: boolean
+  status?: boolean
+  category?: boolean
+  keyTakeaways?: boolean
+  icon?: boolean
+  accentColor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["project"]>
@@ -555,6 +733,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type ProjectSelectScalar = {
   id?: boolean
   title?: boolean
+  subtitle?: boolean
   description?: boolean
   imageUrl?: boolean
   tags?: boolean
@@ -562,11 +741,17 @@ export type ProjectSelectScalar = {
   repoUrl?: boolean
   featured?: boolean
   order?: boolean
+  year?: boolean
+  status?: boolean
+  category?: boolean
+  keyTakeaways?: boolean
+  icon?: boolean
+  accentColor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "imageUrl" | "tags" | "liveUrl" | "repoUrl" | "featured" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "subtitle" | "description" | "imageUrl" | "tags" | "liveUrl" | "repoUrl" | "featured" | "order" | "year" | "status" | "category" | "keyTakeaways" | "icon" | "accentColor" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
@@ -574,6 +759,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     title: string
+    subtitle: string | null
     description: string
     imageUrl: string
     tags: string[]
@@ -581,6 +767,12 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     repoUrl: string | null
     featured: boolean
     order: number
+    year: string
+    status: string
+    category: string
+    keyTakeaways: string[]
+    icon: string | null
+    accentColor: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["project"]>
@@ -1008,6 +1200,7 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
 export interface ProjectFieldRefs {
   readonly id: Prisma.FieldRef<"Project", 'String'>
   readonly title: Prisma.FieldRef<"Project", 'String'>
+  readonly subtitle: Prisma.FieldRef<"Project", 'String'>
   readonly description: Prisma.FieldRef<"Project", 'String'>
   readonly imageUrl: Prisma.FieldRef<"Project", 'String'>
   readonly tags: Prisma.FieldRef<"Project", 'String[]'>
@@ -1015,6 +1208,12 @@ export interface ProjectFieldRefs {
   readonly repoUrl: Prisma.FieldRef<"Project", 'String'>
   readonly featured: Prisma.FieldRef<"Project", 'Boolean'>
   readonly order: Prisma.FieldRef<"Project", 'Int'>
+  readonly year: Prisma.FieldRef<"Project", 'String'>
+  readonly status: Prisma.FieldRef<"Project", 'String'>
+  readonly category: Prisma.FieldRef<"Project", 'String'>
+  readonly keyTakeaways: Prisma.FieldRef<"Project", 'String[]'>
+  readonly icon: Prisma.FieldRef<"Project", 'String'>
+  readonly accentColor: Prisma.FieldRef<"Project", 'String'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
 }

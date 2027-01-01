@@ -402,6 +402,7 @@ export const ModelName = {
   Experience: 'Experience',
   SkillCategory: 'SkillCategory',
   Skill: 'Skill',
+  Certificate: 'Certificate',
   ResumeEntry: 'ResumeEntry',
   ContactMessage: 'ContactMessage',
   PageView: 'PageView',
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "sectionContent" | "project" | "experience" | "skillCategory" | "skill" | "resumeEntry" | "contactMessage" | "pageView" | "adminUser"
+    modelProps: "sectionContent" | "project" | "experience" | "skillCategory" | "skill" | "certificate" | "resumeEntry" | "contactMessage" | "pageView" | "adminUser"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -795,6 +796,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Certificate: {
+      payload: Prisma.$CertificatePayload<ExtArgs>
+      fields: Prisma.CertificateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CertificateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CertificateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload>
+        }
+        findFirst: {
+          args: Prisma.CertificateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CertificateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload>
+        }
+        findMany: {
+          args: Prisma.CertificateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload>[]
+        }
+        create: {
+          args: Prisma.CertificateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload>
+        }
+        createMany: {
+          args: Prisma.CertificateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CertificateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload>[]
+        }
+        delete: {
+          args: Prisma.CertificateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload>
+        }
+        update: {
+          args: Prisma.CertificateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload>
+        }
+        deleteMany: {
+          args: Prisma.CertificateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CertificateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CertificateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload>[]
+        }
+        upsert: {
+          args: Prisma.CertificateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CertificatePayload>
+        }
+        aggregate: {
+          args: Prisma.CertificateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCertificate>
+        }
+        groupBy: {
+          args: Prisma.CertificateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CertificateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CertificateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CertificateCountAggregateOutputType> | number
+        }
+      }
+    }
     ResumeEntry: {
       payload: Prisma.$ResumeEntryPayload<ExtArgs>
       fields: Prisma.ResumeEntryFieldRefs
@@ -1143,6 +1218,7 @@ export type SectionContentScalarFieldEnum = (typeof SectionContentScalarFieldEnu
 export const ProjectScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  subtitle: 'subtitle',
   description: 'description',
   imageUrl: 'imageUrl',
   tags: 'tags',
@@ -1150,6 +1226,12 @@ export const ProjectScalarFieldEnum = {
   repoUrl: 'repoUrl',
   featured: 'featured',
   order: 'order',
+  year: 'year',
+  status: 'status',
+  category: 'category',
+  keyTakeaways: 'keyTakeaways',
+  icon: 'icon',
+  accentColor: 'accentColor',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1164,7 +1246,9 @@ export const ExperienceScalarFieldEnum = {
   icon: 'icon',
   skillsGained: 'skillsGained',
   isLatest: 'isLatest',
-  order: 'order'
+  order: 'order',
+  era: 'era',
+  description: 'description'
 } as const
 
 export type ExperienceScalarFieldEnum = (typeof ExperienceScalarFieldEnum)[keyof typeof ExperienceScalarFieldEnum]
@@ -1185,10 +1269,28 @@ export const SkillScalarFieldEnum = {
   icon: 'icon',
   imageUrl: 'imageUrl',
   categoryId: 'categoryId',
-  order: 'order'
+  order: 'order',
+  proficiency: 'proficiency'
 } as const
 
 export type SkillScalarFieldEnum = (typeof SkillScalarFieldEnum)[keyof typeof SkillScalarFieldEnum]
+
+
+export const CertificateScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  issuer: 'issuer',
+  issueDate: 'issueDate',
+  credentialId: 'credentialId',
+  icon: 'icon',
+  skills: 'skills',
+  verifyUrl: 'verifyUrl',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CertificateScalarFieldEnum = (typeof CertificateScalarFieldEnum)[keyof typeof CertificateScalarFieldEnum]
 
 
 export const ResumeEntryScalarFieldEnum = {
@@ -1530,6 +1632,7 @@ export type GlobalOmitConfig = {
   experience?: Prisma.ExperienceOmit
   skillCategory?: Prisma.SkillCategoryOmit
   skill?: Prisma.SkillOmit
+  certificate?: Prisma.CertificateOmit
   resumeEntry?: Prisma.ResumeEntryOmit
   contactMessage?: Prisma.ContactMessageOmit
   pageView?: Prisma.PageViewOmit

@@ -28,10 +28,12 @@ export type AggregateSkill = {
 
 export type SkillAvgAggregateOutputType = {
   order: number | null
+  proficiency: number | null
 }
 
 export type SkillSumAggregateOutputType = {
   order: number | null
+  proficiency: number | null
 }
 
 export type SkillMinAggregateOutputType = {
@@ -41,6 +43,7 @@ export type SkillMinAggregateOutputType = {
   imageUrl: string | null
   categoryId: string | null
   order: number | null
+  proficiency: number | null
 }
 
 export type SkillMaxAggregateOutputType = {
@@ -50,6 +53,7 @@ export type SkillMaxAggregateOutputType = {
   imageUrl: string | null
   categoryId: string | null
   order: number | null
+  proficiency: number | null
 }
 
 export type SkillCountAggregateOutputType = {
@@ -59,16 +63,19 @@ export type SkillCountAggregateOutputType = {
   imageUrl: number
   categoryId: number
   order: number
+  proficiency: number
   _all: number
 }
 
 
 export type SkillAvgAggregateInputType = {
   order?: true
+  proficiency?: true
 }
 
 export type SkillSumAggregateInputType = {
   order?: true
+  proficiency?: true
 }
 
 export type SkillMinAggregateInputType = {
@@ -78,6 +85,7 @@ export type SkillMinAggregateInputType = {
   imageUrl?: true
   categoryId?: true
   order?: true
+  proficiency?: true
 }
 
 export type SkillMaxAggregateInputType = {
@@ -87,6 +95,7 @@ export type SkillMaxAggregateInputType = {
   imageUrl?: true
   categoryId?: true
   order?: true
+  proficiency?: true
 }
 
 export type SkillCountAggregateInputType = {
@@ -96,6 +105,7 @@ export type SkillCountAggregateInputType = {
   imageUrl?: true
   categoryId?: true
   order?: true
+  proficiency?: true
   _all?: true
 }
 
@@ -192,6 +202,7 @@ export type SkillGroupByOutputType = {
   imageUrl: string | null
   categoryId: string
   order: number
+  proficiency: number
   _count: SkillCountAggregateOutputType | null
   _avg: SkillAvgAggregateOutputType | null
   _sum: SkillSumAggregateOutputType | null
@@ -224,6 +235,7 @@ export type SkillWhereInput = {
   imageUrl?: Prisma.StringNullableFilter<"Skill"> | string | null
   categoryId?: Prisma.StringFilter<"Skill"> | string
   order?: Prisma.IntFilter<"Skill"> | number
+  proficiency?: Prisma.IntFilter<"Skill"> | number
   category?: Prisma.XOR<Prisma.SkillCategoryScalarRelationFilter, Prisma.SkillCategoryWhereInput>
 }
 
@@ -234,6 +246,7 @@ export type SkillOrderByWithRelationInput = {
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  proficiency?: Prisma.SortOrder
   category?: Prisma.SkillCategoryOrderByWithRelationInput
 }
 
@@ -247,6 +260,7 @@ export type SkillWhereUniqueInput = Prisma.AtLeast<{
   imageUrl?: Prisma.StringNullableFilter<"Skill"> | string | null
   categoryId?: Prisma.StringFilter<"Skill"> | string
   order?: Prisma.IntFilter<"Skill"> | number
+  proficiency?: Prisma.IntFilter<"Skill"> | number
   category?: Prisma.XOR<Prisma.SkillCategoryScalarRelationFilter, Prisma.SkillCategoryWhereInput>
 }, "id">
 
@@ -257,6 +271,7 @@ export type SkillOrderByWithAggregationInput = {
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  proficiency?: Prisma.SortOrder
   _count?: Prisma.SkillCountOrderByAggregateInput
   _avg?: Prisma.SkillAvgOrderByAggregateInput
   _max?: Prisma.SkillMaxOrderByAggregateInput
@@ -274,6 +289,7 @@ export type SkillScalarWhereWithAggregatesInput = {
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Skill"> | string | null
   categoryId?: Prisma.StringWithAggregatesFilter<"Skill"> | string
   order?: Prisma.IntWithAggregatesFilter<"Skill"> | number
+  proficiency?: Prisma.IntWithAggregatesFilter<"Skill"> | number
 }
 
 export type SkillCreateInput = {
@@ -282,6 +298,7 @@ export type SkillCreateInput = {
   icon?: string | null
   imageUrl?: string | null
   order?: number
+  proficiency?: number
   category: Prisma.SkillCategoryCreateNestedOneWithoutSkillsInput
 }
 
@@ -292,6 +309,7 @@ export type SkillUncheckedCreateInput = {
   imageUrl?: string | null
   categoryId: string
   order?: number
+  proficiency?: number
 }
 
 export type SkillUpdateInput = {
@@ -300,6 +318,7 @@ export type SkillUpdateInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.SkillCategoryUpdateOneRequiredWithoutSkillsNestedInput
 }
 
@@ -310,6 +329,7 @@ export type SkillUncheckedUpdateInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SkillCreateManyInput = {
@@ -319,6 +339,7 @@ export type SkillCreateManyInput = {
   imageUrl?: string | null
   categoryId: string
   order?: number
+  proficiency?: number
 }
 
 export type SkillUpdateManyMutationInput = {
@@ -327,6 +348,7 @@ export type SkillUpdateManyMutationInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SkillUncheckedUpdateManyInput = {
@@ -336,6 +358,7 @@ export type SkillUncheckedUpdateManyInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SkillListRelationFilter = {
@@ -355,10 +378,12 @@ export type SkillCountOrderByAggregateInput = {
   imageUrl?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  proficiency?: Prisma.SortOrder
 }
 
 export type SkillAvgOrderByAggregateInput = {
   order?: Prisma.SortOrder
+  proficiency?: Prisma.SortOrder
 }
 
 export type SkillMaxOrderByAggregateInput = {
@@ -368,6 +393,7 @@ export type SkillMaxOrderByAggregateInput = {
   imageUrl?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  proficiency?: Prisma.SortOrder
 }
 
 export type SkillMinOrderByAggregateInput = {
@@ -377,10 +403,12 @@ export type SkillMinOrderByAggregateInput = {
   imageUrl?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  proficiency?: Prisma.SortOrder
 }
 
 export type SkillSumOrderByAggregateInput = {
   order?: Prisma.SortOrder
+  proficiency?: Prisma.SortOrder
 }
 
 export type SkillCreateNestedManyWithoutCategoryInput = {
@@ -431,6 +459,7 @@ export type SkillCreateWithoutCategoryInput = {
   icon?: string | null
   imageUrl?: string | null
   order?: number
+  proficiency?: number
 }
 
 export type SkillUncheckedCreateWithoutCategoryInput = {
@@ -439,6 +468,7 @@ export type SkillUncheckedCreateWithoutCategoryInput = {
   icon?: string | null
   imageUrl?: string | null
   order?: number
+  proficiency?: number
 }
 
 export type SkillCreateOrConnectWithoutCategoryInput = {
@@ -477,6 +507,7 @@ export type SkillScalarWhereInput = {
   imageUrl?: Prisma.StringNullableFilter<"Skill"> | string | null
   categoryId?: Prisma.StringFilter<"Skill"> | string
   order?: Prisma.IntFilter<"Skill"> | number
+  proficiency?: Prisma.IntFilter<"Skill"> | number
 }
 
 export type SkillCreateManyCategoryInput = {
@@ -485,6 +516,7 @@ export type SkillCreateManyCategoryInput = {
   icon?: string | null
   imageUrl?: string | null
   order?: number
+  proficiency?: number
 }
 
 export type SkillUpdateWithoutCategoryInput = {
@@ -493,6 +525,7 @@ export type SkillUpdateWithoutCategoryInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SkillUncheckedUpdateWithoutCategoryInput = {
@@ -501,6 +534,7 @@ export type SkillUncheckedUpdateWithoutCategoryInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SkillUncheckedUpdateManyWithoutCategoryInput = {
@@ -509,6 +543,7 @@ export type SkillUncheckedUpdateManyWithoutCategoryInput = {
   icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -520,6 +555,7 @@ export type SkillSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   imageUrl?: boolean
   categoryId?: boolean
   order?: boolean
+  proficiency?: boolean
   category?: boolean | Prisma.SkillCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["skill"]>
 
@@ -530,6 +566,7 @@ export type SkillSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   imageUrl?: boolean
   categoryId?: boolean
   order?: boolean
+  proficiency?: boolean
   category?: boolean | Prisma.SkillCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["skill"]>
 
@@ -540,6 +577,7 @@ export type SkillSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   imageUrl?: boolean
   categoryId?: boolean
   order?: boolean
+  proficiency?: boolean
   category?: boolean | Prisma.SkillCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["skill"]>
 
@@ -550,9 +588,10 @@ export type SkillSelectScalar = {
   imageUrl?: boolean
   categoryId?: boolean
   order?: boolean
+  proficiency?: boolean
 }
 
-export type SkillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "icon" | "imageUrl" | "categoryId" | "order", ExtArgs["result"]["skill"]>
+export type SkillOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "icon" | "imageUrl" | "categoryId" | "order" | "proficiency", ExtArgs["result"]["skill"]>
 export type SkillInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.SkillCategoryDefaultArgs<ExtArgs>
 }
@@ -575,6 +614,7 @@ export type $SkillPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     imageUrl: string | null
     categoryId: string
     order: number
+    proficiency: number
   }, ExtArgs["result"]["skill"]>
   composites: {}
 }
@@ -1005,6 +1045,7 @@ export interface SkillFieldRefs {
   readonly imageUrl: Prisma.FieldRef<"Skill", 'String'>
   readonly categoryId: Prisma.FieldRef<"Skill", 'String'>
   readonly order: Prisma.FieldRef<"Skill", 'Int'>
+  readonly proficiency: Prisma.FieldRef<"Skill", 'Int'>
 }
     
 

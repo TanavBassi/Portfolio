@@ -43,6 +43,11 @@ export type SkillCategory = Prisma.SkillCategoryModel
  */
 export type Skill = Prisma.SkillModel
 /**
+ * Model Certificate
+ * 
+ */
+export type Certificate = Prisma.CertificateModel
+/**
  * Model ResumeEntry
  * 
  */

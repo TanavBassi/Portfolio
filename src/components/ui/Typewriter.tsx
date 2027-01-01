@@ -71,13 +71,13 @@ export default function Typewriter({ roles }: { roles: string[] }) {
   }, [roles]);
 
   return (
-    <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">
+    <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.02em]">
 
       <span
         ref={textRef}
         className="w-fit bg-linear-to-r from-blue-500 to-teal-500 bg-clip-text text-transparent"
       />
-      <span className="ml-1 animate-pulse">|</span>
+      <span className="ml-1 text-white/50 animate-[blink_1s_step-end_infinite]">|</span>
     </h1>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
+import { useStackReveal } from "@/lib/scroll-reveal";
 
 type Project = {
   id: string;
@@ -30,12 +31,38 @@ const ACCENT_CLASSES: Record<string, { border: string; text: string; bg: string 
 
 function ProjectCard({ project, stackIndex }: { project: Project; stackIndex: number }) {
   const accent = ACCENT_CLASSES[project.accentColor] ?? ACCENT_CLASSES.blue;
+  // Rises into place from below, staggered 0.05s per card, as it scrolls into the stack.
+  const revealRef = useStackReveal<HTMLDivElement>(stackIndex);
+  const tiltRef = useRef<HTMLDivElement | null>(null);
+
+  // Subtle mouse-tracking 3D tilt, reset smoothly on leave.
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = tiltRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.transform = `perspective(1000px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg)`;
+  };
+  const handleMouseLeave = () => {
+    const el = tiltRef.current;
+    if (!el) return;
+    el.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+  };
+
   return (
     <div
+      ref={revealRef}
       className="sticky mb-6"
       style={{ top: `${96 + stackIndex * 16}px`, zIndex: stackIndex + 1 }}
     >
-      <div className={`rounded-2xl border ${accent.border} bg-secondary shadow-2xl shadow-black/40 overflow-hidden`}>
+      <div
+        ref={tiltRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{ transition: "transform 0.3s cubic-bezier(.22,1,.36,1)", willChange: "transform" }}
+        className={`rounded-2xl border ${accent.border} bg-secondary shadow-2xl shadow-black/40 overflow-hidden`}
+      >
         <div className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 sm:px-6 py-4 border-b ${accent.border} ${accent.bg}`}>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
             <span className="text-xl shrink-0">{project.icon || "💼"}</span>

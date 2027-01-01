@@ -34,7 +34,7 @@ export default async function Navbar() {
           <li>
             <Button
               size="sm"
-              className="rounded-full"
+              className="rounded-full bg-white text-black hover:bg-white hover:scale-[1.03] hover:shadow-[0_8px_32px_rgba(255,255,255,0.18)] transition-[transform,box-shadow]"
               nativeButton={false}
               render={<Link href={navbar.hireMeButton.href}>{navbar.hireMeButton.label}</Link>}
             />

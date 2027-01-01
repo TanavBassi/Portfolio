@@ -28,14 +28,14 @@ export default async function ResumeSection() {
     <section id="resume" className="px-4 md:px-12 py-14 md:py-20">
       <div className="flex items-center justify-between mb-10 flex-wrap gap-4">
         <div className="flex items-center gap-2">
-          <h2 className="font-heading text-3xl font-bold text-white">{resumeFile.heading}</h2>
+          <h2 className="font-heading text-[clamp(2.4rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.04em] text-white">{resumeFile.heading}</h2>
           <span className="w-1.5 h-1.5 rounded-full bg-teal-400" />
         </div>
         {resumeFile?.url && (
           <a
             href={resumeFile.url}
             download
-            className="text-sm font-body text-teal-400 border border-teal-400/40 rounded-md px-4 py-2 hover:bg-teal-400/10 transition-colors"
+            className="text-sm font-body font-medium text-white/80 border border-white/20 rounded-full px-6 py-3 hover:border-white/50 hover:text-white transition-colors"
           >
             Download CV
           </a>
