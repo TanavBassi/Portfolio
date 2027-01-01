@@ -106,7 +106,7 @@ export const defaults: SiteContent = {
     ]
   },
   cookieBanner: {
-    message: "Can I count your visit? It's only for testing and learning. It records the page, your device and browser, your approximate city, how long you stay and what you click. Never your name, email, number or IP address.",
+    message: "Can I count your visit? It's only for testing and learning. It records the page, your  browser, your state. Never your name, email, number or IP address.",
     acceptLabel: "Yes, that's fine",
     declineLabel: "No thanks",
     policyUrl: "/privacy"
