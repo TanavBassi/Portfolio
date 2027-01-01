@@ -10,15 +10,19 @@ export default function SectionHeadingEditor({
   section,
   initialHeading,
   initialSubtitle,
+  initialNote,
   subtitleLabel = "Subtitle (optional)",
 }: {
   section: JsonSectionKey;
   initialHeading: string;
   initialSubtitle: string;
+  /** Only sections with a note pass this */
+  initialNote?: string;
   subtitleLabel?: string;
 }) {
   const [heading, setHeading] = useState(initialHeading);
   const [subtitle, setSubtitle] = useState(initialSubtitle);
+  const [note, setNote] = useState(initialNote);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
 
   async function handleSave() {
@@ -26,7 +30,7 @@ export default function SectionHeadingEditor({
     const res = await fetch(`/api/content/${section}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ heading, subtitle }),
+      body: JSON.stringify({ heading, subtitle, note }),
     });
     setStatus(res.ok ? "saved" : "error");
     if (res.ok) setTimeout(() => setStatus("idle"), 2000);
@@ -54,6 +58,12 @@ export default function SectionHeadingEditor({
           />
         </label>
       </div>
+      {note !== undefined && (
+        <label className="flex flex-col gap-1 text-sm text-white/80">
+          Note on each of the smaller projects (leave empty to hide it)
+          <input type="text" value={note} onChange={(e) => setNote(e.target.value)} className={inputClass} />
+        </label>
+      )}
       <div className="flex items-center gap-3">
         <button
           onClick={handleSave}

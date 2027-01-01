@@ -1,13 +1,13 @@
 import { readSection } from "@/lib/content/read-write";
 import SectionTableEditor, { type FieldDef } from "@/components/admin/SectionTableEditor";
-import { ARTS, TONES } from "@/lib/content/types";
+import { ARTS, TONES, type JsonContent } from "@/lib/content/types";
 import SectionHeadingEditor from "@/components/admin/SectionHeadingEditor";
 
 const TONE_LABELS = { pine: "Stone grey or ocean green", rose: "Matte black", sky: "Lighter", marigold: "A touch of lime or red" };
 
 const FIELDS: FieldDef[] = [
   { name: "title", label: "Title", type: "text" },
-  { name: "featured", label: "Big stacked card (No = small grid)", type: "boolean" },
+  { name: "featured", label: "Big stacked card (No = one of the smaller projects)", type: "boolean" },
   { name: "order", label: "Order (0 is first)", type: "number" },
   { name: "kind", label: "Kind, for example: HR system, MERN stack", type: "text" },
   { name: "description", label: "Description", type: "textarea" },
@@ -25,10 +25,7 @@ export default async function AdminProjectsPage() {
     readSection("projects"),
     readSection("projectsMeta"),
   ]);
-  const { heading, subtitle } = (meta as { heading: string; subtitle: string } | null) ?? {
-    heading: "",
-    subtitle: "",
-  };
+  const { heading, subtitle, note } = meta as JsonContent["projectsMeta"];
 
   return (
     <div className="flex flex-col gap-10">
@@ -38,7 +35,8 @@ export default async function AdminProjectsPage() {
           section="projectsMeta"
           initialHeading={heading}
           initialSubtitle={subtitle}
-          subtitleLabel="Heading above the small grid"
+          initialNote={note}
+          subtitleLabel="Heading above the smaller projects"
         />
       </div>
 

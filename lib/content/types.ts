@@ -62,7 +62,8 @@ export type JsonContent = {
   resumeFile: { heading: string; url: string | null };
   journeyMeta: Heading;
   techstackMeta: Heading;
-  projectsMeta: Heading;
+  /** note: shown on each of the smaller projects */
+  projectsMeta: Heading & { note: string };
   certificatesMeta: Heading;
   ai: { heading: string; points: { area: string; text: string }[] };
 };

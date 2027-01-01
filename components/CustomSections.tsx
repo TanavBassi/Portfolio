@@ -40,7 +40,7 @@ function Items({ layout, items }: Pick<CustomSection, "layout" | "items">) {
       return (
         <ul className="tiles">
           {items.map((x, i) => (
-            <li key={i} data-tilt="7" className="shift"><Picture item={x} /><Title item={x} />{x.label && <p className="label">{x.label}</p>}{x.text && <p>{x.text}</p>}</li>
+            <li key={i}><div data-tilt="7" className="shift"><Picture item={x} /><Title item={x} />{x.label && <p className="label">{x.label}</p>}{x.text && <p>{x.text}</p>}</div></li>
           ))}
         </ul>
       );
@@ -87,7 +87,7 @@ function trailImages(section: CustomSection, others: string[]) {
 /** The dashboard's own sections that belong after the built-in section `place`. */
 export default function CustomSections({ sections, place, pictures = [] }: { sections: CustomSection[]; place: CustomSection["place"]; pictures?: string[] }) {
   return sections.filter((s) => s.place === place).map((s) => (
-    <section key={s.title} id={slug(s.title)} className={s.band ? "extra band" : "extra"}>
+    <section key={s.title} id={slug(s.title)} className={`extra ${s.band ? "band" : ""} ${s.layout === "cards" ? "centred" : ""}`}>
       {s.layout === "timeline" && <ImageTrail images={trailImages(s, pictures)} />}
       {s.layout === "timeline" ? <Journey section={s} /> : (
         <div className="wrap">

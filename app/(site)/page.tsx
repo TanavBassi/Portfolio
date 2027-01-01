@@ -148,24 +148,24 @@ export default async function Home() {
             <div className="side"><div className="side-view">
               {c.projectsMeta.subtitle && <h3 className="more side-head">{c.projectsMeta.subtitle}</h3>}
               <ul className="track tiles-track">
-                {more.map((p) => {
-                  const url = p.liveUrl ?? p.repoUrl;
-                  const inside = (
-                    <>
-                      <span className={`shot ${p.tone}`}>
-                        {p.imageUrl ? <Photo className="zoom" src={p.imageUrl} alt="" width={1280} height={860} sizes="(max-width: 860px) 80vw, 36vw" /> : <span className="no-image" aria-hidden="true">{p.title}</span>}
-                      </span>
-                      <b>{p.title}</b>
-                      <span className="what">{p.description}</span>
-                      {p.tags.length > 0 && <span className="what">Built with {p.tags.join(", ")}</span>}
-                    </>
-                  );
-                  return (
-                    <li key={p.title}>
-                      {url ? <a className="tile shift" data-tilt="8" href={url} {...ext} data-cursor={p.liveUrl ? "Open" : "Code"}>{inside}</a> : <div className="tile shift" data-tilt="8">{inside}</div>}
-                    </li>
-                  );
-                })}
+                {more.map((p) => (
+                  <li key={p.title} className={p.tone}>
+                    <article className="tile shift">
+                      <div className="shot">
+                        {p.imageUrl
+                          ? <Photo className="zoom" src={p.imageUrl} alt={`Screenshot of ${p.title}`} width={1280} height={860} sizes="(max-width: 860px) 86vw, 56vw" />
+                          : <span className="no-image" aria-hidden="true">{p.title}</span>}
+                      </div>
+                      <div className="tile-text">
+                        <h4>{p.title}</h4>
+                        <p className="summary">{p.description}</p>
+                        {p.points.length > 0 && <ul className="did">{p.points.map((d) => <li key={d}>{d}</li>)}</ul>}
+                        {p.tags.length > 0 && <><h5>Built with</h5><ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul></>}
+                        {c.projectsMeta.note && <p className="note">{c.projectsMeta.note}</p>}
+                      </div>
+                    </article>
+                  </li>
+                ))}
               </ul>
               <div className="side-bar" aria-hidden="true"><i /></div>
             </div></div>

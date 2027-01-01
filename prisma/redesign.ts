@@ -3,7 +3,7 @@ import { defaults } from "../data/content";
 import { prisma } from "../lib/prisma";
 
 // npm run db:redesign   updates the text the 3D redesign changed: buttons, menu, AI section,
-// contact heading and the six technology groups. Anything edited in the dashboard is left alone.
+// contact heading, the smaller projects and the six technology groups. Anything edited in the dashboard is left alone.
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -18,7 +18,7 @@ const OLD = {
 
 async function main() {
   const rows = await prisma.sectionContent.findMany();
-  const read = <K extends "hero" | "navbar" | "ai" | "contact">(k: K) =>
+  const read = <K extends "hero" | "navbar" | "ai" | "contact" | "projectsMeta">(k: K) =>
     ({ ...defaults[k], ...(rows.find((r) => r.section === k)?.data as object | undefined) }) as (typeof defaults)[K];
   const save = (section: string, data: object) =>
     prisma.sectionContent.update({ where: { section }, data: { data: data as never } });
@@ -44,6 +44,20 @@ async function main() {
   if (heading) await save("contact", { ...contact, heading: defaults.contact.heading });
   report("contact heading", heading);
 
+  const meta = read("projectsMeta");
+  const title = meta.subtitle === "More you can try live";
+  if (title) await save("projectsMeta", { ...meta, subtitle: defaults.projectsMeta.subtitle });
+  report("heading of the smaller projects", title);
+
+  // Details are only added to projects that have none yet
+  for (const p of defaults.projects.filter((x) => !x.featured)) {
+    const { count } = await prisma.project.updateMany({
+      where: { title: p.title, featured: false, points: { isEmpty: true } },
+      data: { description: p.description, tags: p.tags, points: p.points },
+    });
+    report(`project ${p.title}`, count > 0);
+  }
+
   const groups = await prisma.skillCategory.findMany({ orderBy: { order: "asc" }, include: { skills: true } });
   const regroup = same(groups.map((g) => g.name), OLD.groups);
   if (regroup) {
@@ -67,6 +81,21 @@ async function main() {
     }, { timeout: 60_000 });
   }
   report("technology groups", regroup);
+
+  const java = await prisma.skill.deleteMany({ where: { name: "Java" } });
+  for (const s of await prisma.customSection.findMany({ where: { layout: "timeline" } })) {
+    const items = s.items as { title: string }[];
+    const rest = items.filter((x) => x.title !== "Java training");
+    if (rest.length < items.length) await prisma.customSection.update({ where: { id: s.id }, data: { items: rest } });
+  }
+  report("Java removed", java.count > 0);
+
+  for (const [name, group] of [["Cassandra", "Databases"], ["Memcached", "Databases"], ["Apache Kafka", "Real-time technologies"]]) {
+    const category = await prisma.skillCategory.findUnique({ where: { name: group } });
+    const missing = !(await prisma.skill.count({ where: { name } }));
+    if (category && missing) await prisma.skill.create({ data: { name, categoryId: category.id, order: 3 } });
+    report(`${name} added`, !!category && missing);
+  }
 }
 
 main()

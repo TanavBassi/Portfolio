@@ -125,7 +125,8 @@ export const defaults: SiteContent = {
   },
   projectsMeta: {
     heading: "Projects",
-    subtitle: "More you can try live"
+    subtitle: "More projects",
+    note: "I'm still working on this one. This is how the UI looks right now."
   },
   certificatesMeta: {
     heading: "Certificates",
@@ -245,8 +246,12 @@ export const defaults: SiteContent = {
       kind: "",
       description: "Travel site with city search, multi-select filters and reservations.",
       imageUrl: "/images/projects/qtrip-cities.webp",
-      tags: [],
-      points: [],
+      tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "REST APIs"],
+      points: [
+        "Responsive, multi-page travel booking site",
+        "City search and filters you can combine",
+        "Reservations through the Fetch API, with preferences kept in the browser"
+      ],
       liveUrl: "https://tanav-qtrip-dynamic.netlify.app/",
       repoUrl: null,
       tone: "pine",
@@ -258,8 +263,11 @@ export const defaults: SiteContent = {
       kind: "",
       description: "Marketing site with practice areas, team, testimonials and FAQ.",
       imageUrl: "/images/projects/law.webp",
-      tags: [],
-      points: [],
+      tags: ["Vue.js", "Tailwind CSS", "Vite"],
+      points: [
+        "Built from small, reusable Vue components",
+        "Sections for practice areas, the team, testimonials, FAQ and a newsletter"
+      ],
       liveUrl: "https://law-firm-two-jade.vercel.app/",
       repoUrl: null,
       tone: "pine",
@@ -269,10 +277,14 @@ export const defaults: SiteContent = {
     {
       title: "Polling Booth",
       kind: "",
-      description: "Polling app for making quick decisions. Needs a free sign-up.",
+      description: "Polling app for making quick decisions.",
       imageUrl: "/images/projects/polling.webp",
-      tags: [],
-      points: [],
+      tags: ["React", "Node.js", "Express", "MongoDB", "JWT", "Ant Design", "Tailwind CSS"],
+      points: [
+        "Sign-up and login with JWT, and pages only members can open",
+        "Polls with several options and a time limit",
+        "Votes update live, then the app shows the winner or a draw"
+      ],
       liveUrl: "https://polling-booth-orcin.vercel.app/",
       repoUrl: null,
       tone: "pine",
@@ -284,8 +296,11 @@ export const defaults: SiteContent = {
       kind: "",
       description: "Shows how a district is performing in the MGNREGA scheme.",
       imageUrl: "/images/projects/mgnrega.webp",
-      tags: [],
-      points: [],
+      tags: ["React", "TypeScript", "Chart.js", "React Router", "Axios"],
+      points: [
+        "A landing page that leads to a separate dashboard",
+        "District performance shown as charts"
+      ],
       liveUrl: "https://mgnrega-dashboard.vercel.app/",
       repoUrl: null,
       tone: "pine",
@@ -297,8 +312,10 @@ export const defaults: SiteContent = {
       kind: "",
       description: "React page that lists countries and their flags from an API.",
       imageUrl: "/images/projects/countries.webp",
-      tags: [],
-      points: [],
+      tags: ["React", "JavaScript", "CSS", "REST API"],
+      points: [
+        "Loads the countries and their flags from an API"
+      ],
       liveUrl: "https://countires-view.vercel.app/",
       repoUrl: null,
       tone: "pine",
@@ -310,8 +327,11 @@ export const defaults: SiteContent = {
       kind: "",
       description: "Movie streaming site with an admin panel and secure sign-in.",
       imageUrl: "",
-      tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
-      points: [],
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma"],
+      points: [
+        "Admin dashboard with an overview, media, a player, subscriptions and logs",
+        "Sign-in page in front of the dashboard"
+      ],
       liveUrl: null,
       repoUrl: "https://github.com/TanavBassi/netflix-website",
       tone: "rose",
@@ -382,7 +402,6 @@ export const defaults: SiteContent = {
         { name: "Node.js", imageUrl: null },
         { name: "NestJS", imageUrl: null },
         { name: "Express", imageUrl: null },
-        { name: "Java", imageUrl: null },
         { name: "REST APIs", imageUrl: null },
         { name: "JWT", imageUrl: null },
         { name: "Sign in with Apple", imageUrl: null },
@@ -397,6 +416,8 @@ export const defaults: SiteContent = {
         { name: "PostgreSQL", imageUrl: null },
         { name: "MongoDB", imageUrl: null },
         { name: "Redis", imageUrl: null },
+        { name: "Cassandra", imageUrl: null },
+        { name: "Memcached", imageUrl: null },
         { name: "Prisma", imageUrl: null },
         { name: "Database indexing", imageUrl: null },
         { name: "Connection pooling", imageUrl: null }
@@ -407,6 +428,7 @@ export const defaults: SiteContent = {
       skills: [
         { name: "Socket.IO", imageUrl: null },
         { name: "WebSockets", imageUrl: null },
+        { name: "Apache Kafka", imageUrl: null },
         { name: "RabbitMQ", imageUrl: null },
         { name: "BullMQ", imageUrl: null },
         { name: "APNs and FCM push notifications", imageUrl: null }
@@ -503,13 +525,6 @@ export const defaults: SiteContent = {
           title: "Started computer science",
           label: "2023",
           text: "B.Tech at Himachal Institute of Engineering & Technology, Shahpur.",
-          image: "",
-          link: ""
-        },
-        {
-          title: "Java training",
-          label: "2024",
-          text: "Java, object-oriented programming and data structures.",
           image: "",
           link: ""
         },

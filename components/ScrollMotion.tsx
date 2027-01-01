@@ -128,6 +128,15 @@ export default function ScrollMotion() {
         });
       });
 
+      // Cards slide in one after another, each stopping beside the last
+      each(".tiles", (list) => {
+        const cards = gsap.utils.toArray<HTMLElement>(list.children);
+        cards.forEach((card) => {
+          const column = cards.filter((c) => c.offsetTop === card.offsetTop && c.offsetLeft < card.offsetLeft).length;
+          gsap.from(card, { x: () => innerWidth * 0.7, autoAlpha: 0.1, ease: "power2.out", force3D: true, scrollTrigger: { trigger: card, start: `top ${100 - column * 9}%`, end: `top ${72 - column * 9}%`, scrub: true, invalidateOnRefresh: true } });
+        });
+      });
+
       // The steps climb into place
       each(".steps", (s) => {
         gsap.from(s.children, { y: 90, autoAlpha: 0, duration: 1, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: s, start: "top 80%", once: true } });
@@ -163,9 +172,8 @@ export default function ScrollMotion() {
       cards.forEach((card, i) => {
         if (i) {
           tl.fromTo(card, { yPercent: 0, y: () => innerHeight }, { y: 0, duration: 1 }, t);
-          tl.from(card.querySelectorAll(".zoom"), { scale: 1.12, duration: 1 }, t);
           for (let b = 0; b < i; b++) tl.to(cards[b], { scale: 1 - SHRINK * (i - b), duration: 1 }, t);
-          tl.call(play, [card], t + 0.45);
+          tl.call(play, [card], t + 0.9);
           t += 1;
         }
         rests.push(t + HOLD / 2);
