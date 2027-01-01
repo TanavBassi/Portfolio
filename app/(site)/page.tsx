@@ -192,6 +192,27 @@ export default async function Home() {
             </ul>
           </div>
         </section>
+
+        {c.certificates.length > 0 && (
+          <section id="certificates" className="wrap certs">
+            <h2>{c.certificatesMeta.heading}</h2>
+            {c.certificatesMeta.subtitle && <p className="sub">{c.certificatesMeta.subtitle}</p>}
+            {c.certificates.map((x) => (
+              <article key={`${x.title} ${x.issueDate}`} className="job">
+                <div>
+                  <h3>{x.title}</h3>
+                  {x.issuer && <p>{x.issuer}</p>}
+                  <p className="dates">{x.issueDate}</p>
+                </div>
+                <div>
+                  {x.skills.length > 0 && <p>Covers {x.skills.join(", ")}</p>}
+                  {x.credentialId && <p className="dates">Credential ID: {x.credentialId}</p>}
+                  {x.verifyUrl && <p><a href={x.verifyUrl} {...ext}>View certificate<span className="sr"> for {x.title}</span></a></p>}
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
       </main>
 
       <footer id="contact">

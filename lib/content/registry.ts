@@ -5,10 +5,10 @@ import { ARTS, TONES, type JsonContent } from "./types";
 
 export const JSON_SECTIONS = [
   "navbar", "hero", "about", "contact", "cookieBanner", "resumeFile",
-  "journeyMeta", "techstackMeta", "projectsMeta", "ai",
+  "journeyMeta", "techstackMeta", "projectsMeta", "certificatesMeta", "ai",
 ] as const satisfies readonly (keyof JsonContent)[];
 
-export const TABLE_SECTIONS = ["projects", "journey", "techstack", "techstackCategories", "resume"] as const;
+export const TABLE_SECTIONS = ["projects", "journey", "techstack", "techstackCategories", "resume", "certificates"] as const;
 
 export type JsonSectionKey = (typeof JSON_SECTIONS)[number];
 export type TableSectionKey = (typeof TABLE_SECTIONS)[number];
@@ -73,6 +73,15 @@ const clean = {
     order: order(i.order),
   }),
   techstackCategories: (i: Input) => ({ name: required(i.name, "Category name"), order: order(i.order) }),
+  certificates: (i: Input) => ({
+    title: required(i.title, "Title"),
+    issuer: text(i.issuer),
+    issueDate: text(i.issueDate),
+    credentialId: optional(i.credentialId),
+    skills: list(i.skills),
+    verifyUrl: link(i.verifyUrl, "Link to the certificate") || null,
+    order: order(i.order),
+  }),
   resume: (i: Input) => {
     const startDate = date(i.startDate, "Start date");
     if (!startDate) throw new InputError("Start date is required.");
@@ -131,6 +140,14 @@ export const tables: Record<TableSectionKey, TableHandler> = {
       return id ? prisma.skillCategory.update({ where: { id }, data }) : prisma.skillCategory.create({ data });
     },
     remove: (id) => prisma.skillCategory.delete({ where: { id } }),
+  },
+  certificates: {
+    list: () => prisma.certificate.findMany(byOrder),
+    save: (id, i) => {
+      const data = clean.certificates(i);
+      return id ? prisma.certificate.update({ where: { id }, data }) : prisma.certificate.create({ data });
+    },
+    remove: (id) => prisma.certificate.delete({ where: { id } }),
   },
   resume: {
     list: () => prisma.resumeEntry.findMany(byOrder),

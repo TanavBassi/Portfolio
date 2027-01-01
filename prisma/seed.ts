@@ -30,12 +30,16 @@ async function main() {
       await tx.project.deleteMany();
       await tx.experience.deleteMany();
       await tx.resumeEntry.deleteMany();
+      await tx.certificate.deleteMany();
     }
     if (!(await tx.project.count())) {
       await tx.project.createMany({ data: defaults.projects.map((p, order) => ({ ...p, order })) });
     }
     if (!(await tx.resumeEntry.count())) {
       await tx.resumeEntry.createMany({ data: defaults.resume.map((r, order) => ({ ...r, order })) });
+    }
+    if (!(await tx.certificate.count())) {
+      await tx.certificate.createMany({ data: defaults.certificates.map((c, order) => ({ ...c, order })) });
     }
     if (!(await tx.experience.count())) {
       await tx.experience.createMany({ data: defaults.journey.map((j, order) => ({ ...j, icon: "", order })) });

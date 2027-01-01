@@ -19,6 +19,7 @@ const NAV_GROUPS = [
       { href: "/admin/hero", label: "Hero" },
       { href: "/admin/about", label: "About" },
       { href: "/admin/journey", label: "Education" },
+      { href: "/admin/certificates", label: "Certificates" },
       { href: "/admin/techstack", label: "Skills" },
       { href: "/admin/projects", label: "Projects" },
       { href: "/admin/resume", label: "Experience and CV" },

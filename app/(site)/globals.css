@@ -199,6 +199,8 @@ a.tile:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .ai .skills > div { padding: 24px 0; }
 .ai dt { color: var(--band-head); }
 .ai dd { max-width: 62ch; }
+.certs { padding-top: 0; }
+.certs a { font-weight: 700; text-underline-offset: 4px; }
 .edu { padding-top: 0; display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
 .edu > img { border-radius: 28px; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 60%; }
 .edu li { margin-bottom: 28px; }

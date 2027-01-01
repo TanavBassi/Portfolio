@@ -34,6 +34,7 @@ export type JsonContent = {
   journeyMeta: Heading;
   techstackMeta: Heading;
   projectsMeta: Heading;
+  certificatesMeta: Heading;
   ai: { heading: string; points: { area: string; text: string }[] };
 };
 
@@ -53,6 +54,14 @@ export type Project = {
 };
 export type Job = { role: string; company: string; startDate: Date; endDate: Date | null; description: string | null };
 export type Step = { title: string; place: string; year: string };
+export type Certificate = {
+  title: string;
+  issuer: string;
+  issueDate: string;
+  credentialId: string | null;
+  skills: string[];
+  verifyUrl: string | null;
+};
 export type SkillGroup = { name: string; skills: { name: string; imageUrl: string | null }[] };
 
 export type SiteContent = JsonContent & {
@@ -60,4 +69,5 @@ export type SiteContent = JsonContent & {
   resume: Job[];
   journey: Step[];
   skillGroups: SkillGroup[];
+  certificates: Certificate[];
 };

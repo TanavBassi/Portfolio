@@ -114,6 +114,10 @@ export const defaults: SiteContent = {
     heading: "Projects",
     subtitle: "More you can try live"
   },
+  certificatesMeta: {
+    heading: "Certificates",
+    subtitle: ""
+  },
   ai: {
     heading: "AI-assisted product development and engineering",
     points: [
@@ -328,11 +332,6 @@ export const defaults: SiteContent = {
       title: "Diploma, Mechanical Engineering",
       place: "Government Polytechnic, Kangra",
       year: "2019 to 2022"
-    },
-    {
-      title: "MERN Stack Front to Back",
-      place: "Course certificate in React, Redux and Node.js",
-      year: "2025"
     }
   ],
   skillGroups: [
@@ -406,6 +405,16 @@ export const defaults: SiteContent = {
         { name: "Bitbucket", imageUrl: null },
         { name: "Figma", imageUrl: null }
       ]
+    }
+  ],
+  certificates: [
+    {
+      title: "MERN Stack Front to Back",
+      issuer: "",
+      issueDate: "2025",
+      credentialId: null,
+      skills: ["React", "Redux", "Node.js"],
+      verifyUrl: null
     }
   ]
 };

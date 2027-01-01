@@ -81,6 +81,21 @@ model Skill {
   @@map("skills")
 }
 
+model Certificate {
+  id           String   @id @default(uuid())
+  title        String
+  issuer       String
+  issueDate    String // free text, such as "2025"
+  credentialId String?
+  skills       String[] @default([])
+  verifyUrl    String?
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("certificates")
+}
+
 model ResumeEntry {
   id          String    @id @default(uuid())
   role        String

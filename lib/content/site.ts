@@ -8,16 +8,20 @@ const byOrder = { orderBy: { order: "asc" } } as const;
 export async function getSiteContent(): Promise<SiteContent> {
   if (!hasDatabase) return defaults;
   try {
-    const [sections, projects, resume, journey, groups] = await Promise.all([
+    const [sections, projects, resume, journey, groups, certificates] = await Promise.all([
       prisma.sectionContent.findMany(),
       prisma.project.findMany(byOrder),
       prisma.resumeEntry.findMany(byOrder),
       prisma.experience.findMany(byOrder),
       prisma.skillCategory.findMany({ ...byOrder, include: { skills: byOrder } }),
+      prisma.certificate.findMany(byOrder),
     ]);
     if (!sections.length) return defaults; // connected, but not seeded yet
 
-    const content = { ...defaults, projects, resume, journey, skillGroups: groups.filter((g) => g.skills.length) };
+    const content = {
+      ...defaults, projects, resume, journey, certificates,
+      skillGroups: groups.filter((g) => g.skills.length),
+    };
     for (const { section, data } of sections) {
       if (section in defaults) {
         const key = section as "hero";

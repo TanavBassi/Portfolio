@@ -1,7 +1,20 @@
 import { redirect } from "next/navigation";
-import { AuthError } from "next-auth";
+import { AuthError, CredentialsSignin } from "next-auth";
 import { signIn } from "@/lib/auth";
 import PasswordField from "@/components/ui/PasswordField";
+
+const MESSAGES: Record<string, string> = {
+  password: "Wrong email or password.",
+  wait: "Too many attempts. Wait 15 minutes, then try again.",
+  tables: "The database has no tables yet. Run npm run db:deploy and npm run db:seed. Your password isn't the problem.",
+  database: "The site can't use its database, so it couldn't check your login. Check DATABASE_URL and the server logs. Your password isn't the problem.",
+};
+
+function reasonFor(err: AuthError) {
+  if (err instanceof CredentialsSignin) return err.code === "wait" ? "wait" : "password";
+  const cause = err.cause?.err as { code?: string } | undefined;
+  return cause?.code === "P2021" ? "tables" : "database";
+}
 
 async function loginAction(formData: FormData) {
   "use server";
@@ -19,7 +32,7 @@ async function loginAction(formData: FormData) {
   } catch (err) {
     if (err instanceof AuthError) {
       const query = callbackUrl ? `&callbackUrl=${encodeURIComponent(String(callbackUrl))}` : "";
-      redirect(`/admin/login?error=1${query}`);
+      redirect(`/admin/login?error=${reasonFor(err)}${query}`);
     }
     throw err;
   }
@@ -45,7 +58,7 @@ export default async function AdminLoginPage({
 
         {error && (
           <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-md px-3 py-2">
-            Wrong email or password.
+            {MESSAGES[error] ?? MESSAGES.password}
           </p>
         )}
 
