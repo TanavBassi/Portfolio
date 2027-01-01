@@ -21,8 +21,8 @@ export default function CookieBanner({ content }: { content: JsonContent["cookie
     return () => removeEventListener("scroll", onScroll);
   }, []);
 
-  const choose = (granted: boolean) => {
-    setConsent(granted);
+  const choose = (granted: boolean, town = false) => {
+    setConsent(granted, town);
     setState("leaving");
     setTimeout(() => setState("closed"), 450);
   };
@@ -33,6 +33,7 @@ export default function CookieBanner({ content }: { content: JsonContent["cookie
       <p>{content.message} {content.policyUrl && <a href={content.policyUrl}>Privacy</a>}</p>
       <div className="actions">
         <button className="btn sun" onClick={() => choose(true)}>{content.acceptLabel}</button>
+        <button className="btn line" onClick={() => choose(true, true)}>Yes, and share my town</button>
         <button className="btn line" onClick={() => choose(false)}>{content.declineLabel}</button>
       </div>
     </aside>

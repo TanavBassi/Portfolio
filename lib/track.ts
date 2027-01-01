@@ -33,6 +33,15 @@ function labelOf(target: EventTarget | null) {
 }
 
 let stop: (() => void) | undefined;
+let visit: Promise<string | null> = Promise.resolve(null);
+
+/** Asks the browser where the visitor is. The browser asks them first, every time it needs to. */
+function shareTown() {
+  navigator.geolocation?.getCurrentPosition(async ({ coords }) => {
+    const id = await visit;
+    if (id) post("/api/track/update", { id, lat: Number(coords.latitude.toFixed(2)), lon: Number(coords.longitude.toFixed(2)) }).catch(() => {});
+  }, () => {}, { timeout: 15_000, maximumAge: 600_000 });
+}
 
 function start() {
   if (stop) return;
@@ -49,6 +58,10 @@ function start() {
     language: navigator.language,
     sessionId,
   }).then((r) => r.json()).then((r) => { id = r.id; }).catch(() => {});
+
+  visit = begun.then(() => id);
+  // On later visits only if the browser already has their permission, so nothing pops up
+  if (read("town") === "yes") navigator.permissions?.query({ name: "geolocation" }).then((p) => { if (p.state === "granted") shareTown(); }).catch(() => {});
 
   // Only time with the tab in front counts. It is sent each time the tab is hidden or closed.
   const onVisibility = () => {
@@ -74,9 +87,14 @@ export function startIfAllowed() {
   if (consent() === "granted") start();
 }
 
-export function setConsent(granted: boolean) {
+export function setConsent(granted: boolean, town = false) {
   write(CONSENT, granted ? "granted" : "denied");
-  if (granted) return start();
+  if (granted) {
+    start();
+    if (town) { write("town", "yes"); shareTown(); }
+    return;
+  }
   stop?.();
+  write("town", "", 0);
   write("sessionId", "", 0);
 }
