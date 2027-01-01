@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { dayOf } from "@/lib/time";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 function shiftDate(date: string, days: number): string {
-  const d = new Date(`${date}T00:00:00`);
-  d.setDate(d.getDate() + days);
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
 
@@ -42,7 +43,7 @@ export default function DateFilter({ date }: { date: string }) {
       </button>
 
       <button
-        onClick={() => goTo(new Date().toISOString().slice(0, 10))}
+        onClick={() => goTo(dayOf(new Date()))}
         className="text-xs text-white/50 hover:text-white transition-colors ml-1"
       >
         Today

@@ -1,19 +1,17 @@
 import { MessageSquare, Eye } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { clock, dayOf, duration, startOfDay, TIME_ZONE } from "@/lib/time";
 import DateFilter from "@/components/admin/DateFilter";
 import Pagination from "@/components/admin/Pagination";
 
 const PAGE_SIZE = 20;
-
-function todayString(): string {
-  return new Date().toISOString().slice(0, 10);
-}
 
 type Row = {
   id: string;
   kind: "message" | "visit";
   label: string;
   detail: string;
+  clicks?: string[];
   createdAt: Date;
 };
 
@@ -23,12 +21,11 @@ export default async function AdminActivityPage({
   searchParams: Promise<{ date?: string; page?: string }>;
 }) {
   const { date: dateParam, page: pageParam } = await searchParams;
-  const date = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : todayString();
+  const date = dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : dayOf(new Date());
   const page = Math.max(1, Number(pageParam) || 1);
 
-  const start = new Date(`${date}T00:00:00`);
-  const end = new Date(`${date}T00:00:00`);
-  end.setDate(end.getDate() + 1);
+  const start = startOfDay(date);
+  const end = new Date(start.getTime() + 86_400_000);
   const where = { createdAt: { gte: start, lt: end } };
 
   // Only as many rows as this page could need, not the whole day
@@ -42,7 +39,7 @@ export default async function AdminActivityPage({
   const newest = { where, orderBy: { createdAt: "desc" }, take: currentPage * PAGE_SIZE } as const;
   const [messages, visits] = await Promise.all([
     prisma.contactMessage.findMany(newest),
-    prisma.pageView.findMany(newest),
+    prisma.pageView.findMany({ ...newest, include: { clicks: { orderBy: { createdAt: "asc" }, select: { label: true } } } }),
   ]);
 
   const allRows: Row[] = [
@@ -57,7 +54,13 @@ export default async function AdminActivityPage({
       id: `visit-${v.id}`,
       kind: "visit" as const,
       label: `Visit on ${v.path}`,
-      detail: `${v.deviceType}${v.country ? ` · ${v.country}` : ""} · ${v.referrer ?? "direct"}`,
+      detail: [
+        [v.city, v.region, v.country].filter(Boolean).join(", "),
+        v.browser ? `${v.browser} on ${v.os}, ${v.deviceType}` : v.deviceType,
+        v.seconds ? `stayed ${duration(v.seconds)}` : "",
+        v.referrer ? `came from ${v.referrer}` : "",
+      ].filter(Boolean).join("; "),
+      clicks: v.clicks.map((c) => c.label),
       createdAt: v.createdAt,
     })),
   ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
@@ -73,7 +76,7 @@ export default async function AdminActivityPage({
 
       <p className="text-sm text-white/60">
         {total} event{total === 1 ? "" : "s"} on{" "}
-        {start.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}
+        {start.toLocaleDateString("en-IN", { timeZone: TIME_ZONE, weekday: "long", month: "long", day: "numeric" })}
       </p>
 
       <div className="rounded-lg border border-white/10 divide-y divide-white/5 max-w-3xl">
@@ -96,13 +99,11 @@ export default async function AdminActivityPage({
             </span>
             <div className="flex-1 min-w-0">
               <p className="text-sm text-white/80 truncate">{row.label}</p>
-              <p className="text-xs text-white/60 truncate">{row.detail}</p>
+              <p className="text-xs text-white/60 break-words">{row.detail}</p>
+              {row.clicks && row.clicks.length > 0 && <p className="text-xs text-teal-400 break-words">Clicked: {row.clicks.join(", ")}</p>}
             </div>
             <span className="text-xs text-white/50 font-mono shrink-0">
-              {row.createdAt.toLocaleTimeString(undefined, {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
+              {clock(row.createdAt)}
             </span>
           </div>
         ))}

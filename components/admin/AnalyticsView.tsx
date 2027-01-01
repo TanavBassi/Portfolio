@@ -3,44 +3,38 @@
 import { useState } from "react";
 import type { AnalyticsRange, AnalyticsSnapshot } from "@/lib/analytics";
 
-const RANGE_LABELS: Record<AnalyticsRange, string> = {
-  "7d": "7 days",
-  "30d": "30 days",
-  "90d": "90 days",
-  all: "All time",
-};
+const RANGE_LABELS: Record<AnalyticsRange, string> = { "7d": "7 days", "30d": "30 days", "90d": "90 days", all: "All time" };
+const LISTS: [keyof AnalyticsSnapshot["lists"], string][] = [
+  ["places", "City and state (approximate)"],
+  ["browsers", "Browser and system"],
+  ["devices", "Device"],
+  ["screens", "Screen size"],
+  ["languages", "Language"],
+  ["referrers", "Came from"],
+  ["pages", "Pages"],
+];
+const panel = "rounded-xl border border-white/10 bg-white/5 p-5";
 
-function Bars({ data }: { data: { date: string; count: number }[] }) {
-  const max = Math.max(1, ...data.map((d) => d.count));
+const time = (s: number) => (s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`);
+
+function Ranked({ title, rows }: { title: string; rows: { label: string; count: number }[] }) {
+  const max = Math.max(1, ...rows.map((r) => r.count));
   return (
-    <div className="flex items-end gap-1 h-32">
-      {data.length === 0 && <span className="text-sm text-white/50">No visits yet.</span>}
-      {data.map((d) => (
-        <div key={d.date} className="flex-1 flex flex-col items-center gap-1 group relative">
-          <div
-            className="w-full bg-blue-500/60 rounded-t hover:bg-blue-400 transition-colors"
-            style={{ height: `${(d.count / max) * 100}%`, minHeight: 2 }}
-            title={`${d.date}: ${d.count}`}
-          />
-        </div>
-      ))}
+    <div className={panel}>
+      <h2 className="text-sm font-medium text-white/80 mb-3">{title}</h2>
+      {rows.length === 0 && <p className="text-sm text-white/50">Nothing yet.</p>}
+      <ul className="flex flex-col gap-2.5">
+        {rows.map((r) => (
+          <li key={r.label} className="text-sm">
+            <div className="flex justify-between gap-3">
+              <span className="text-white/80 truncate" title={r.label}>{r.label}</span>
+              <span className="text-white/60 tabular-nums">{r.count}</span>
+            </div>
+            <div className="h-1 mt-1 rounded bg-white/5"><div className="h-full rounded bg-teal-400" style={{ width: `${(r.count / max) * 100}%` }} /></div>
+          </li>
+        ))}
+      </ul>
     </div>
-  );
-}
-
-function RankedList({ rows, labelKey }: { rows: { count: number }[]; labelKey: string }) {
-  return (
-    <ul className="flex flex-col gap-1.5">
-      {rows.length === 0 && <span className="text-sm text-white/50">No data yet.</span>}
-      {rows.map((row, i) => (
-        <li key={i} className="flex items-center justify-between text-sm">
-          <span className="text-white/70 truncate">
-            {String((row as unknown as Record<string, unknown>)[labelKey] ?? "—")}
-          </span>
-          <span className="text-white/60 font-mono">{row.count}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -52,10 +46,18 @@ export default function AnalyticsView({ initial }: { initial: AnalyticsSnapshot 
   async function changeRange(next: AnalyticsRange) {
     setRange(next);
     setLoading(true);
-    const res = await fetch(`/api/admin/analytics?range=${next}`);
-    if (res.ok) setData(await res.json());
+    const res = await fetch(`/api/admin/analytics?range=${next}`).catch(() => null);
+    if (res?.ok) setData(await res.json());
     setLoading(false);
   }
+
+  const max = Math.max(1, ...data.visitsByDay.map((d) => d.count));
+  const totals = [
+    { value: data.everyone, label: "All visits", note: "Everyone, counted anonymously" },
+    { value: data.visits, label: "Detailed visits", note: "People who agreed" },
+    { value: data.people, label: "Different visitors", note: "Among those who agreed" },
+    { value: time(data.seconds), label: "Average time on the page", note: "Among those who agreed" },
+  ];
 
   return (
     <div className="flex flex-col gap-8">
@@ -66,9 +68,8 @@ export default function AnalyticsView({ initial }: { initial: AnalyticsSnapshot 
             <button
               key={r}
               onClick={() => changeRange(r)}
-              className={`text-xs px-3 py-1.5 rounded-md transition-colors ${
-                range === r ? "bg-primary text-primary-foreground" : "text-white/60 hover:bg-white/5"
-              }`}
+              aria-pressed={range === r}
+              className={`text-sm px-3 py-1.5 rounded-md transition-colors ${range === r ? "bg-primary text-primary-foreground" : "text-white/70 hover:bg-white/5"}`}
             >
               {RANGE_LABELS[r]}
             </button>
@@ -76,40 +77,30 @@ export default function AnalyticsView({ initial }: { initial: AnalyticsSnapshot 
         </div>
       </div>
 
-      <div className={loading ? "opacity-50 transition-opacity" : "transition-opacity"}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-            <span className="font-heading text-3xl font-bold text-white">{data.totalVisits}</span>
-            <p className="text-xs text-white/50 mt-1">Total visits</p>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-            <span className="font-heading text-3xl font-bold text-white">{data.uniqueSessions}</span>
-            <p className="text-xs text-white/50 mt-1">Unique sessions</p>
+      <div className={`flex flex-col gap-4 transition-opacity ${loading ? "opacity-50" : ""}`}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          {totals.map((t) => (
+            <div key={t.label} className={panel}>
+              <p className="font-heading text-3xl font-bold text-white tabular-nums">{t.value}</p>
+              <p className="text-sm text-white/80 mt-1">{t.label}</p>
+              <p className="text-xs text-white/60">{t.note}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className={panel}>
+          <h2 className="text-sm font-medium text-white/80 mb-4">All visits by day</h2>
+          <div className="flex items-end gap-1 h-32">
+            {data.visitsByDay.length === 0 && <span className="text-sm text-white/50">No visits yet.</span>}
+            {data.visitsByDay.map((d) => (
+              <div key={d.date} title={`${d.date}: ${d.count}`} className="flex-1 max-w-12 bg-blue-500/70 hover:bg-blue-400 rounded-t transition-colors" style={{ height: `${(d.count / max) * 100}%`, minHeight: 2 }} />
+            ))}
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-white/5 p-5 mb-8">
-          <h2 className="text-sm font-medium text-white/70 mb-4">Visits over time</h2>
-          <Bars data={data.visitsByDay} />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-            <h2 className="text-sm font-medium text-white/70 mb-3">Top pages</h2>
-            <RankedList rows={data.topPages} labelKey="path" />
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-            <h2 className="text-sm font-medium text-white/70 mb-3">Top referrers</h2>
-            <RankedList rows={data.topReferrers} labelKey="referrer" />
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-            <h2 className="text-sm font-medium text-white/70 mb-3">By device</h2>
-            <RankedList rows={data.byDevice} labelKey="device" />
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/5 p-5">
-            <h2 className="text-sm font-medium text-white/70 mb-3">By country</h2>
-            <RankedList rows={data.byCountry} labelKey="country" />
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <Ranked title="What they clicked" rows={data.clicks} />
+          {LISTS.map(([key, title]) => <Ranked key={key} title={title} rows={data.lists[key]} />)}
         </div>
       </div>
     </div>

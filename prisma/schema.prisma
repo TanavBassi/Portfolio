@@ -159,12 +159,40 @@ model PageView {
   referrer  String?
   deviceType DeviceType
   country   String?
+  region    String?
+  city      String? // approximate, from the connection
+  browser   String?
+  os        String?
+  screen    String?
+  language  String?
+  seconds   Int        @default(0) // with the tab in front
   sessionId String
   createdAt DateTime   @default(now())
+  clicks    Click[]
 
   @@index([createdAt])
   @@index([path])
   @@map("page_views")
+}
+
+model Click {
+  id         String   @id @default(uuid())
+  label      String
+  pageViewId String
+  pageView   PageView @relation(fields: [pageViewId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@index([pageViewId])
+  @@index([createdAt])
+  @@map("clicks")
+}
+
+// Everyone's visits as one number a day, with nothing about who they are
+model DailyVisit {
+  day   String @id // "2027-01-31", Indian time
+  count Int    @default(0)
+
+  @@map("daily_visits")
 }
 
 // ── Auth ──────────────────────────────────────────────────────────
