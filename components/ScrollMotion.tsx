@@ -80,6 +80,43 @@ function sideways(side: HTMLElement) {
   };
 }
 
+/** Bunches a row of skills up on a string. They spread along it as you scroll down, and collapse again going up. */
+function onString(list: HTMLElement) {
+  const items = gsap.utils.toArray<HTMLElement>(list.children);
+  const chips = items.map((li) => li.firstElementChild as HTMLElement);
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "string");
+  svg.setAttribute("aria-hidden", "true");
+  const path = svg.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "path"));
+  list.append(svg);
+
+  let rest: { x: number; y: number }[] = [];
+  const measure = () => {
+    rest = items.map((li) => ({ x: li.offsetLeft + li.offsetWidth / 2, y: li.offsetTop + li.offsetHeight / 2 }));
+  };
+  measure();
+  const draw = () => {
+    const at = chips.map((c, i) => ({ x: rest[i].x + Number(gsap.getProperty(c, "x")), y: rest[i].y + Number(gsap.getProperty(c, "y")) }));
+    // The looser the string, the more it sags between two skills
+    path.setAttribute("d", at.map((p, i) => {
+      if (!i) return `M${p.x} ${p.y}`;
+      const q = at[i - 1];
+      const slack = Math.max(0, Math.hypot(rest[i].x - rest[i - 1].x, rest[i].y - rest[i - 1].y) - Math.hypot(p.x - q.x, p.y - q.y));
+      return `Q${(p.x + q.x) / 2} ${(p.y + q.y) / 2 + Math.min(70, slack * 0.8)} ${p.x} ${p.y}`;
+    }).join(""));
+  };
+  gsap.fromTo(chips, {
+    x: (i) => items[0].offsetLeft - items[i].offsetLeft + i * 9,
+    y: (i) => items[0].offsetTop - items[i].offsetTop,
+    rotation: (i) => (i % 2 ? 7 : -7),
+  }, {
+    x: 0, y: 0, rotation: 0, ease: "power1.out", stagger: 0.04, onUpdate: draw,
+    scrollTrigger: { trigger: list, start: "top 94%", end: "top 58%", scrub: 0.3, invalidateOnRefresh: true, onRefresh: () => { measure(); draw(); } },
+  });
+  draw();
+  return () => svg.remove();
+}
+
 /** Everything that moves with the scroll. Without it, or with reduced motion, the page is plain and complete. */
 export default function ScrollMotion() {
   useGSAP(() => {
@@ -97,6 +134,12 @@ export default function ScrollMotion() {
           }),
         });
       });
+
+      // Each skill heading slides in from the side and bounces to a stop
+      each(".tech-row h3", (h) => {
+        gsap.from(h, { x: () => -innerWidth * 0.45, autoAlpha: 0, duration: 1.3, ease: "bounce.out", scrollTrigger: { trigger: h.parentElement, start: "top 86%", once: true } });
+      });
+      const unstring = gsap.utils.toArray<HTMLElement>(".tech-row ul").map(onString);
 
       // The large sentence lights up word by word
       each(".statement", (p) => {
@@ -141,6 +184,7 @@ export default function ScrollMotion() {
       each(".steps", (s) => {
         gsap.from(s.children, { y: 90, autoAlpha: 0, duration: 1, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: s, start: "top 80%", once: true } });
       });
+      return () => unstring.forEach((f) => f());
     });
 
     // Phones and upright tablets: cards scroll past normally
@@ -152,8 +196,8 @@ export default function ScrollMotion() {
       });
     });
 
-    // Larger screens: each project slides over the last. It moves exactly as far as you scroll,
-    // so it feels like the page itself moving and not like an animation.
+    // Larger screens: a torn edge travels up with the scroll and uncovers the next project,
+    // which stays still behind it. Only transforms move, so it stays smooth.
     mm.add(PINNED, () => {
       const stack = document.querySelector<HTMLElement>(".stack");
       if (!stack) return;
@@ -172,6 +216,8 @@ export default function ScrollMotion() {
       cards.forEach((card, i) => {
         if (i) {
           tl.fromTo(card, { yPercent: 0, y: () => innerHeight }, { y: 0, duration: 1 }, t);
+          tl.fromTo(card.querySelector(".card-in"), { y: () => -innerHeight }, { y: 0, duration: 1 }, t);
+          tl.fromTo(card.querySelector(".torn"), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.1 }, t + 0.9);
           for (let b = 0; b < i; b++) tl.to(cards[b], { scale: 1 - SHRINK * (i - b), duration: 1 }, t);
           tl.call(play, [card], t + 0.9);
           t += 1;

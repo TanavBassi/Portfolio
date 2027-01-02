@@ -13,6 +13,7 @@ import ProjectArt from "@/components/ProjectArt";
 import Pull from "@/components/Pull";
 import ScrollMotion from "@/components/ScrollMotion";
 import SmoothScroll from "@/components/SmoothScroll";
+import TornEdge from "@/components/TornEdge";
 import Stage from "@/components/stage/Stage";
 import { getSiteContent } from "@/lib/content/site";
 import { ARTS, type Job } from "@/lib/content/types";
@@ -119,7 +120,7 @@ export default async function Home() {
                 const media = art || p.imageUrl;
                 return (
                   <article key={p.title} className="card" style={css({ "--i": Math.min(i, 4) })}>
-                    <div className={`card-in shift ${p.tone} ${media ? "" : "solo"}`}>
+                    <div className="reveal"><div className={`card-in shift ${p.tone} ${media ? "" : "solo"}`}>
                       <div className="card-text">
                         <span className="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                         <p className="kind">{p.kind}</p>
@@ -137,7 +138,8 @@ export default async function Home() {
                       {media && <div className="card-media" data-tilt="4">
                         {art ? <ProjectArt art={art} /> : <div className="shot"><Photo className="zoom" src={p.imageUrl} alt={`Screenshot of ${p.title}`} width={1280} height={860} sizes="(max-width: 860px) 92vw, 55vw" /></div>}
                       </div>}
-                    </div>
+                    </div></div>
+                    {i > 0 && <TornEdge seed={i} />}
                   </article>
                 );
               })}

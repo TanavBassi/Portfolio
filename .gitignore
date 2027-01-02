@@ -7,3 +7,7 @@ next-env.d.ts
 .vercel
 !.env.example
 /generated
+.claude/settings.local.json
+CLAUDE.local.md
+CLAUDE.md
+.claude
